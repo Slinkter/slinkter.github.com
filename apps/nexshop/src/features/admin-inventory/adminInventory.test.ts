@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import { describe, expect, it } from "vitest";
 import { useOrderStore } from "@/entities/order";
 import { createSandboxProductRepository } from "@/entities/product";
@@ -9,26 +10,13 @@ import {
   transitionAdminOrderStatus,
   updateAdminProduct,
 } from "./model/adminActions";
-import { resolveAdminAccess } from "./model/adminSession";
+import { ADMIN_DEMO_NOTICE } from "./model/adminSession";
 
 describe("resolveAdminAccess", () => {
-  it("habilita modo Demo Sandbox etiquetado sin credenciales Firebase", () => {
-    const sandbox = resolveAdminAccess("sandbox");
-    expect(sandbox.allowed).toBe(true);
-    expect(sandbox.badgeLabel).toMatch(/sandbox/i);
+  it("etiqueta el panel como demo local", () => {
+    expect(ADMIN_DEMO_NOTICE.badgeLabel).toMatch(/Demo/);
   });
 
-  it("bloquea el acceso en modo Firebase sin Custom Claim admin verificado", () => {
-    const firebaseGuest = resolveAdminAccess("firebase", false);
-    expect(firebaseGuest.allowed).toBe(false);
-    expect(firebaseGuest.noticeDescription).toMatch(/Custom Claim/i);
-
-    const firebaseAdmin = resolveAdminAccess("firebase", true);
-    expect(firebaseAdmin.allowed).toBe(true);
-  });
-});
-
-describe("adminActions (CRUD inventario y transiciones de órdenes)", () => {
   it("rechaza URLs no HTTPS al crear o editar un producto", async () => {
     const repo = createSandboxProductRepository();
 
@@ -46,7 +34,7 @@ describe("adminActions (CRUD inventario y transiciones de órdenes)", () => {
 
     expect(invalidCreate.ok).toBe(false);
     if (!invalidCreate.ok) {
-      expect(invalidCreate.errors.thumbnail).toMatch(/https/i);
+      expect(invalidCreate.errors.thumbnail).toMatch(/local/i);
     }
   });
 
@@ -63,7 +51,7 @@ describe("adminActions (CRUD inventario y transiciones de órdenes)", () => {
         category: "home-decoration",
         brand: "StormGuard",
         thumbnail:
-          "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/thumbnail.webp",
+          demoImage("demo"),
       },
       repo,
     );
@@ -109,12 +97,12 @@ describe("adminActions (CRUD inventario y transiciones de órdenes)", () => {
         status: "confirmed",
         items: [
           {
-            productId: "dj-1",
+            productId: "local-1",
             title: "Gafas Solares Polaris UV400",
             price: 45,
             quantity: 1,
             thumbnail:
-              "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+              demoImage("demo"),
           },
         ],
         subtotal: 45,
@@ -151,12 +139,12 @@ describe("adminActions (CRUD inventario y transiciones de órdenes)", () => {
       status: "pending",
       items: [
         {
-          productId: "dj-1",
+          productId: "local-1",
           title: "Gafas Solares Polaris UV400",
           price: 45,
           quantity: 1,
           thumbnail:
-            "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+            demoImage("demo"),
         },
       ],
       subtotal: 45,

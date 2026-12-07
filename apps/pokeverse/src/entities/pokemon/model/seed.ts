@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import {
   POKEMON_STAT_LABELS,
   type PokemonDetail,
@@ -5,9 +6,6 @@ import {
   type PokemonStatName,
   type PokemonTypeName,
 } from "./types";
-
-const ARTWORK_BASE =
-  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
 function createStats(
   hp: number,
@@ -41,7 +39,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 1,
     name: "bulbasaur",
-    spriteUrl: `${ARTWORK_BASE}/1.png`,
+    spriteUrl: demoImage("bulbasaur"),
     types: ["grass", "poison"],
     heightDecimetres: 7,
     weightHectograms: 69,
@@ -51,7 +49,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 4,
     name: "charmander",
-    spriteUrl: `${ARTWORK_BASE}/4.png`,
+    spriteUrl: demoImage("charmander"),
     types: ["fire"],
     heightDecimetres: 6,
     weightHectograms: 85,
@@ -61,7 +59,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 7,
     name: "squirtle",
-    spriteUrl: `${ARTWORK_BASE}/7.png`,
+    spriteUrl: demoImage("squirtle"),
     types: ["water"],
     heightDecimetres: 5,
     weightHectograms: 90,
@@ -71,7 +69,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 25,
     name: "pikachu",
-    spriteUrl: `${ARTWORK_BASE}/25.png`,
+    spriteUrl: demoImage("pikachu"),
     types: ["electric"],
     heightDecimetres: 4,
     weightHectograms: 60,
@@ -81,7 +79,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 39,
     name: "jigglypuff",
-    spriteUrl: `${ARTWORK_BASE}/39.png`,
+    spriteUrl: demoImage("jigglypuff"),
     types: ["normal", "fairy"],
     heightDecimetres: 5,
     weightHectograms: 55,
@@ -91,7 +89,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 94,
     name: "gengar",
-    spriteUrl: `${ARTWORK_BASE}/94.png`,
+    spriteUrl: demoImage("gengar"),
     types: ["ghost", "poison"],
     heightDecimetres: 15,
     weightHectograms: 405,
@@ -101,7 +99,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 123,
     name: "scyther",
-    spriteUrl: `${ARTWORK_BASE}/123.png`,
+    spriteUrl: demoImage("scyther"),
     types: ["bug", "flying"],
     heightDecimetres: 15,
     weightHectograms: 560,
@@ -111,7 +109,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 131,
     name: "lapras",
-    spriteUrl: `${ARTWORK_BASE}/131.png`,
+    spriteUrl: demoImage("lapras"),
     types: ["water", "ice"],
     heightDecimetres: 25,
     weightHectograms: 2200,
@@ -121,7 +119,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 133,
     name: "eevee",
-    spriteUrl: `${ARTWORK_BASE}/133.png`,
+    spriteUrl: demoImage("eevee"),
     types: ["normal"],
     heightDecimetres: 3,
     weightHectograms: 65,
@@ -131,7 +129,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 143,
     name: "snorlax",
-    spriteUrl: `${ARTWORK_BASE}/143.png`,
+    spriteUrl: demoImage("snorlax"),
     types: ["normal"],
     heightDecimetres: 21,
     weightHectograms: 4600,
@@ -141,7 +139,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 149,
     name: "dragonite",
-    spriteUrl: `${ARTWORK_BASE}/149.png`,
+    spriteUrl: demoImage("dragonite"),
     types: ["dragon", "flying"],
     heightDecimetres: 22,
     weightHectograms: 2100,
@@ -151,7 +149,7 @@ export const POKEMON_SEED: readonly PokemonDetail[] = [
   {
     id: 150,
     name: "mewtwo",
-    spriteUrl: `${ARTWORK_BASE}/150.png`,
+    spriteUrl: demoImage("mewtwo"),
     types: ["psychic"],
     heightDecimetres: 20,
     weightHectograms: 1220,

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSafeHttpUrl } from "@portfolio/shared";
+import { isSafeHttpUrl, isSafeImageUrl } from "@portfolio/shared";
 import type {
   RecipeDetail,
   RecipeIngredient,
@@ -136,7 +136,7 @@ export function toRecipeSummary(
   return {
     id: raw.idMeal,
     title: raw.strMeal.trim(),
-    thumbnail: isSafeHttpUrl(raw.strMealThumb) ? raw.strMealThumb : "",
+    thumbnail: isSafeImageUrl(raw.strMealThumb) ? raw.strMealThumb : "",
     category: fallbackCategory,
   };
 }
@@ -147,7 +147,7 @@ export function toRecipeSummaryFromDetail(raw: MealDbDetailRaw): RecipeSummary {
   return {
     id: raw.idMeal,
     title: raw.strMeal.trim(),
-    thumbnail: isSafeHttpUrl(raw.strMealThumb) ? raw.strMealThumb : "",
+    thumbnail: isSafeImageUrl(raw.strMealThumb) ? raw.strMealThumb : "",
     category: raw.strCategory?.trim() || "Dessert",
     ...(area ? { area } : {}),
   };

@@ -5,9 +5,11 @@ import "@portfolio/ui/styles";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { restoreSpaPath } from "@portfolio/shared";
+import { installDemoTransport, restoreSpaPath } from "@portfolio/shared";
+import { demoRoutes } from "./app/demo";
 import { App } from "./app/App";
 
+installDemoTransport(demoRoutes);
 restoreSpaPath(import.meta.env.BASE_URL);
 
 const container = document.getElementById("root");

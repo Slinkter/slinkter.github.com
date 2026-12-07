@@ -1,5 +1,7 @@
 # Plan de Trabajo — DevBites (`apps/devbites`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 > **Ruta base de despliegue:** `/projects/devbites/`  
 > **Stack obligatorio:** React 19 + TypeScript 6 estricto (`zero any`) + Vite 8 + Tailwind CSS v4 (tokens `--ds-*`) + TanStack Query v5 + Zustand v5 + Zod v4 (`jitless`) + React Router v7 + `@portfolio/{shared,ui,weather}`.
 

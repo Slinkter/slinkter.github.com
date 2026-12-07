@@ -1,5 +1,7 @@
 # ADR-0002: Endurecimiento de Seguridad, Eliminación de Escalada de Rol y `firestore.rules`
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Contexto
 En la auditoría de Fase 0 sobre `apps/nexcommerce` y `myprojectapi12` se detectaron vulnerabilidades críticas de seguridad que impiden publicar la aplicación como proyecto de portafolio profesional:
 1. **Escalada de privilegios desde el cliente:** `LoginModal.tsx` permitía al usuario elegir `role: "admin" | "buyer"` al registrarse y `AuthProvider.tsx` escribía directamente `role` en `users/{uid}` en Firestore (incluso suprimiendo la advertencia `firebase-client-owned-authz-field`).

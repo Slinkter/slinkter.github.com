@@ -1,5 +1,7 @@
 # Spec 01 — Perfil de GitHub (`github-profile`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Consolidar y modernizar las capacidades de `myprojectapi01` (GitExplorer), `myprojectapi05` (GitHub Profiler) y `apps/gitpulse` dentro de **DevBites** (`/projects/devbites/`), permitiendo buscar desarrolladores en GitHub sin token, inspeccionar su perfil en formato **Bento Grid** junto a sus repositorios recientes y gestionar de forma transparente el límite de peticiones de la API pública.
 

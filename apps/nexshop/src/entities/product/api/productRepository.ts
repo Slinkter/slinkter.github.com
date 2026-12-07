@@ -1,13 +1,3 @@
-import { createHttpClient, type HttpClient } from "@portfolio/shared";
-import { appEnv, type AppEnv } from "@/shared";
-import {
-  dummyJsonResponseSchema,
-  fakeStoreResponseSchema,
-  normalizeDummyJsonProduct,
-  normalizeFakeStoreProduct,
-  productInputSchema,
-  productSchema,
-} from "../model/schema";
 import type {
   ListProductsOptions,
   Product,
@@ -15,17 +5,13 @@ import type {
   ProductRepository,
   StockDecrementItem,
 } from "../model/types";
+import { productInputSchema, productSchema } from "../model/schema";
 import { FALLBACK_PRODUCTS } from "./fallbackCatalog";
-import { createFirebaseProductRepository } from "./firebaseProductAdapter";
 import {
   applySandboxOverlay,
   readSandboxOverlay,
   writeSandboxOverlay,
 } from "./sandboxStore";
-
-export const DUMMY_JSON_BASE_URL = "https://dummyjson.com";
-export const FAKE_STORE_BASE_URL = "https://fakestoreapi.com";
-export const DEFAULT_CATALOG_LIMIT = 24;
 
 /** Claves de caché centralizadas para consultas de productos con TanStack Query. */
 export const productQueryKeys = {
@@ -36,81 +22,29 @@ export const productQueryKeys = {
   categories: ["nexshop", "products", "categories"] as const,
 };
 
-export interface SandboxRepositoryDeps {
-  dummyClient?: HttpClient;
-  fakeStoreClient?: HttpClient;
-}
-
-/**
- * Adaptador de repositorio en modo Sandbox/Demo:
- * 1. Consulta DummyJSON (`/products?limit=24`) validando con Zod v4.
- * 2. Si DummyJSON falla o devuelve payload inválido, conmuta a FakeStore API.
- * 3. Si ambos fallan, usa el catálogo local determinista (`FALLBACK_PRODUCTS`).
- * 4. Superpone mutaciones locales (CRUD admin y descuentos de stock).
- */
-export function createSandboxProductRepository(
-  deps?: SandboxRepositoryDeps,
-): ProductRepository {
-  const dummyClient =
-    deps?.dummyClient ??
-    createHttpClient({ baseUrl: DUMMY_JSON_BASE_URL, timeoutMs: 8_000 });
-  const fakeStoreClient =
-    deps?.fakeStoreClient ??
-    createHttpClient({ baseUrl: FAKE_STORE_BASE_URL, timeoutMs: 8_000 });
-
-  async function fetchBaseCatalog(signal?: AbortSignal): Promise<Product[]> {
-    try {
-      const raw = await dummyClient.get(
-        `/products?limit=${DEFAULT_CATALOG_LIMIT}`,
-        { signal },
-      );
-      const parsed = dummyJsonResponseSchema.safeParse(raw);
-      if (parsed.success) {
-        return parsed.data.products.map(normalizeDummyJsonProduct);
-      }
-    } catch {
-      // Silencioso: continúa al proveedor de respaldo.
-    }
-
-    try {
-      const rawFallback = await fakeStoreClient.get("/products", { signal });
-      const parsedFallback = fakeStoreResponseSchema.safeParse(rawFallback);
-      if (parsedFallback.success) {
-        return parsedFallback.data.map(normalizeFakeStoreProduct);
-      }
-    } catch {
-      // Silencioso: continúa al catálogo local determinista.
-    }
-
-    return [...FALLBACK_PRODUCTS];
-  }
-
-  async function getAllMerged(signal?: AbortSignal): Promise<Product[]> {
-    const base = await fetchBaseCatalog(signal);
-    const overlay = readSandboxOverlay();
-    return applySandboxOverlay(base, overlay);
+/** Repositorio demo: catálogo local más cambios guardados en `localStorage`. */
+export function createSandboxProductRepository(): ProductRepository {
+  async function getAllMerged(): Promise<Product[]> {
+    return applySandboxOverlay([...FALLBACK_PRODUCTS], readSandboxOverlay());
   }
 
   async function listProducts(
     options?: ListProductsOptions,
   ): Promise<Product[]> {
-    const merged = await getAllMerged(options?.signal);
+    const merged = await getAllMerged();
     if (options?.includeInactive) {
       return merged;
     }
     return merged.filter((product) => product.active);
   }
 
-  async function getProductById(
-    id: string,
-    signal?: AbortSignal,
-  ): Promise<Product | null> {
-    const merged = await getAllMerged(signal);
+  async function getProductById(id: string): Promise<Product | null> {
+    const merged = await getAllMerged();
     return merged.find((product) => product.id === id) ?? null;
   }
 
-  async function listCategories(signal?: AbortSignal): Promise<string[]> {
-    const activeProducts = await listProducts({ signal });
+  async function listCategories(): Promise<string[]> {
+    const activeProducts = await listProducts();
     return Array.from(
       new Set(activeProducts.map((product) => product.category)),
     ).sort();
@@ -263,16 +197,5 @@ export function createSandboxProductRepository(
   };
 }
 
-/** Selecciona el adaptador de repositorio según el entorno activo (`firebase` o `sandbox`). */
-export function createProductRepository(
-  env: AppEnv = appEnv,
-  sandboxDeps?: SandboxRepositoryDeps,
-): ProductRepository {
-  if (env.mode === "firebase" && env.firebaseConfig) {
-    return createFirebaseProductRepository(env.firebaseConfig);
-  }
-  return createSandboxProductRepository(sandboxDeps);
-}
-
-/** Instancia por defecto del repositorio activo de productos. */
-export const productRepository: ProductRepository = createProductRepository();
+/** Instancia por defecto del repositorio de productos. */
+export const productRepository: ProductRepository = createSandboxProductRepository();

@@ -1,5 +1,7 @@
 # Spec 04 — Clima del visitante y hora local + clima por persona
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito y alcance
 Integrar `@portfolio/weather` (Open-Meteo, `ADR-0004` raíz) en **dos niveles complementarios** dentro de **SocialGallery**:
 1. **Clima del visitante en el header:** widget `<WeatherWidget />` compartido en `AppShell`, con **Lima, Perú (`-12.0464, -77.0428`, `America/Lima`)** por defecto y geolocalización del navegador únicamente bajo clic explícito del usuario (**"Usar mi ubicación"**).

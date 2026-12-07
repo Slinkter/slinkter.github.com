@@ -1,5 +1,7 @@
 # Spec 01 — `pokemon-catalog`: Catálogo Pokémon con caché LRU real y fallback offline
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Consolidar y modernizar `myprojectapi07` rescatando las correcciones arquitectónicas de `apps/pokedex` dentro de `apps/pokeverse` (`base: /projects/pokeverse/`), siguiendo Feature-Sliced Design (FSD), TypeScript estricto y validación Zod v4 (`jitless`).
 

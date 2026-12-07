@@ -146,7 +146,7 @@ export function PhotoCarouselWidget() {
             <Camera className="size-5 text-accent" aria-hidden="true" />
             <div>
               <h2 className="font-display text-lg font-bold text-content">
-                Carrusel Fotográfico Picsum
+                Carrusel Fotográfico
               </h2>
               <p className="text-xs text-content-muted">
                 Usa flechas ← / →, Inicio o Fin para navegar por teclado
@@ -190,7 +190,7 @@ export function PhotoCarouselWidget() {
                 message={
                   photosQuery.error instanceof Error
                     ? photosQuery.error.message
-                    : "Ocurrió un error al consultar Picsum Photos."
+                    : "Ocurrió un error al cargar las fotografías."
                 }
                 onRetry={() => void photosQuery.refetch()}
                 retryLabel="Reintentar galería"
@@ -199,7 +199,7 @@ export function PhotoCarouselWidget() {
             emptyFallback={
               <EmptyState
                 title="Sin fotografías disponibles"
-                description="Picsum Photos no devolvió fotografías para este lote."
+                description="No hay fotografías para este lote."
                 action={
                   <Button
                     variant="secondary"
@@ -303,7 +303,7 @@ export function PhotoCarouselWidget() {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-sm font-medium text-content hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       >
-                        <span>Ver en Picsum</span>
+                        <span>Ver original</span>
                         <ExternalLink className="size-3.5" aria-hidden="true" />
                       </a>
                     )}

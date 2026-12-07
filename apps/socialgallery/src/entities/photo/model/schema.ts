@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSafeHttpUrl } from "@portfolio/shared";
+import { isSafeHttpUrl, isSafeImageUrl } from "@portfolio/shared";
 import { PICSUM_BASE_URL } from "@/shared";
 import type { CatImage, FavoriteItem, PicsumPhoto } from "./types";
 
@@ -60,23 +60,24 @@ export const FavoriteItemListSchema = z.array(FavoriteItemSchema);
  */
 export function mapPicsumPhoto(raw: PicsumRawPhoto): PicsumPhoto {
   const safeId = encodeURIComponent(raw.id);
+  const local = raw.download_url.startsWith("data:image/svg+xml") ? raw.download_url : null;
   return {
     id: raw.id,
     author: raw.author.trim(),
     width: raw.width,
     height: raw.height,
     pageUrl: isSafeHttpUrl(raw.url) ? raw.url : null,
-    downloadUrl: isSafeHttpUrl(raw.download_url)
+    downloadUrl: isSafeImageUrl(raw.download_url)
       ? raw.download_url
       : `${PICSUM_BASE_URL}/id/${safeId}/960/540`,
-    imageUrl: `${PICSUM_BASE_URL}/id/${safeId}/960/540`,
-    thumbnailUrl: `${PICSUM_BASE_URL}/id/${safeId}/160/90`,
+    imageUrl: local ?? `${PICSUM_BASE_URL}/id/${safeId}/960/540`,
+    thumbnailUrl: local ?? `${PICSUM_BASE_URL}/id/${safeId}/160/90`,
   };
 }
 
 /** Transforma un registro de TheCatAPI en una entidad `CatImage` normalizada. */
 export function mapCatImage(raw: CatImageRaw, index: number): CatImage | null {
-  if (!isSafeHttpUrl(raw.url)) {
+  if (!isSafeImageUrl(raw.url)) {
     return null;
   }
 

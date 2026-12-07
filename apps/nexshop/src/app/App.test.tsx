@@ -27,7 +27,7 @@ describe("NexShop flujos completos UI", () => {
     const user = userEvent.setup();
     renderApp(["/"]);
 
-    // Espera carga de DummyJSON y banner de clima soleado
+    // Espera catálogo local y banner de clima soleado
     expect(
       await screen.findByText(/Día soleado y cálido/i),
     ).toBeInTheDocument();
@@ -37,7 +37,7 @@ describe("NexShop flujos completos UI", () => {
 
     // Añadir producto al carrito desde catálogo
     const addButton = screen.getByRole("button", {
-      name: /Añadir Gafas Solares Polaris UV400 al carrito/i,
+      name: /Añadir Gafas de Sol Polarizadas Aero UV400 al carrito/i,
     });
     await user.click(addButton);
 
@@ -76,7 +76,7 @@ describe("NexShop flujos completos UI", () => {
     renderApp(["/"]);
 
     const addButton = await screen.findByRole("button", {
-      name: /Añadir Perfume Cítrico Brisa 100ml al carrito/i,
+      name: /Añadir Eau de Parfum Cítrico Brisa Marina 100 ml al carrito/i,
     });
     await user.click(addButton);
 
@@ -164,10 +164,6 @@ describe("NexShop flujos completos UI", () => {
     await user.type(within(modal).getByLabelText(/Precio/i), "38.5");
     await user.clear(within(modal).getByLabelText(/Stock/i));
     await user.type(within(modal).getByLabelText(/Stock/i), "15");
-    await user.type(
-      within(modal).getByLabelText(/URL de imagen/i),
-      "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/thumbnail.webp",
-    );
 
     await user.click(
       within(modal).getByRole("button", { name: /Crear producto/i }),

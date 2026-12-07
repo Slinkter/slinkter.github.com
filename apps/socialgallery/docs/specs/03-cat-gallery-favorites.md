@@ -1,5 +1,7 @@
 # Spec 03 — Galería de gatos y favoritos sin API key
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito y alcance
 Rescatar la experiencia de `myprojectapi11` (CatCloud) y `apps/cat-gallery` dentro de **SocialGallery**, ofreciendo una galería visual de gatos desde TheCatAPI que funciona **100% sin API key** (modo demo keyless) y permite guardar y gestionar favoritos localmente con persistencia en navegador.
 

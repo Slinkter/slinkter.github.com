@@ -14,9 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    createCspPlugin({
-      connectSrc: ["https://jsonplaceholder.typicode.com","https://picsum.photos","https://api.thecatapi.com"],
-    }),
+    createCspPlugin(),
   ],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },

@@ -7,6 +7,7 @@ export {
   type RequestOptions,
 } from "./createHttpClient";
 export { createLruCache, type LruCache } from "./lruCache";
-export { isSafeHttpUrl } from "./sanitizeUrl";
+export { createDemoFetch, demoImage, installDemoTransport, type DemoRoute } from "./demo";
+export { isSafeHttpUrl, isSafeImageUrl } from "./sanitizeUrl";
 export { restoreSpaPath } from "./spaPath";
 export { readStorage, writeStorage } from "./storage";

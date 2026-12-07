@@ -1,5 +1,7 @@
 # Spec 02: Carrito Persistido, Cupones y Checkout Simulado
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Propósito
 Gestionar el carrito de compras persistente entre recargas y ofrecer un flujo de checkout simulado en **NexShop** con validación estricta mediante **Zod v4** (algoritmo de Luhn, expiración `MM/YY`, CVC, dirección y cupones), cálculo transparente de totales, aviso de envío según clima y generación de orden en Sandbox o Firestore.
 

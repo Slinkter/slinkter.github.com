@@ -131,7 +131,7 @@ export function RecipeExplorerWidget({
           Explorador de postres y recetas
         </h2>
         <p className="text-sm text-content-muted">
-          Catálogo HTTPS de TheMealDB con foco en postres. Guarda tus favoritos o
+          Catálogo demo de recetas con foco en postres. Guarda tus favoritos o
           recomiéndalos al perfil de GitHub activo.
         </p>
       </div>
@@ -225,7 +225,7 @@ export function RecipeExplorerWidget({
             message={
               activeQuery.error instanceof Error
                 ? activeQuery.error.message
-                : "Hubo un problema al consultar TheMealDB."
+                : "Hubo un problema al cargar las recetas."
             }
             onRetry={() => void activeQuery.refetch()}
           />

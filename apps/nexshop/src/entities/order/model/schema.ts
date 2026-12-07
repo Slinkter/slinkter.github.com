@@ -1,4 +1,3 @@
-import { isSafeHttpUrl } from "@portfolio/shared";
 import type { BadgeTone } from "@portfolio/ui";
 import { z } from "zod";
 import type { OrderStatus } from "./types";
@@ -15,27 +14,17 @@ export const orderStatusSchema = z.enum(ORDER_STATUS_VALUES);
 
 export const paymentMethodSchema = z.enum(["card", "demo-transfer"]);
 
-const safeHttpsUrlSchema = z
+const localImageSchema = z
   .string()
   .trim()
-  .refine(
-    (value) => {
-      if (!isSafeHttpUrl(value)) return false;
-      try {
-        return new URL(value).protocol === "https:";
-      } catch {
-        return false;
-      }
-    },
-    { message: "La URL de miniatura debe usar https://" },
-  );
+  .startsWith("data:image/svg+xml", { message: "La miniatura debe ser local" });
 
 export const orderItemSchema = z.object({
   productId: z.string().trim().min(1),
   title: z.string().trim().min(1),
   price: z.number().finite().nonnegative(),
   quantity: z.number().int().positive(),
-  thumbnail: safeHttpsUrlSchema,
+  thumbnail: localImageSchema,
 });
 
 export const shippingAddressSchema = z.object({
@@ -68,7 +57,7 @@ export const orderSchema = z.object({
     .regex(/^\d{4}$/)
     .nullable(),
   weatherDeliveryNote: z.string().trim().min(1),
-  mode: z.enum(["sandbox", "firebase"]),
+  mode: z.literal("sandbox"),
 });
 
 export const orderListSchema = z.array(orderSchema);

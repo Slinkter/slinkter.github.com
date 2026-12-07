@@ -87,7 +87,7 @@ export function RecipeDetailPage() {
           <EmptyState
             icon={<UtensilsCrossed className="size-6" />}
             title="Receta no encontrada"
-            description="No encontramos ninguna receta con ese identificador en TheMealDB."
+            description="No encontramos ninguna receta con ese identificador en el catálogo demo."
             action={
               <Link
                 to="/"

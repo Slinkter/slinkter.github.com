@@ -9,8 +9,8 @@ export function GalleryPage() {
           Carrusel Fotográfico &amp; Galería Visual
         </h1>
         <p className="max-w-3xl text-sm text-content-muted sm:text-base">
-          Navega por el carrusel accesible con teclado desde Picsum Photos y descubre nuevos
-          lotes en la galería felina keyless de TheCatAPI, guardando tus favoritos localmente.
+          Navega por el carrusel accesible con teclado con imágenes de ejemplo y descubre nuevos
+          lotes en la galería felina de ejemplo, guardando tus favoritos localmente.
         </p>
       </header>
 

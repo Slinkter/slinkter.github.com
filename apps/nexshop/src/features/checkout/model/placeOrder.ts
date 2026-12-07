@@ -7,7 +7,6 @@ import {
   productRepository,
   type ProductRepository,
 } from "@/entities/product";
-import { appEnv, type AppMode } from "@/shared";
 import {
   checkoutFormSchema,
   extractLast4,
@@ -24,7 +23,6 @@ export interface PlaceOrderInput {
   shippingCost: number;
   total: number;
   weatherDeliveryNote: string;
-  mode?: AppMode;
   repository?: ProductRepository;
 }
 
@@ -92,7 +90,7 @@ export async function placeSimulatedOrder(
     paymentMethod: data.paymentMethod,
     cardLast4,
     weatherDeliveryNote: input.weatherDeliveryNote,
-    mode: input.mode ?? appEnv.mode,
+    mode: "sandbox",
   };
 
   const savedOrder = useOrderStore.getState().addOrder(order);

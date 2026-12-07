@@ -1,5 +1,7 @@
 # Spec 01: Catálogo, Búsqueda, Filtros y Detalle de Producto
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Propósito
 Permitir a cualquier visitante explorar el catálogo de **NexShop** (`/projects/nexshop/`), buscar productos, filtrar por categoría y consultar el detalle completo de cada artículo con disponibilidad real de stock tanto en **Modo Sandbox/Demo** (DummyJSON + fallback FakeStore + cambios locales en memoria/storage) como en **Modo Firebase** (Firestore), validando toda entrada y respuesta externa con **Zod v4**.
 

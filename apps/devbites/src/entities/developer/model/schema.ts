@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSafeHttpUrl } from "@portfolio/shared";
+import { isSafeHttpUrl, isSafeImageUrl } from "@portfolio/shared";
 import type {
   DeveloperProfile,
   DeveloperRepo,
@@ -79,7 +79,7 @@ export function toDeveloperSummary(
   return {
     id: raw.id,
     login: raw.login,
-    avatarUrl: isSafeHttpUrl(raw.avatar_url) ? raw.avatar_url : "",
+    avatarUrl: isSafeImageUrl(raw.avatar_url) ? raw.avatar_url : "",
     profileUrl: isSafeHttpUrl(raw.html_url)
       ? raw.html_url
       : `https://github.com/${encodeURIComponent(raw.login)}`,
@@ -94,7 +94,7 @@ export function toDeveloperProfile(
     id: raw.id,
     login: raw.login,
     name: raw.name?.trim() ? raw.name.trim() : null,
-    avatarUrl: isSafeHttpUrl(raw.avatar_url) ? raw.avatar_url : "",
+    avatarUrl: isSafeImageUrl(raw.avatar_url) ? raw.avatar_url : "",
     profileUrl: isSafeHttpUrl(raw.html_url)
       ? raw.html_url
       : `https://github.com/${encodeURIComponent(raw.login)}`,

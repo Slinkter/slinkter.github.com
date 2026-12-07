@@ -14,9 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    createCspPlugin({
-      connectSrc: ["https://dummyjson.com","https://fakestoreapi.com","https://*.googleapis.com","https://*.firebaseio.com"],
-    }),
+    createCspPlugin(),
   ],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },

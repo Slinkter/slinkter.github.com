@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import { describe, expect, it } from "vitest";
 import { ORDERS_STORAGE_KEY, useOrderStore } from "./model/orderStore";
 import {
@@ -14,12 +15,12 @@ function buildOrder(overrides?: Partial<Order>): Order {
     status: "pending",
     items: [
       {
-        productId: "dj-1",
+        productId: "local-1",
         title: "Gafas Solares Polaris UV400",
         price: 45,
         quantity: 2,
         thumbnail:
-          "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+          demoImage("demo"),
       },
     ],
     subtotal: 90,

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSafeHttpUrl } from "@portfolio/shared";
+import { isSafeHttpUrl, isSafeImageUrl } from "@portfolio/shared";
 import {
   CHARACTER_STATUSES,
   type CharacterDetail,
@@ -79,7 +79,7 @@ export function mapCharacterDtoToSummary(dto: CharacterDto): CharacterSummary {
     name: dto.name,
     status: dto.status,
     species: dto.species,
-    imageUrl: isSafeHttpUrl(dto.image) ? dto.image : "",
+    imageUrl: isSafeImageUrl(dto.image) ? dto.image : "",
     locationName: dto.location.name,
   };
 }

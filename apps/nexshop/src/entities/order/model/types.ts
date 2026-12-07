@@ -1,4 +1,3 @@
-import type { AppMode } from "@/shared";
 
 /** Ciclo de estados permitido para una orden de NexShop. */
 export type OrderStatus =
@@ -44,5 +43,5 @@ export interface Order {
   paymentMethod: PaymentMethod;
   cardLast4: string | null;
   weatherDeliveryNote: string;
-  mode: AppMode;
+  mode: "sandbox";
 }

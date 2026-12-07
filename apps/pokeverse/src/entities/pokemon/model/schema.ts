@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isSafeHttpUrl } from "@portfolio/shared";
+import { demoImage, isSafeImageUrl } from "@portfolio/shared";
 import {
   POKEMON_STAT_LABELS,
   POKEMON_TYPES,
@@ -96,17 +96,14 @@ export type PokemonDetailDto = z.infer<typeof pokemonDetailDtoSchema>;
 export type PokemonListResponseDto = z.infer<typeof pokemonListResponseSchema>;
 export type PokemonTypeResponseDto = z.infer<typeof pokemonTypeResponseSchema>;
 
-const FALLBACK_SPRITE_BASE =
-  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
-
 function resolveSafeSpriteUrl(dto: PokemonDetailDto): string {
   const artwork = dto.sprites.other?.["official-artwork"]?.front_default;
-  if (artwork && isSafeHttpUrl(artwork)) return artwork;
+  if (artwork && isSafeImageUrl(artwork)) return artwork;
 
   const front = dto.sprites.front_default;
-  if (front && isSafeHttpUrl(front)) return front;
+  if (front && isSafeImageUrl(front)) return front;
 
-  return `${FALLBACK_SPRITE_BASE}/${dto.id}.png`;
+  return demoImage(dto.name);
 }
 
 /** Convierte un DTO validado de PokéAPI v2 al modelo de dominio `PokemonDetail`. */

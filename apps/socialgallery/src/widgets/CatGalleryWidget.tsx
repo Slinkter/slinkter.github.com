@@ -94,7 +94,7 @@ export function CatGalleryWidget() {
                   id="cat-gallery-heading"
                   className="font-display text-lg font-bold text-content"
                 >
-                  Galería Visual TheCatAPI
+                  Galería Visual de Gatos
                 </h2>
                 <Badge tone="neutral">Modo demo local · Sin API key</Badge>
               </div>
@@ -154,7 +154,7 @@ export function CatGalleryWidget() {
                   message={
                     catsQuery.error instanceof Error
                       ? catsQuery.error.message
-                      : "TheCatAPI no respondió temporalmente. Tus favoritos locales siguen disponibles."
+                      : "La galería no respondió temporalmente. Tus favoritos locales siguen disponibles."
                   }
                   onRetry={() => void catsQuery.refetch()}
                   retryLabel="Reintentar"
@@ -173,7 +173,7 @@ export function CatGalleryWidget() {
             emptyFallback={
               <EmptyState
                 title="Sin resultados en este lote"
-                description="Intenta cargar un nuevo lote de imágenes desde TheCatAPI."
+                description="Intenta cargar un nuevo lote de imágenes de ejemplo."
                 action={
                   <Button variant="secondary" size="sm" onClick={handleLoadNewCats}>
                     Cargar nuevos gatos

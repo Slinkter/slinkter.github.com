@@ -14,9 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    createCspPlugin({
-      connectSrc: ["https://pokeapi.co","https://rickandmortyapi.com"],
-    }),
+    createCspPlugin(),
   ],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },

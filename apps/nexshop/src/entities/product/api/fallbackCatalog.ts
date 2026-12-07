@@ -1,10 +1,7 @@
+import { demoImage } from "@portfolio/shared";
 import type { Product } from "../model/types";
 
-/**
- * Catálogo local determinista de respaldo cuando DummyJSON y FakeStore no están
- * disponibles. Todas las URLs usan estrictamente `https://` y cubren categorías
- * compatibles con el merchandising climático.
- */
+/** Catálogo local de la demo: no consulta ningún servicio. */
 export const FALLBACK_PRODUCTS: readonly Product[] = [
   {
     id: "local-1",
@@ -18,9 +15,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "Solarix",
     category: "sunglasses",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+      demoImage("classic sun glasses"),
     images: [
-      "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+      demoImage("classic sun glasses"),
     ],
     active: true,
     tags: ["sunglasses", "verano", "soleado", "uv400"],
@@ -37,9 +34,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "Atelier Nord",
     category: "fragrances",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp",
+      demoImage("calvin klein ck one"),
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp",
+      demoImage("calvin klein ck one"),
     ],
     active: true,
     tags: ["fragrances", "verano", "fresco"],
@@ -56,9 +53,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "DermaPure",
     category: "beauty",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      demoImage("essence mascara lash princess"),
     images: [
-      "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      demoImage("essence mascara lash princess"),
     ],
     active: true,
     tags: ["beauty", "skin-care", "hidratacion", "lluvia"],
@@ -75,9 +72,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "HyggeHome",
     category: "home-decoration",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/thumbnail.webp",
+      demoImage("decoration swing"),
     images: [
-      "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/thumbnail.webp",
+      demoImage("decoration swing"),
     ],
     active: true,
     tags: ["home-decoration", "hogar", "interior", "lluvia"],
@@ -94,9 +91,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "LoomCraft",
     category: "mens-shirts",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+      demoImage("blue & black check shirt"),
     images: [
-      "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+      demoImage("blue & black check shirt"),
     ],
     active: true,
     tags: ["mens-shirts", "verano", "lino"],
@@ -113,9 +110,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "NexTech",
     category: "laptops",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      demoImage("apple macbook pro 14 inch space grey"),
     images: [
-      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      demoImage("apple macbook pro 14 inch space grey"),
     ],
     active: true,
     tags: ["laptops", "tecnologia", "interior"],
@@ -132,9 +129,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "HyggeHome",
     category: "furniture",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp",
+      demoImage("annibale colombo sofa"),
     images: [
-      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp",
+      demoImage("annibale colombo sofa"),
     ],
     active: true,
     tags: ["furniture", "hogar", "abrigo", "confort"],
@@ -151,9 +148,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "AndesRoast",
     category: "groceries",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/thumbnail.webp",
+      demoImage("nescafe coffee"),
     images: [
-      "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/thumbnail.webp",
+      demoImage("nescafe coffee"),
     ],
     active: true,
     tags: ["groceries", "calido", "hogar"],
@@ -170,9 +167,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "DermaPure",
     category: "skin-care",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/thumbnail.webp",
+      demoImage("vaseline men body and face lotion"),
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/thumbnail.webp",
+      demoImage("vaseline men body and face lotion"),
     ],
     active: true,
     tags: ["skin-care", "verano", "soleado", "beauty"],
@@ -189,9 +186,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "NexTech",
     category: "smartphones",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      demoImage("iphone 13 pro"),
     images: [
-      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      demoImage("iphone 13 pro"),
     ],
     active: true,
     tags: ["smartphones", "tecnologia", "ip68"],
@@ -208,9 +205,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "LoomCraft",
     category: "womens-dresses",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/thumbnail.webp",
+      demoImage("corset leather with skirt"),
     images: [
-      "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/thumbnail.webp",
+      demoImage("corset leather with skirt"),
     ],
     active: true,
     tags: ["womens-dresses", "verano", "soleado"],
@@ -227,9 +224,9 @@ export const FALLBACK_PRODUCTS: readonly Product[] = [
     brand: "HyggeHome",
     category: "home-decoration",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/thumbnail.webp",
+      demoImage("family tree photo frame"),
     images: [
-      "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/thumbnail.webp",
+      demoImage("family tree photo frame"),
     ],
     active: true,
     tags: ["home-decoration", "hogar", "abrigo", "frio"],

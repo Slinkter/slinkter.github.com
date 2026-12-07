@@ -1,13 +1,8 @@
 export { FALLBACK_PRODUCTS } from "./api/fallbackCatalog";
 export {
-  DEFAULT_CATALOG_LIMIT,
-  DUMMY_JSON_BASE_URL,
-  FAKE_STORE_BASE_URL,
-  createProductRepository,
   createSandboxProductRepository,
   productQueryKeys,
   productRepository,
-  type SandboxRepositoryDeps,
 } from "./api/productRepository";
 export {
   SANDBOX_INVENTORY_KEY,
@@ -19,16 +14,10 @@ export {
 } from "./api/sandboxStore";
 export {
   SAFE_PRODUCT_PLACEHOLDER_URL,
-  dummyJsonProductSchema,
-  dummyJsonResponseSchema,
-  fakeStoreProductSchema,
-  fakeStoreResponseSchema,
   isSafeProductImageUrl,
-  normalizeDummyJsonProduct,
-  normalizeFakeStoreProduct,
   productInputSchema,
   productSchema,
-  safeHttpsImageUrlSchema,
+  productImageSchema,
   sanitizeProductImageUrl,
 } from "./model/schema";
 export type {

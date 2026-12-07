@@ -105,7 +105,7 @@ export function PokemonCatalogWidget({
 
   const errorMessage = isAppError(error)
     ? error.message
-    : "Ocurrió un problema al consultar PokéAPI. Intenta nuevamente.";
+    : "Ocurrió un problema al cargar el catálogo. Intenta nuevamente.";
 
   return (
     <section aria-label="Catálogo Pokémon" className="space-y-5">
@@ -198,7 +198,7 @@ export function PokemonCatalogWidget({
         >
           <WifiOff className="size-4 shrink-0 text-accent" aria-hidden="true" />
           <span>
-            Modo respaldo offline activo: mostrando datos locales de Gen 1 mientras PokéAPI se recupera.
+            Modo respaldo offline activo: mostrando datos locales de Gen 1 de la demo.
           </span>
         </div>
       ) : null}

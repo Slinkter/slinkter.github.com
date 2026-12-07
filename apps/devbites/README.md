@@ -1,5 +1,7 @@
 # DevBites — Perfiles GitHub & Postres según el Clima
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 Aplicación frontend estática desplegada en **`/projects/devbites/`** que consolida perfiles públicos de GitHub en formato **Bento Grid**, un explorador de **postres y recetas** respaldado por TheMealDB y **maridaje automático según el clima** en tiempo real con Open-Meteo.
 
 ## Funcionalidades principales

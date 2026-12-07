@@ -1,5 +1,7 @@
 # Spec 01 — Directorio de personas, perfil y publicaciones
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito y alcance
 Consolidar la funcionalidad de `myprojectapi04` (User Directory), `myprojectapi02` (UserApp Pro) y `apps/workspace-crm` (`UserDirectoryPanel` y búsqueda O(1)) en una experiencia unificada dentro de **SocialGallery** (`base: /projects/socialgallery/`).
 

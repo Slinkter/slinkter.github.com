@@ -1,5 +1,7 @@
 # Spec 04 — Maridaje de Postres por Clima (`weather-pairing`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Integrar el paquete compartido `@portfolio/weather` ([ADR raíz 0004](../../../../docs/adr/0004-shared-weather-open-meteo.md)) en **DevBites** para mostrar las condiciones meteorológicas actuales del visitante y sugerir automáticamente un postre o receta acorde a la temperatura y clima en curso.
 

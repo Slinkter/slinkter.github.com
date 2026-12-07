@@ -53,7 +53,7 @@ export function OrdersPage() {
                       {getOrderStatusLabel(order.status)}
                     </Badge>
                     <Badge tone="neutral">
-                      {order.mode === "sandbox" ? "Sandbox" : "Firebase"}
+                      Sandbox
                     </Badge>
                   </div>
                   <p className="text-xs text-content-muted">

@@ -23,7 +23,7 @@ export const db_projectbasics = [
     tags: [
       "React 19",
       "TypeScript",
-      "Firebase",
+      "Zustand",
       "TanStack Query",
       "Tailwind v4",
     ],
@@ -32,6 +32,6 @@ export const db_projectbasics = [
     name: "SocialGallery — Directory, Carousel & Cats",
     image: socialgalleryImg,
     link: "/projects/socialgallery/",
-    tags: ["React 19", "TypeScript", "Open-Meteo", "Zod", "Tailwind v4"],
+    tags: ["React 19", "TypeScript", "Demo local", "Zod", "Tailwind v4"],
   },
 ];

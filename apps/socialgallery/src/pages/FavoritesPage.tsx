@@ -100,7 +100,7 @@ export function FavoritesPage() {
       {items.length === 0 ? (
         <EmptyState
           title="Todavía no tienes favoritos"
-          description="Guarda fotografías del carrusel Picsum o imágenes de la galería TheCatAPI y aparecerán aquí incluso al recargar la página."
+          description="Guarda fotografías del carrusel o imágenes de la galería y aparecerán aquí incluso al recargar la página."
           icon={<Heart className="size-6" />}
           action={
             <Link
@@ -143,7 +143,7 @@ export function FavoritesPage() {
                     tone={item.source === "picsum" ? "accent" : "neutral"}
                     className="absolute left-3 top-3"
                   >
-                    {item.source === "picsum" ? "Picsum" : "TheCatAPI"}
+                    {item.source === "picsum" ? "Foto" : "Gato"}
                   </Badge>
                 </div>
 

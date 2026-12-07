@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import { describe, expect, it } from "vitest";
 import { ORDERS_STORAGE_KEY, useOrderStore } from "@/entities/order";
 import { createSandboxProductRepository } from "@/entities/product";
@@ -68,12 +69,12 @@ describe("placeSimulatedOrder", () => {
       }),
       items: [
         {
-          productId: "dj-1",
+          productId: "local-1",
           title: "Gafas Solares Polaris UV400",
           price: 45,
           quantity: 1,
           thumbnail:
-            "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+            demoImage("demo"),
         },
       ],
       subtotal: 45,
@@ -99,12 +100,12 @@ describe("placeSimulatedOrder", () => {
       form: buildValidForm(),
       items: [
         {
-          productId: "dj-1",
+          productId: "local-1",
           title: "Gafas Solares Polaris UV400",
           price: 45,
           quantity: 2,
           thumbnail:
-            "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+            demoImage("demo"),
         },
       ],
       subtotal: 90,
@@ -129,8 +130,8 @@ describe("placeSimulatedOrder", () => {
     expect(persistedRaw).not.toContain("4532 0151 1283 0366");
     expect(persistedRaw).not.toContain("456");
 
-    const updatedProduct = await repository.getProductById("dj-1");
-    expect(updatedProduct?.stock).toBe(6);
+    const updatedProduct = await repository.getProductById("local-1");
+    expect(updatedProduct?.stock).toBe(16);
   });
 
   it("permite pago con transferencia demo sin exigir tarjeta y rechaza carrito vacío", async () => {
@@ -156,12 +157,12 @@ describe("placeSimulatedOrder", () => {
       }),
       items: [
         {
-          productId: "dj-2",
+          productId: "local-2",
           title: "Perfume Cítrico Brisa 100ml",
           price: 62.5,
           quantity: 1,
           thumbnail:
-            "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp",
+            demoImage("demo"),
         },
       ],
       subtotal: 62.5,

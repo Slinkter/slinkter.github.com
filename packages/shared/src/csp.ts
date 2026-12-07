@@ -1,25 +1,18 @@
 import type { Plugin } from "vite";
 
-export interface CspOptions {
-  connectSrc?: string[];
-  imgSrc?: string[];
-}
-
 /**
  * Inyecta una Content Security Policy estricta solo en el build de producción
- * (en desarrollo rompería HMR de Vite).
+ * (en desarrollo rompería HMR de Vite). Las apps son demos: el navegador
+ * bloquea cualquier conexión o imagen externa.
  */
-export function createCspPlugin({ connectSrc = [], imgSrc = [] }: CspOptions = {}): Plugin {
-  const connectSources = ["'self'", "https://api.open-meteo.com", ...connectSrc].join(" ");
-  const imgSources = ["'self'", "data:", "https:", ...imgSrc].join(" ");
-
+export function createCspPlugin(): Plugin {
   const policy = [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    `img-src ${imgSources}`,
+    "img-src 'self' data:",
     "font-src 'self' data:",
-    `connect-src ${connectSources}`,
+    "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

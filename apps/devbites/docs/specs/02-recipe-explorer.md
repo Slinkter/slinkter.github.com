@@ -1,5 +1,7 @@
 # Spec 02 — Explorador de Recetas y Postres (`recipe-explorer`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Rescatar la experiencia de exploración y detalle de recetas de `myprojectapi09` y `apps/food-recipe`, migrando el origen de datos a **TheMealDB API** (`https://www.themealdb.com/api/json/v1/1/`, HTTPS gratuito sin API key) con foco principal en la categoría **Dessert** y soporte para búsqueda general de recetas.
 

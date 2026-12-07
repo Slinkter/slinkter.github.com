@@ -1,5 +1,7 @@
 # Spec 03 — Recomendaciones por Desarrollador y Favoritos (`dev-recommendations`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Materializar la propuesta central de **DevBites**: conectar perfiles reales de GitHub con el catálogo de postres y recetas, permitiendo que los desarrolladores consultados "pidan" o reciban recomendaciones de postres y conservando una lista de favoritos persistida en el navegador con contador global en la barra de navegación.
 

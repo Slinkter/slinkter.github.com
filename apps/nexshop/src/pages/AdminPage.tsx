@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -7,7 +8,6 @@ import {
   Edit3,
   Eye,
   EyeOff,
-  Lock,
   Plus,
   ShieldCheck,
   Trash2,
@@ -44,7 +44,7 @@ import {
   createAdminProduct,
   deleteAdminProduct,
   getAdminDashboardMetrics,
-  resolveAdminAccess,
+  ADMIN_DEMO_NOTICE,
   toggleAdminProductActive,
   transitionAdminOrderStatus,
   updateAdminProduct,
@@ -77,7 +77,7 @@ const EMPTY_PRODUCT_FORM: ProductFormState = {
 export function AdminPage() {
   const queryClient = useQueryClient();
   const baseId = useId();
-  const access = resolveAdminAccess();
+  const access = ADMIN_DEMO_NOTICE;
 
   const orders = useOrderStore((state) => state.orders);
 
@@ -101,7 +101,6 @@ export function AdminPage() {
     queryKey: productQueryKeys.list(true),
     queryFn: ({ signal }) =>
       productRepository.listProducts({ includeInactive: true, signal }),
-    enabled: access.allowed,
   });
 
   const metrics = useMemo(
@@ -118,35 +117,6 @@ export function AdminPage() {
         .includes(query),
     );
   }, [products, searchTerm]);
-
-  if (!access.allowed) {
-    return (
-      <div className="mx-auto max-w-2xl py-8">
-        <Card className="p-6">
-          <div className="flex flex-col items-center text-center">
-            <div className="mb-3 rounded-full bg-danger/10 p-3 text-danger-content">
-              <Lock className="size-7" aria-hidden="true" />
-            </div>
-            <Badge tone="danger" className="mb-2">
-              {access.badgeLabel}
-            </Badge>
-            <h1 className="font-display text-2xl font-bold text-content">
-              {access.noticeTitle}
-            </h1>
-            <p className="mt-2 max-w-lg text-sm text-content-muted">
-              {access.noticeDescription}
-            </p>
-            <Link
-              to="/"
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
-            >
-              Regresar al catálogo
-            </Link>
-          </div>
-        </Card>
-      </div>
-    );
-  }
 
   const openCreateForm = () => {
     setEditingProduct(null);
@@ -187,7 +157,7 @@ export function AdminPage() {
       stock: Number(formState.stock),
       category: formState.category,
       brand: formState.brand || "NexShop",
-      thumbnail: formState.thumbnail,
+      thumbnail: formState.thumbnail || demoImage(formState.title),
     };
 
     const result = editingProduct
@@ -246,7 +216,7 @@ export function AdminPage() {
             <h1 className="font-display text-3xl font-bold tracking-tight text-content">
               Panel de Administración
             </h1>
-            <Badge tone={access.mode === "sandbox" ? "warning" : "success"}>
+            <Badge tone="warning">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
               {access.badgeLabel}
             </Badge>
@@ -726,21 +696,6 @@ export function AdminPage() {
                   error={formErrors.brand}
                 />
               </div>
-
-              <Input
-                id={`${baseId}-thumbnail`}
-                type="url"
-                label="URL de imagen (https:// obligatorio)"
-                placeholder="https://cdn.dummyjson.com/..."
-                value={formState.thumbnail}
-                onChange={(event) =>
-                  setFormState((prev) => ({
-                    ...prev,
-                    thumbnail: event.target.value,
-                  }))
-                }
-                error={formErrors.thumbnail}
-              />
 
               <div className="flex justify-end gap-2 pt-2">
                 <Button variant="secondary" onClick={closeForm}>

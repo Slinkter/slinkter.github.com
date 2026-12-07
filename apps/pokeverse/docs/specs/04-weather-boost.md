@@ -1,5 +1,7 @@
 # Spec 04 — `weather-boost`: Tipos Pokémon potenciados por clima (`@portfolio/weather`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito
 Integrar el paquete compartido `@portfolio/weather` (Open-Meteo + geolocalización bajo demanda con fallback a Lima, según ADR-0004 raíz) para mostrar qué tipos de Pokémon están potenciados según el clima actual del visitante y permitir filtrarlos en un solo clic.
 

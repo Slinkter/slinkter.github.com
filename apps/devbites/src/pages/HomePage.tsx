@@ -48,7 +48,7 @@ export function HomePage({ weatherState }: HomePageProps) {
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">
           Inspecciona perfiles reales de GitHub sin token, descubre postres de
-          TheMealDB adaptados a la temperatura actual y guarda recomendaciones
+          la demo adaptados a la temperatura actual y guarda recomendaciones
           personalizadas para tu equipo.
         </p>
       </section>

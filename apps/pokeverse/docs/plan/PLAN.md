@@ -1,5 +1,7 @@
 # Plan de Trabajo por Fases — `apps/pokeverse`
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 Referencia: [Spec 01](../specs/01-pokemon-catalog.md), [Spec 02](../specs/02-multiverse-characters.md), [Spec 03](../specs/03-collectibles-deck.md), [Spec 04](../specs/04-weather-boost.md), [ADR-0001](../adr/0001-lru-cache-and-seed-fallback.md), [ADR-0002](../adr/0002-unified-collectible-favorites.md).
 
 ## Fase A — Fundación, routing SPA y entidades de dominio

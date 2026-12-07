@@ -1,5 +1,7 @@
 # Spec 02 — Carrusel fotográfico accesible (Picsum Photos)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## 1. Propósito y alcance
 Integrar el flujo de `myprojectapi06` (Galería Picsum) dentro de **SocialGallery**, reemplazando la dependencia heredada de Material Tailwind por un carrusel fotográfico ligero, accesible por teclado y estilizado exclusivamente con **Tailwind CSS v4** (tokens semánticos `--ds-*`) y primitivos de `@portfolio/ui`.
 

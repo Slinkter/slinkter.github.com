@@ -6,6 +6,9 @@ Demo en producción: **[https://slinkter.github.io/](https://slinkter.github.io/
 
 ## Aplicaciones desplegadas
 
+> **Modo demo ([ADR-0009](docs/adr/0009-apps-demo-sin-red.md)):** las 4 apps no se conectan a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
+
 | App | Ruta pública | Qué resuelve | Uso del clima (`@portfolio/weather`) | Documentación |
 |---|---|---|---|---|
 | **DevBites** | [`/projects/devbites/`](https://slinkter.github.io/projects/devbites/) | Perfiles de GitHub (caché LRU + manejo de rate-limit) que exploran y recomiendan postres/recetas con checklist de ingredientes. | Sugiere postres fríos (`>= 23 °C`) o reconfortantes (`< 23 °C` / lluvia). | [README](apps/devbites/README.md) · [Specs](apps/devbites/docs/specs) · [ADRs](apps/devbites/docs/adr) |

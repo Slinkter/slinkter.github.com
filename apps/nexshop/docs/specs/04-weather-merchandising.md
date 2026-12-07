@@ -1,5 +1,7 @@
 # Spec 04: Merchandising por Clima y Aviso Dinámico de Envío (`@portfolio/weather`)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Propósito
 Integrar el paquete compartido `@portfolio/weather` en **NexShop** para ofrecer recomendaciones contextuales de productos basadas en las condiciones meteorológicas actuales y mostrar un aviso logístico dinámico de envío en el catálogo y el checkout, respetando la privacidad de geolocalización (Lima por defecto + solicitud explícita).
 

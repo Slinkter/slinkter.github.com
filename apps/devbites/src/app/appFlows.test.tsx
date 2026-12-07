@@ -101,7 +101,7 @@ describe("DevBites — flujos principales de páginas e integración MSW", () =>
     await user.click(screen.getByRole("button", { name: /Consultar perfil/i }));
 
     expect(
-      await screen.findByText(/Límite temporal de GitHub API alcanzado/i),
+      await screen.findByText(/Límite temporal de consultas alcanzado/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Reinicio estimado:/i)).toBeInTheDocument();
   });

@@ -10,7 +10,6 @@ import { cn } from "@portfolio/shared";
 import { AppShell, Badge, Button } from "@portfolio/ui";
 import { WeatherWidget, type VisitorWeatherState } from "@portfolio/weather";
 import { calculateCartTotals, useCartStore } from "@/features/cart";
-import { appEnv } from "@/shared";
 import { CartDrawer } from "./CartDrawer";
 
 export interface NexShopLayoutProps {
@@ -45,8 +44,8 @@ export function NexShopLayout({ weatherState, children }: NexShopLayoutProps) {
             <span className="font-display text-base font-bold tracking-tight text-content">
               NexShop
             </span>
-            <Badge tone={appEnv.isSandbox ? "warning" : "success"} className="hidden sm:inline-flex">
-              {appEnv.isSandbox ? "Modo Demo (Sandbox)" : "Modo Firebase"}
+            <Badge tone="warning" className="hidden sm:inline-flex">
+              Modo Demo (Sandbox)
             </Badge>
           </div>
         }

@@ -547,7 +547,7 @@ export function PeopleDirectoryWidget({
                   message={
                     usersQuery.error instanceof Error
                       ? usersQuery.error.message
-                      : "No se pudo consultar JSONPlaceholder."
+                      : "No se pudo cargar el directorio."
                   }
                   onRetry={() => void usersQuery.refetch()}
                 />

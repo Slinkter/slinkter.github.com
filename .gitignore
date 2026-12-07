@@ -68,7 +68,7 @@ lerna-debug.log*
 *.local
 
 # ============================================================================
-# AI Assistants, Prompts & Internal Agent Metadata (Hide from Recruiters)
+# AI Assistants, Prompts & Internal Agent Metadata (AGENTS.md, CLAUDE.md y GEMINI.md sí se versionan)
 # ============================================================================
 .agent
 .agent/
@@ -85,12 +85,6 @@ lerna-debug.log*
 .gemini
 .gemini/
 **/.gemini/
-GEMINI.md
-**/GEMINI.md
-AGENTS.md
-**/AGENTS.md
-CLAUDE.md
-**/CLAUDE.md
 QWEN.md
 **/QWEN.md
 *prompt*.md

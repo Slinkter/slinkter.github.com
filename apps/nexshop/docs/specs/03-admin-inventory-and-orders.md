@@ -1,5 +1,7 @@
 # Spec 03: Panel de Administración, Inventario y Pedidos
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Propósito
 Proveer un panel de gestión para **NexShop** (`/projects/nexshop/admin`) donde evaluar el CRUD completo de inventario y el cambio de estado de pedidos, manteniendo **seguridad estricta sin autoselección de rol `admin` desde el cliente** en Modo Firebase y habilitando una experiencia de evaluación segura para reclutadores en Modo Sandbox/Demo.
 

@@ -1,5 +1,7 @@
 # ADR-0001: Repositorio Dual Intercambiable (Sandbox/DummyJSON + Firebase Opcional)
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Contexto
 **NexShop** unifica lo mejor de `myprojectapi12` (e-commerce con Firebase Auth/Firestore) y `myprojectapi10` (catálogo público tipo FakeStore). Durante la auditoría de Fase 0 se identificó que las aplicaciones dependientes de credenciales Firebase privadas fallan o quedan bloqueadas para reclutadores y en builds estáticos de CI/GitHub Pages cuando no existen variables `VITE_FIREBASE_*`.
 

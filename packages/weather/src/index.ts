@@ -1,3 +1,4 @@
+export { weatherDemoRoute } from "./demo";
 export {
   DEFAULT_LIMA_LOCATION,
   mapWmoCode,

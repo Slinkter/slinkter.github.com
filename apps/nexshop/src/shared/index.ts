@@ -1,11 +1,4 @@
 export {
-  appEnv,
-  resolveAppEnv,
-  type AppEnv,
-  type AppMode,
-  type FirebaseConfig,
-} from "./config/env";
-export {
   formatCategoryLabel,
   formatCurrency,
   formatDateTime,

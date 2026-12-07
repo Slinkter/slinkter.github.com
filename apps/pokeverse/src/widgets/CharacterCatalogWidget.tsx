@@ -87,7 +87,7 @@ export function CharacterCatalogWidget() {
 
   const errorMessage = isAppError(error)
     ? error.message
-    : "No fue posible consultar Rick and Morty API. Intenta nuevamente.";
+    : "No fue posible cargar los personajes. Intenta nuevamente.";
 
   return (
     <section aria-label="Catálogo de personajes de Rick and Morty" className="space-y-5">

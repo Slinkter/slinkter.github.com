@@ -30,7 +30,7 @@ export function RateLimitBanner({
           </span>
           <div className="space-y-1">
             <h3 className="text-sm font-semibold text-content">
-              Límite temporal de GitHub API alcanzado
+              Límite temporal de consultas alcanzado
             </h3>
             <p className="text-sm text-content-muted">{info.message}</p>
             {info.resetTimeLabel && (

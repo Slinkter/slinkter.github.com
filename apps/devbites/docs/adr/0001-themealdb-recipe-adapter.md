@@ -1,5 +1,7 @@
 # ADR-0001: Uso de TheMealDB detrás de un repositorio intercambiable frente a Forkify v1
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Estado
 Aceptado
 

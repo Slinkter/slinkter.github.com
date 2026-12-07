@@ -1,5 +1,7 @@
 # ADR-0002: Colección unificada de favoritos con repositorio desacoplado y Zustand v5
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Estado
 Aceptada (Fase 2 — Diseño de `apps/pokeverse`).
 

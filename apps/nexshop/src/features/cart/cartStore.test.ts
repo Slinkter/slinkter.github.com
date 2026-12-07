@@ -1,3 +1,4 @@
+import { demoImage } from "@portfolio/shared";
 import { describe, expect, it } from "vitest";
 import type { Product } from "@/entities/product";
 import { CART_STORAGE_KEY, useCartStore } from "./model/cartStore";
@@ -20,9 +21,9 @@ function makeProduct(overrides?: Partial<Product>): Product {
     brand: "Solarix",
     category: "sunglasses",
     thumbnail:
-      "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+      demoImage("demo"),
     images: [
-      "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp",
+      demoImage("demo"),
     ],
     active: true,
     tags: ["sunglasses"],

@@ -1,5 +1,7 @@
 # NexShop — Tienda E-Commerce & Gestión Admin
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 Aplicación SPA de comercio electrónico construida con **React 19**, **TypeScript estricto**, **Vite 8**, **Tailwind CSS v4 (tokens semánticos)**, **TanStack Query v5**, **Zustand v5** y **Zod v4**, bajo arquitectura **Feature-Sliced Design (FSD)**.
 
 > Ruta de despliegue: `/projects/nexshop/`

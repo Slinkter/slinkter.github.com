@@ -1,5 +1,7 @@
 # ADR-0001: Carga paralela perfil/publicaciones con TanStack Query v5 y degradación elegante
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 ## Estado
 Aceptado — 2026-12-07
 

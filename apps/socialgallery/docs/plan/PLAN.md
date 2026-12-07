@@ -1,5 +1,7 @@
 # Plan de Trabajo — `apps/socialgallery`
 
+> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+
 Plan detallado por fases (A–E) para construir **SocialGallery** (`base: /projects/socialgallery/`) siguiendo FSD estricto (`app -> pages -> widgets -> features -> entities -> shared`), TypeScript 6 estricto (cero `any`), Tailwind CSS v4 con tokens semánticos `--ds-*` y cobertura >= 80% en `entities/` y `features/`.
 
 ## Fase A — Base del paquete y configuración
