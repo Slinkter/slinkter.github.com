@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para NexShop.
+// Principio de mínimo privilegio: denegación por defecto y autorización
+// administrativa basada exclusivamente en Firebase Custom Claims
+// (`request.auth.token.admin == true`), nunca en campos editables por el cliente.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isSafeHttpsUrl(value) {
+      return value is string && value.matches('^https://.+');
+    }
+
+    function isValidProductData(data) {
+      return data.keys().hasAll([
+          'title',
+          'description',
+          'price',
+          'stock',
+          'category',
+          'thumbnail',
+          'active'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 1000
+        && data.price is number && data.price > 0
+        && data.stock is int && data.stock >= 0
+        && data.category is string && data.category.size() >= 2
+        && isSafeHttpsUrl(data.thumbnail)
+        && data.active is bool;
+    }
+
+    // Catálogo de productos:
+    // - Lectura pública únicamente de productos activos (`active == true`).
+    // - Administradores verificados pueden leer y gestionar cualquier producto.
+    match /products/{productId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin() && isValidProductData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Perfiles de usuario:
+    // - Cada usuario solo puede leer su propio perfil.
+    // - En creación, solo puede crear su propio documento sin asignar `role == 'admin'`.
+    // - En actualización, nunca puede modificar `role` ni `isSuspended`.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && (!('role' in request.resource.data) || request.resource.data.role == 'buyer')
+        && (!('isSuspended' in request.resource.data) || request.resource.data.isSuspended == false);
+      allow update: if isOwner(uid)
+        && request.resource.data.get('role', 'buyer') == resource.data.get('role', 'buyer')
+        && request.resource.data.get('isSuspended', false) == resource.data.get('isSuspended', false);
+      allow delete: if isAdmin();
+    }
+
+    // Pedidos:
+    // - Lectura solo para el dueño del pedido o un administrador verificado.
+    // - Creación autenticada vinculada al propio `uid`, estado inicial `pending`,
+    //   totales válidos y sin almacenar jamás número de tarjeta ni CVC.
+    // - Actualización y eliminación restringidas a administradores verificados.
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.total is number && request.resource.data.total >= 0
+        && !('cardNumber' in request.resource.data)
+        && !('cardCvc' in request.resource.data)
+        && !('cvc' in request.resource.data);
+      allow update: if isAdmin()
+        && request.resource.data.status in ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+      allow delete: if isAdmin();
+    }
+
+    // Denegación explícita por defecto para cualquier otra colección o ruta.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

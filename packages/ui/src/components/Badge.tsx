@@ -1,0 +1,29 @@
+import type { HTMLAttributes } from "react";
+import { cn } from "@portfolio/shared";
+
+export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger";
+
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  tone?: BadgeTone;
+}
+
+const TONE_CLASSES: Record<BadgeTone, string> = {
+  neutral: "bg-surface-elevated text-content border-line",
+  accent: "bg-accent-solid text-on-accent border-transparent",
+  success: "bg-success text-on-success border-transparent",
+  warning: "bg-warning text-on-warning border-transparent",
+  danger: "bg-danger text-on-danger border-transparent",
+};
+
+export function Badge({ tone = "neutral", className, ...props }: BadgeProps) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+        TONE_CLASSES[tone],
+        className,
+      )}
+      {...props}
+    />
+  );
+}

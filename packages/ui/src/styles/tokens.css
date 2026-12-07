@@ -1,0 +1,111 @@
+/*
+ * Tokens del Design System @portfolio/ui (claro / oscuro).
+ * Todos los pares texto/fondo cumplen WCAG 2.2 AA (>= 4.5:1 normal, >= 3:1 UI).
+ */
+@layer base {
+  :root {
+    --ds-canvas: #f8fafc;
+    --ds-surface: #ffffff;
+    --ds-surface-elevated: #f1f5f9;
+    --ds-line: #e2e8f0;
+    --ds-line-control: #64748b;
+    --ds-line-danger: #c10007;
+    --ds-content: #0f172b;
+    --ds-content-muted: #45556c;
+    --ds-primary: #0f172b;
+    --ds-primary-hover: #1d293d;
+    --ds-on-primary: #ffffff;
+    --ds-secondary: #e2e8f0;
+    --ds-secondary-hover: #cbd5e1;
+    --ds-on-secondary: #0f172b;
+    --ds-danger: #c10007;
+    --ds-danger-hover: #9f0712;
+    --ds-on-danger: #ffffff;
+    --ds-danger-content: #9f0712;
+    --ds-success: #047857;
+    --ds-on-success: #ffffff;
+    --ds-warning: #b45309;
+    --ds-on-warning: #ffffff;
+    --ds-accent: #1447e6;
+    --ds-accent-solid: #1447e6;
+    --ds-on-accent: #ffffff;
+    --ds-focus: #155dfc;
+    --ds-skeleton: #e2e8f0;
+    --ds-disabled: #e2e8f0;
+    --ds-on-disabled: #45556c;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --ds-canvas: #020618;
+    --ds-surface: #0f172b;
+    --ds-surface-elevated: #1e293b;
+    --ds-line: #1d293d;
+    --ds-line-control: #64748b;
+    --ds-line-danger: #ff6467;
+    --ds-content: #f8fafc;
+    --ds-content-muted: #cbd5e1;
+    --ds-primary: #2563eb;
+    --ds-primary-hover: #1d4ed8;
+    --ds-on-primary: #ffffff;
+    --ds-secondary: #314158;
+    --ds-secondary-hover: #45556c;
+    --ds-on-secondary: #ffffff;
+    --ds-danger: #c10007;
+    --ds-danger-hover: #9f0712;
+    --ds-on-danger: #ffffff;
+    --ds-danger-content: #ffa2a2;
+    --ds-success: #10b981;
+    --ds-on-success: #022c22;
+    --ds-warning: #f59e0b;
+    --ds-on-warning: #0f172b;
+    --ds-accent: #8ec5ff;
+    --ds-accent-solid: #1447e6;
+    --ds-on-accent: #ffffff;
+    --ds-focus: #51a2ff;
+    --ds-skeleton: #314158;
+    --ds-disabled: #1d293d;
+    --ds-on-disabled: #90a1b9;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-surface-elevated: var(--ds-surface-elevated);
+  --color-line: var(--ds-line);
+  --color-line-control: var(--ds-line-control);
+  --color-line-danger: var(--ds-line-danger);
+  --color-content: var(--ds-content);
+  --color-content-muted: var(--ds-content-muted);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-on-primary: var(--ds-on-primary);
+  --color-secondary: var(--ds-secondary);
+  --color-secondary-hover: var(--ds-secondary-hover);
+  --color-on-secondary: var(--ds-on-secondary);
+  --color-danger: var(--ds-danger);
+  --color-danger-hover: var(--ds-danger-hover);
+  --color-on-danger: var(--ds-on-danger);
+  --color-danger-content: var(--ds-danger-content);
+  --color-success: var(--ds-success);
+  --color-on-success: var(--ds-on-success);
+  --color-warning: var(--ds-warning);
+  --color-on-warning: var(--ds-on-warning);
+  --color-accent: var(--ds-accent);
+  --color-accent-solid: var(--ds-accent-solid);
+  --color-on-accent: var(--ds-on-accent);
+  --color-focus: var(--ds-focus);
+  --color-skeleton: var(--ds-skeleton);
+  --color-disabled: var(--ds-disabled);
+  --color-on-disabled: var(--ds-on-disabled);
+}
+
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+  --text-display: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+}
