@@ -103,7 +103,7 @@ export function DeveloperBentoWidget({
           Perfil de GitHub y repositorios recientes
         </h2>
         <p className="text-sm text-content-muted">
-          Consulta perfiles públicos de GitHub en formato Bento Grid y asocia sus
+          Consulta perfiles de ejemplo en formato Bento Grid y asocia sus
           postres favoritos para compartir recomendaciones.
         </p>
       </div>
@@ -193,9 +193,9 @@ export function DeveloperBentoWidget({
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => selectDeveloper("octocat")}
+                  onClick={() => selectDeveloper("slinkter")}
                 >
-                  Probar con @octocat
+                  Probar con @slinkter
                 </Button>
               }
             />

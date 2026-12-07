@@ -12,7 +12,7 @@ Estado: **Hecho** (implementado según el código), **Parcial** (con hallazgo en
 | HU-P02 | Como visitante quiero navegar entre secciones para llegar a lo que me interesa | [P-01](specs/01-portada.md) | Parcial (A11Y-03) |
 | HU-P03 | Como líder técnico quiero abrir las demos para evaluar el trabajo | [P-01](specs/01-portada.md) | Parcial (A11Y-04) |
 | HU-P04 | Como visitante quiero ver la ficha de una app Android para conocer sus módulos | [P-01](specs/01-portada.md) | Parcial (A11Y-02) |
-| HU-P05 | Como visitante quiero cambiar entre tema claro y oscuro para leer con comodidad | [P-01](specs/01-portada.md) | Parcial (A11Y-01, WEB-03) |
+| HU-P05 | Como visitante quiero cambiar entre tema claro y oscuro para leer con comodidad | [P-01](specs/01-portada.md) | Parcial (WEB-03) |
 | HU-P06 | Como cliente quiero enviar un mensaje para iniciar una conversación | [P-02](specs/02-contacto.md) | Parcial (SEC-01 a SEC-04) |
 | HU-P07 | Como remitente quiero consultar el estado con mi código para saber si llegó | [P-02](specs/02-contacto.md) | Parcial (SEC-06) |
 

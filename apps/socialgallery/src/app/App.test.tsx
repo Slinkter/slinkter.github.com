@@ -24,7 +24,7 @@ describe("app/App — integración de rutas y contador de favoritos", () => {
     render(<App queryClient={createTestClient()} />);
 
     expect(
-      await screen.findByRole("heading", { name: /Directorio Social & Clima en Vivo/i }),
+      await screen.findByRole("heading", { name: /Directorio Social & Clima Simulado/i }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: "Galería" }));

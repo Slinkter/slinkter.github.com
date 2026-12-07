@@ -157,3 +157,13 @@ test("PokeVerse muestra la pestaña Colección dentro de la pantalla móvil", as
   expect(box).not.toBeNull();
   expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(375);
 });
+
+test("DevBites: cada sugerencia visible devuelve resultados en la demo", async ({ page }) => {
+  await page.goto("/projects/devbites/");
+  for (const login of ["slinkter", "ada-demo", "bruno-demo", "carla-demo"]) {
+    await page.getByRole("button", { name: new RegExp(`^@?${login}$`, "i") }).click();
+    await expect(page.getByText(`@${login}`).first()).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Buscar “ice cream”" }).click();
+  await expect(page.getByText("Ice cream de lúcuma").first()).toBeVisible();
+});

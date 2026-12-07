@@ -136,7 +136,7 @@ export function RecommendRecipeControl({
             <Input
               id={userInputId}
               label="Usuario de GitHub"
-              placeholder="Ej. octocat"
+              placeholder="Ej. ada-demo"
               value={customUsername}
               onChange={(event) => {
                 setCustomUsername(event.target.value);

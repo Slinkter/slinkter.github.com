@@ -41,13 +41,13 @@ export function HomePage({ weatherState }: HomePageProps) {
     <div className="space-y-10">
       <section className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-          Perfiles GitHub · Catálogo de Postres · Clima en Vivo
+          Perfiles GitHub · Catálogo de Postres · Demo local
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-content sm:text-4xl">
           DevBites: código abierto y postres para cada clima
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">
-          Inspecciona perfiles reales de GitHub sin token, descubre postres de
+          Inspecciona perfiles de ejemplo al estilo GitHub, descubre postres de
           la demo adaptados a la temperatura actual y guarda recomendaciones
           personalizadas para tu equipo.
         </p>

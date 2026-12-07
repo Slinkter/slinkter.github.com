@@ -60,7 +60,7 @@ function App() {
   }, [scrollY]);
 
   return (
-    <div className="min-h-screen text-content-main font-sans selection:bg-brand-primary selection:text-white">
+    <div className="min-h-screen text-content-main font-sans selection:bg-brand-primary selection:text-brand-on">
       <Navbar />
       <Hero />
 

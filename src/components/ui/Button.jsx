@@ -32,7 +32,7 @@ const Button = ({
 
   const variants = {
     primary:
-      "bg-brand-primary hover:opacity-90 text-white shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 focus-visible:ring-brand-primary",
+      "bg-brand-primary hover:opacity-90 text-brand-on shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 focus-visible:ring-brand-primary",
     secondary:
       "bg-surface-elevated hover:bg-surface-base text-content-main border border-separator shadow-sm hover:scale-105 active:scale-95 focus-visible:ring-separator",
     neutral:

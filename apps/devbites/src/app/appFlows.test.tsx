@@ -31,8 +31,9 @@ describe("DevBites — flujos principales de páginas e integración MSW", () =>
       "true",
     );
 
-    // Seleccionar perfil sugerido @octocat -> Bento Grid + repositorios
-    await user.click(screen.getByRole("button", { name: "@octocat" }));
+    // Consultar el perfil @octocat -> Bento Grid + repositorios
+    await user.type(screen.getByLabelText(/Buscar desarrollador/i), "octocat");
+    await user.click(screen.getByRole("button", { name: /Consultar perfil/i }));
     expect(await screen.findByText("The Octocat")).toBeInTheDocument();
     expect(await screen.findByText("Hello-World")).toBeInTheDocument();
 

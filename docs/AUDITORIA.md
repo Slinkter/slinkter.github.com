@@ -22,7 +22,7 @@ No se ejecutó: Lighthouse, lector de pantalla, NexShop contra un Firebase real,
 
 ## Actualización: apps en modo demo
 
-Tras [ADR-0009](adr/0009-apps-demo-sin-red.md): FUN-01 queda resuelto (se retiró Firebase) y `pnpm audit --prod` del workspace no reporta avisos. La tabla de comprobaciones refleja el estado anterior. SEC-*, A11Y-* y `functions/` siguen abiertos.
+Tras [ADR-0009](adr/0009-apps-demo-sin-red.md): FUN-01 queda resuelto (se retiró Firebase) y `pnpm audit --prod` del workspace no reporta avisos. La tabla de comprobaciones refleja el estado anterior. SEC-*, A11Y-02 a A11Y-05 y `functions/` siguen abiertos. A11Y-01 se corrigió con `--brand-primary` más oscuro en tema claro y el token `--on-brand`.
 
 ## Hallazgos
 
@@ -53,7 +53,7 @@ Prioridad: **P0** corregir antes de publicar, **P1** siguiente iteración, **P2*
 
 | ID | P | Hallazgo | Evidencia | Acción |
 |---|---|---|---|---|
-| A11Y-01 | P0 | Contraste del color de marca: 1.80:1 con texto blanco y 1.71:1 como texto sobre el fondo claro (mínimo 4.5:1) | `src/index.css:15` | Token de texto más oscuro en tema claro; texto oscuro sobre cian |
+| A11Y-01 | Resuelto | Contraste del color de marca: 1.80:1 con texto blanco y 1.71:1 como texto sobre el fondo claro (mínimo 4.5:1) | `src/index.css:15` | Token de texto más oscuro en tema claro; texto oscuro sobre cian |
 | A11Y-02 | P1 | El modal no mueve, atrapa ni devuelve el foco | `AppShowcaseModal.jsx` | `<dialog>` nativo |
 | A11Y-03 | P1 | Sin `<main>` ni enlace para saltar al contenido | `src/App.jsx` | Añadirlos |
 | A11Y-04 | P1 | El enlace de demo sobre la imagen es invisible al recibir foco por teclado | `ProjectCard.jsx` | `group-focus-within` |

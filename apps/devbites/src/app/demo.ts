@@ -18,7 +18,8 @@ const RECIPES = [
   ["1", "Cheesecake de maracuyá", "Dessert", "Queso crema", "250 g"],
   ["2", "Suspiro limeño", "Dessert", "Leche condensada", "1 lata"],
   ["3", "Mazamorra morada", "Dessert", "Maíz morado", "500 g"],
-  ["4", "Helado de lúcuma", "Dessert", "Pulpa de lúcuma", "300 g"],
+  ["4", "Ice cream de lúcuma", "Dessert", "Pulpa de lúcuma", "300 g"],
+  ["7", "Chocolate cake", "Dessert", "Cacao", "100 g"],
   ["5", "Picarones", "Dessert", "Zapallo", "400 g"],
   ["6", "Arroz con leche", "Dessert", "Arroz", "200 g"],
 ].map(([id = "", title = "", category = "", ingredient = "", measure = ""]) => ({

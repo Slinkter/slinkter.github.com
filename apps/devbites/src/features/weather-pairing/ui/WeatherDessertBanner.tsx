@@ -80,7 +80,7 @@ function WeatherDessertBannerView({
                 </Badge>
               )}
               <span className="text-xs font-medium text-content-muted">
-                Maridaje por clima en tiempo real
+                Maridaje por clima simulado
               </span>
             </div>
 

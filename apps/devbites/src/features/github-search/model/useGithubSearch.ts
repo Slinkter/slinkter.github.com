@@ -17,10 +17,10 @@ import {
 
 /** Perfiles sugeridos de acceso rápido sin consumir cuota al montar. */
 export const SUGGESTED_DEVELOPERS = [
-  "octocat",
-  "gaearon",
-  "sindresorhus",
-  "torvalds",
+  "slinkter",
+  "ada-demo",
+  "bruno-demo",
+  "carla-demo",
 ] as const;
 
 /** Información normalizada cuando la API pública de GitHub alcanza su límite temporal. */

@@ -8,7 +8,7 @@
 | Tailwind | v4 | v3 |
 | Tipografía | Inter + Space Grotesk (local) | Plus Jakarta Sans (Google Fonts) |
 | Componentes | `@portfolio/ui` (TS) | `src/components/ui` (JS) |
-| Contraste | Verificado por test | Falla con el color de marca |
+| Contraste | Verificado por test | Color de marca corregido, sin test |
 
 El sistema de referencia es `@portfolio/ui`. La portada conserva su identidad (ver [ADR-0008](adr/0008-dos-capas-de-design-system.md)).
 
@@ -37,7 +37,7 @@ El sistema de referencia es `@portfolio/ui`. La portada conserva su identidad (v
 | `ErrorBoundary`, `AppShell`, `SkipLink`, `ThemeToggleButton`, `useTheme` | Estructura y tema |
 
 ## Tokens de la portada
-`brand-primary`, `surface-{base,elevated,section,footer}`, `content-{main,muted}`, `separator`.
+`brand-primary` (texto y fondos), `brand-on` (texto sobre la marca), `brand-glow` (solo decorativo), `surface-{base,elevated,section,footer}`, `content-{main,muted}`, `separator`.
 
 Deuda: colores fijos (`gray-*`, `red-*`, `blue-*`) en `Contact.jsx`, `MessageTracker.jsx`, `ErrorBoundary.jsx` y degradado del `Hero`.
 

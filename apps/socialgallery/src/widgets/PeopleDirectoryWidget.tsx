@@ -491,7 +491,7 @@ export function PeopleDirectoryWidget({
                     setQuery(event.target.value);
                     setJumpFeedback(null);
                   }}
-                  placeholder="Nombre, @username, correo o ID (ej. Bret, 4)…"
+                  placeholder="Nombre, @username, correo o ID (ej. demo1, 4)…"
                   hint="Presiona Enter para saltar en O(1) a un ID o username exacto."
                 />
                 {query.length > 0 && (
@@ -659,7 +659,7 @@ export function PeopleDirectoryWidget({
         ) : (
           <EmptyState
             title="Selecciona una persona"
-            description="Elige cualquier perfil del directorio para ver su ubicación con clima en vivo y sus publicaciones."
+            description="Elige cualquier perfil del directorio para ver su ubicación con clima simulado y sus publicaciones."
           />
         )}
       </section>

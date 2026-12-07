@@ -125,7 +125,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
           Catálogo NexShop
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">
-          Explora productos verificados con disponibilidad en tiempo real,
+          Explora un catálogo de ejemplo con control de stock,
           merchandising adaptado al clima y checkout simulado seguro.
         </p>
       </header>

@@ -54,7 +54,7 @@ export function GithubSearchBar({
             id={inputId}
             type="search"
             label="Buscar desarrollador en GitHub"
-            placeholder="Ej. octocat, gaearon, sindresorhus…"
+            placeholder="Ej. slinkter, ada-demo…"
             value={inputValue}
             onChange={(event) => onInputChange(event.target.value)}
             error={validationError ?? undefined}
