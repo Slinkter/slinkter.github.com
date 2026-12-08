@@ -26,3 +26,4 @@ export * from "./icons/brands";
 export { ThemeToggleButton } from "./components/ThemeToggleButton";
 export { useTheme, type ThemeMode } from "./hooks/useTheme";
 export { usePageFocus } from "./hooks/usePageFocus";
+export { useDebouncedValue } from "./hooks/useDebouncedValue";

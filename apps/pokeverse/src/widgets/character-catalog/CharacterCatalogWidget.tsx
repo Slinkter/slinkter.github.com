@@ -9,7 +9,7 @@ import {
   Skeleton,
   StateBoundary,
 } from "@portfolio/ui";
-import { useDebouncedValue } from "@/shared";
+import { useDebouncedValue } from "@portfolio/ui";
 import {
   CHARACTER_STATUSES,
   CharacterCard,

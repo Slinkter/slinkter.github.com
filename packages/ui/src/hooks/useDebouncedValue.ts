@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 
-/** Retrasa la actualización de un valor para evitar peticiones redundantes al escribir. */
+/** Retrasa la propagación de un valor cambiante hasta que transcurra `delayMs` sin cambios. */
 export function useDebouncedValue<T>(value: T, delayMs = 300): T {
   const [debounced, setDebounced] = useState<T>(value);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setDebounced(value);
     }, delayMs);
 
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
     };
   }, [value, delayMs]);
 

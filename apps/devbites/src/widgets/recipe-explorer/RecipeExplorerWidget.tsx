@@ -20,7 +20,8 @@ import {
   FavoriteToggleButton,
   RecommendRecipeControl,
 } from "@/features/recommendations";
-import { SEARCH_DEBOUNCE_MS, useDebouncedValue } from "@/shared";
+import { useDebouncedValue } from "@portfolio/ui";
+import { SEARCH_DEBOUNCE_MS } from "@/shared";
 
 interface QuickChip {
   id: string;

@@ -9,7 +9,8 @@ import {
   Skeleton,
   StateBoundary,
 } from "@portfolio/ui";
-import { POKEMON_PAGE_SIZE, useDebouncedValue } from "@/shared";
+import { useDebouncedValue } from "@portfolio/ui";
+import { POKEMON_PAGE_SIZE } from "@/shared";
 import {
   POKEMON_TYPE_LABELS,
   POKEMON_TYPES,
