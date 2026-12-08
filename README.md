@@ -52,5 +52,6 @@ Para que el formulario de contacto funcione en local, copia `apps/portfolio/.env
 ## Documentación
 - [`docs/README.md`](docs/README.md): índice de la documentación raíz (PRD, historias, auditoría, design system).
 - [`docs/specs/`](docs/specs): comportamiento esperado de la portada y del contacto.
-- [`docs/adr/`](docs/adr): decisiones de arquitectura. Las más recientes: [ADR-0010](docs/adr/0010-portada-en-apps-portfolio.md) (portada en `apps/portfolio`), [ADR-0011](docs/adr/0011-design-system-unico.md) (design system único), [ADR-0012](docs/adr/0012-movimiento-css-e-iconos-lucide.md) (movimiento CSS e iconos) y [ADR-0013](docs/adr/0013-csp-configurable.md) (CSP configurable).
+- [`docs/adr/`](docs/adr): decisiones de arquitectura. Las más recientes: [ADR-0010](docs/adr/0010-portada-en-apps-portfolio.md) (portada en `apps/portfolio`), [ADR-0011](docs/adr/0011-design-system-unico.md) (design system único), [ADR-0012](docs/adr/0012-movimiento-css-e-iconos-lucide.md) (movimiento CSS e iconos) y [ADR-0013](docs/adr/0013-csp-configurable.md) (CSP configurable), [ADR-0014](docs/adr/0014-functions-usa-npm.md) (npm en `functions/`), [ADR-0015](docs/adr/0015-codigo-de-ticket-corto.md) (tickets cortos) y [ADR-0016](docs/adr/0016-demos-compiladas-en-desarrollo.md) (demos en desarrollo).
+- [`docs/plan/PENDIENTES.md`](docs/plan/PENDIENTES.md): lista de pendientes.
 - [`docs/contacto-despliegue.md`](docs/contacto-despliegue.md): despliegue de las Cloud Functions de contacto.

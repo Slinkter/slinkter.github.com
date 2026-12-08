@@ -28,7 +28,7 @@ packages/
   weather/         @portfolio/weather (Open-Meteo sin API key, geolocalización on-demand + fallback Lima)
 functions/         Firebase Cloud Functions de correo (fuera del workspace, lockfile propio)
 public/            404-redirect.js (se copia a dist/)
-docs/              ADRs (`docs/adr/`), specs (`docs/specs/`) y plan (`docs/plan/PLAN.md`)
+docs/              ADRs (`docs/adr/`), specs (`docs/specs/`) plan (`docs/plan/PLAN.md`) y pendientes (`docs/plan/PENDIENTES.md`)
 ```
 
 ## Convenciones y límites (verificados por ESLint)

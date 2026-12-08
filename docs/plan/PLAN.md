@@ -1,5 +1,7 @@
 # Plan de Trabajo por Fases — Monorepo Portafolio Slinkter
 
+> Lo que falta por hacer está en [PENDIENTES.md](./PENDIENTES.md).
+
 ## Fase 0 — Auditoría y respaldo
 - [x] Verificar herramientas (`gh`, `git`, `node`, `pnpm`) y espacio en disco
 - [x] Crear respaldos locales (excluyendo `.env*` y `node_modules`) y `git bundle`
