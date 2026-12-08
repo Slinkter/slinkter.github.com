@@ -1,3 +1,8 @@
+import devbitesImg from "@/assets/devbites.png";
+import pokeverseImg from "@/assets/pokeverse.png";
+import nexshopImg from "@/assets/nexshop.png";
+import socialgalleryImg from "@/assets/socialgallery.png";
+
 /**
  * @typedef {Object} ProjectBasic
  * @property {number} id
@@ -29,63 +34,37 @@
 export const projectBasics = [
   {
     id: 1,
-    name: "NexCommerce — Serverless E-Commerce & Admin",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api12.png",
-    link: "/projects/nexcommerce/",
+    name: "DevBites — GitHub Explorer & Culinary Hub",
+    image: devbitesImg,
+    link: "/projects/devbites/",
+    tags: ["React 19", "TypeScript", "TanStack Query", "Tailwind v4", "FSD"],
+  },
+  {
+    id: 2,
+    name: "PokeVerse — Pokédex LRU & Rick & Morty",
+    image: pokeverseImg,
+    link: "/projects/pokeverse/",
+    tags: ["React 19", "TypeScript", "LRU Cache", "Zustand", "Tailwind v4"],
+  },
+  {
+    id: 3,
+    name: "NexShop — E-Commerce, Checkout & Admin",
+    image: nexshopImg,
+    link: "/projects/nexshop/",
     tags: [
+      "React 19",
       "TypeScript",
-      "React 18",
-      "Firebase ACID",
+      "Zustand",
       "TanStack Query",
       "Tailwind v4",
     ],
   },
   {
-    id: 2,
-    name: "GitPulse — GitHub Intelligence & Repo Explorer",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api01.png",
-    link: "/projects/gitpulse/",
-    tags: ["React 18", "TanStack Query v5", "MSW", "Zod", "Tailwind v4"],
-  },
-  {
-    id: 3,
-    name: "WorkspacePro — Enterprise User & Content CRM",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api02.png",
-    link: "/projects/workspace-crm/",
-    tags: ["React 18", "Redux Toolkit", "Vitest", "Testing Library", "Zod"],
-  },
-  {
     id: 4,
-    name: "FoodRecipe Pro — Culinary Explorer & Checklist",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api09.png",
-    link: "/projects/food-recipe/",
-    tags: [
-      "React 18",
-      "React Router v6",
-      "Context API",
-      "FSD Architecture",
-      "Tailwind",
-    ],
-  },
-  {
-    id: 5,
-    name: "PokéEngine — High-Performance Pokédex (LRU Cache)",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api07.png",
-    link: "/projects/pokedex/",
-    tags: ["React 18", "Redux Toolkit", "React Router v7", "LRU Cache", "Motion"],
-  },
-  {
-    id: 6,
-    name: "CatCloud — React 19 Media Gallery & Cloud Favorites",
-    image:
-      "https://raw.githubusercontent.com/Slinkter/slinkter.github.com/refs/heads/main/src/assets/api11.png",
-    link: "/projects/cat-gallery/",
-    tags: ["React 19", "Vite 7", "Redux Toolkit", "Axios REST", "Zod"],
+    name: "SocialGallery — Directory, Carousel & Cats",
+    image: socialgalleryImg,
+    link: "/projects/socialgallery/",
+    tags: ["React 19", "TypeScript", "Demo local", "Zod", "Tailwind v4"],
   },
 ];
 

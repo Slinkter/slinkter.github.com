@@ -1,92 +1,36 @@
-# 🚀 Portafolio Profesional & Ecosistema Monorepo — Luis Jhonata Cueva R.
+# Portafolio Frontend — Luis Jhonata Cueva R. (`slinkter.github.io`)
 
-[![CI/CD Pipeline](https://github.com/Slinkter/slinkter.github.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/Slinkter/slinkter.github.com/actions/workflows/deploy.yml)
-[![React](https://img.shields.io/badge/React-18_%2F_19-61DAFB?style=flat&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-5_%2F_7-646CFF?style=flat&logo=vite)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3_%2F_v4-06B6D4?style=flat&logo=tailwindcss)](https://tailwindcss.com)
-[![pnpm Workspace](https://img.shields.io/badge/Monorepo-pnpm_Workspaces-F692FF?style=flat&logo=pnpm)](https://pnpm.io/workspaces)
-[![Firebase](https://img.shields.io/badge/Backend-Firebase_Serverless-FFCA28?style=flat&logo=firebase)](https://firebase.google.com)
+Monorepo **pnpm** que reúne la portada profesional original (**React 18, Tailwind CSS v3 y Vite 5**) y **4 aplicaciones web estáticas** construidas con **Vite 8, React 19, TypeScript 6 estricto, Tailwind CSS v4 y Feature-Sliced Design (FSD)**.
 
-> **Ingeniero de Sistemas & Arquitecto Frontend** — Plataforma web y **Monorepo de Ingeniería Frontend** diseñado bajo **Feature-Sliced Design (FSD)**, **Clean Architecture**, principios **SOLID/DRY** y accesibilidad **WCAG 2.1 AA**.
+Demo en producción: **[https://slinkter.github.io/](https://slinkter.github.io/)**
 
----
+## Aplicaciones desplegadas
 
-## 🏛️ Arquitectura del Monorepo
+> **Modo demo ([ADR-0009](docs/adr/0009-apps-demo-sin-red.md)):** las 4 apps no se conectan a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
 
-Este repositorio opera como un **Monorepo gestionado con `pnpm workspaces`** que unifica la Single Page Application (SPA) principal del portafolio con **6 aplicaciones de producción independientes** alojadas en `apps/*`. Mediante el orquestador de compilación (`scripts/build-all.mjs`) y el plugin `monorepoProjectsPlugin` en `vite.config.js`, todas las aplicaciones se empaquetan y sirven bajo el mismo dominio en subrutas (`/projects/<slug>/`) tanto en producción como en desarrollo local (`:5173`).
 
-```text
-slinkter.github.com/
-├── .github/workflows/          # Pipeline CI/CD unificado (Node 22 + pnpm 10 + GitHub Pages)
-├── src/                        # Portafolio Raíz (Feature-Sliced Design)
-│   ├── app/                    # Configuración global, Providers (Theme) y estilos base
-│   ├── components/             # Sistema de Diseño y componentes transversales (UI Kit)
-│   ├── features/               # Dominios de negocio (Projects, Skills, Contact + Firebase)
-│   ├── hooks/                  # Custom hooks globales (useTheme, useReducedMotion)
-│   └── lib/                    # Utilidades e infraestructura compartida
-├── apps/                       # 6 Aplicaciones Finalistas Integradas
-│   ├── nexcommerce/            # E-Commerce Serverless & Panel Admin (TypeScript + Firebase ACID)
-│   ├── gitpulse/               # Explorador de Perfiles y Repositorios GitHub (TanStack Query + MSW)
-│   ├── workspace-crm/          # CRM Empresarial de Usuarios, Posts y Clima (Redux Toolkit + SWR)
-│   ├── food-recipe/            # Plataforma Culinaria y Checklist de Recetas (React Router + FSD)
-│   ├── pokedex/                # Pokédex de Alto Rendimiento con Caché LRU en Memoria
-│   └── cat-gallery/            # Galería Multimedia en la Nube con React 19 y Vite 7
-├── functions/                  # Backend Serverless (Firebase Cloud Functions + Resend API)
-├── scripts/
-│   └── build-all.mjs           # Orquestador de build unificado (Raíz + 6 Apps + 404 SPA fallback)
-├── vite.config.js              # Configuración Vite raíz + middleware /projects/<slug>/
-└── pnpm-workspace.yaml         # Definición del workspace del monorepo
-```
+| App | Ruta pública | Qué resuelve | Uso del clima (`@portfolio/weather`) | Documentación |
+|---|---|---|---|---|
+| **DevBites** | [`/projects/devbites/`](https://slinkter.github.io/projects/devbites/) | Perfiles de GitHub (caché LRU + manejo de rate-limit) que exploran y recomiendan postres/recetas con checklist de ingredientes. | Sugiere postres fríos (`>= 23 °C`) o reconfortantes (`< 23 °C` / lluvia). | [README](apps/devbites/README.md) · [Specs](apps/devbites/docs/specs) · [ADRs](apps/devbites/docs/adr) |
+| **PokeVerse** | [`/projects/pokeverse/`](https://slinkter.github.io/projects/pokeverse/) | Coleccionables de Pokémon (caché LRU O(1) real + fallback offline Gen 1) y personajes de Rick and Morty con mazo unificado. | Destaca y filtra tipos de Pokémon favorecidos por el clima actual. | [README](apps/pokeverse/README.md) · [Specs](apps/pokeverse/docs/specs) · [ADRs](apps/pokeverse/docs/adr) |
+| **NexShop** | [`/projects/nexshop/`](https://slinkter.github.io/projects/nexshop/) | E-commerce completo con catálogo, carrito, checkout validado (Zod + Luhn), panel Admin CRUD y `firestore.rules`. | Sugiere productos según el clima y muestra aviso dinámico de envío. | [README](apps/nexshop/README.md) · [Specs](apps/nexshop/docs/specs) · [ADRs](apps/nexshop/docs/adr) |
+| **SocialGallery** | [`/projects/socialgallery/`](https://slinkter.github.io/projects/socialgallery/) | Directorio de personas con búsqueda O(1), carga paralela de publicaciones con degradación elegante, carrusel accesible y galería visual. | Muestra clima del visitante + hora local y clima junto a cada persona. | [README](apps/socialgallery/README.md) · [Specs](apps/socialgallery/docs/specs) · [ADRs](apps/socialgallery/docs/adr) |
 
----
+## Stack y decisiones arquitectónicas destacadas
+- **Portada raíz aislada (`/`):** React 18, JavaScript, Tailwind CSS v3 (`postcss.config.js` + `tailwind.config.cjs`), Vite 5 y ESLint 9, preservando el diseño original, el formulario de contacto + rastreador (`functions/`) y presentando las 4 apps con capturas reales locales en `src/assets/`.
+- **Stack de las 4 apps y paquetes compartidos (`apps/*`, `packages/*`):** Vite 8, React 19, TypeScript 6 (`~6.0.3`, ver [ADR-0001](docs/adr/0001-typescript-6-compatibility.md)), Tailwind CSS v4 (con `postcss: []` aislado de la raíz), TanStack Query v5, Zustand v5, React Router v7, Zod v4 (`jitless`), Lucide React y Fontsource (`Inter` + `Space Grotesk`).
+- **Paquetes compartidos:**
+  - `@portfolio/shared`: cliente HTTP tipado con timeout/`AbortSignal`/detección rate-limit, caché LRU O(1), restauración SPA y plugin CSP.
+  - `@portfolio/ui`: tokens semánticos claro/oscuro verificados por test de contraste WCAG 2.2 AA (`>= 4.5:1`) y primitivos accesibles.
+  - `@portfolio/weather`: widget Open-Meteo sin API key, geolocalización solo tras acción del usuario y fallback a Lima, Perú (`-12.0464, -77.0428`, `America/Lima`).
+- **Calidad automatizada:** ESLint 10 con reglas FSD en apps/paquetes + ESLint 9 en portada (`--max-warnings 0`), Vitest + Testing Library + MSW (`>= 80%` cobertura en `entities` y `features`), Playwright E2E y despliegue único vía GitHub Actions (`actions/deploy-pages`).
 
-## 🌟 Catálogo de las 6 Aplicaciones Integradas (`apps/*`)
-
-| Aplicación | Paquete | Stack Tecnológico Principal | Ruta Local / Producción |
-| :--- | :--- | :--- | :--- |
-| **[NexCommerce](apps/nexcommerce/README.md)** | `@portfolio/nexcommerce` | TypeScript 5.9, React 18, Firebase v12 ACID, TanStack Query, Tailwind v4 | `/projects/nexcommerce/` |
-| **[GitPulse](apps/gitpulse/README.md)** | `@portfolio/gitpulse` | React 18, TanStack Query v5, MSW 2, Zod, Motion, Tailwind v4 | `/projects/gitpulse/` |
-| **[WorkspacePro CRM](apps/workspace-crm/README.md)** | `@portfolio/workspace-crm` | React 18, Redux Toolkit, SWR Weather Widget, Zod, Vitest | `/projects/workspace-crm/` |
-| **[FoodRecipe Pro](apps/food-recipe/README.md)** | `@portfolio/food-recipe` | React 18, React Router v6, Context API, FSD Architecture, Tailwind | `/projects/food-recipe/` |
-| **[PokéEngine](apps/pokedex/README.md)** | `@portfolio/pokedex` | React 18, Redux Toolkit, React Router v7, LRU Cache, Motion | `/projects/pokedex/` |
-| **[CatCloud](apps/cat-gallery/README.md)** | `@portfolio/cat-gallery` | React 19, Vite 7, Redux Toolkit, Axios REST, Zod, Tailwind v4 | `/projects/cat-gallery/` |
-
----
-
-## 🛠️ Estándares de Ingeniería & Calidad
-
-- **Feature-Sliced Design (FSD) & Clean Architecture**: Separación estricta entre capas de interfaz, lógica de dominio, adaptadores de datos y clientes HTTP.
-- **Validación en Runtime & Seguridad**: Contratos de API validados con **Zod**, cancelación de peticiones en vuelo mediante `AbortSignal` y sanitización contra XSS (`escapeHtml`) en vistas de impresión.
-- **Resiliencia Zero-Config (Demo Mode)**: Todas las aplicaciones cuentan con `.env.example` documentado y degradación elegante (mocking / catálogos públicos / `localStorage`) para operar sin fricción en demostraciones públicas.
-- **CI/CD Automatizado**: GitHub Actions (`.github/workflows/deploy.yml`) valida el linter y ejecuta `pnpm run build:all` sobre Node.js 22 y pnpm 10, desplegando el artefacto completo a GitHub Pages.
-
----
-
-## 🚀 Guía de Inicio Rápido
-
-### Requisitos Previos
-- **Node.js**: v20.19+ o v22+
-- **pnpm**: v10+
-
-### Instalación y Ejecución
+## Comandos locales
 ```bash
 pnpm install
-pnpm run build:all
-pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm test:e2e
 ```
-
-### Comandos Disponibles
-
-| Comando | Descripción |
-| :--- | :--- |
-| `pnpm dev` | Inicia el servidor de desarrollo en `:5173` sirviendo tanto el portafolio raíz (`/`) como las 6 sub-aplicaciones (`/projects/<slug>/`). |
-| `pnpm build` / `pnpm build:all` | **Build Unificado Monorepo**: Compila el portafolio raíz y las 6 aplicaciones en `/dist` y `/dist/projects/<slug>/` (incluyendo soporte `404.html` para rutas SPA). |
-| `pnpm lint` | Ejecuta el análisis estático con ESLint. |
-| `pnpm preview` | Sirve localmente la distribución de producción generada en `/dist`. |
-| `pnpm deploy` | Publica la distribución unificada en GitHub Pages. |
-
----
-
-**© 2026 Luis Jhonata Cueva R.**  
-*Ingeniero de Sistemas | Senior Frontend & Fullstack Architect*

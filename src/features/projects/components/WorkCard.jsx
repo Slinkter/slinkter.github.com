@@ -94,7 +94,7 @@ const WorkCard = memo(
                   e.stopPropagation();
                   onSelect();
                 }}
-                className="p-3 rounded-full bg-surface-elevated text-content-muted hover:bg-brand-primary hover:text-white transition-all shadow-sm hover:shadow-brand-primary/30 hover:scale-110 active:scale-95 border border-separator flex items-center justify-center shrink-0"
+                className="p-3 rounded-full bg-surface-elevated text-content-muted hover:bg-brand-primary hover:text-brand-on transition-all shadow-sm hover:shadow-brand-primary/30 hover:scale-110 active:scale-95 border border-separator flex items-center justify-center shrink-0"
                 aria-label={`Ver ficha técnica de ${name}`}
                 title="Ver Ficha Técnica"
               >
@@ -106,7 +106,7 @@ const WorkCard = memo(
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-surface-elevated text-content-muted hover:bg-brand-primary hover:text-white transition-all shadow-sm hover:shadow-brand-primary/30 hover:scale-110 active:scale-95 border border-separator flex items-center justify-center shrink-0"
+                  className="p-3 rounded-full bg-surface-elevated text-content-muted hover:bg-brand-primary hover:text-brand-on transition-all shadow-sm hover:shadow-brand-primary/30 hover:scale-110 active:scale-95 border border-separator flex items-center justify-center shrink-0"
                   aria-label="Ver Proyecto"
                 >
                   <FaExternalLinkAlt size={16} />

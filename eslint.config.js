@@ -5,7 +5,20 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist", "functions"] },
+  {
+    ignores: [
+      "dist",
+      "functions",
+      "apps",
+      "packages",
+      "e2e",
+      "scripts",
+      "public",
+      "eslint.fsd.mjs",
+      "playwright.config.ts",
+      "commitlint.config.js",
+    ],
+  },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {

@@ -12,8 +12,9 @@
    */
   :root {
     /* ── Accent ────────────────────────────────── */
-    --brand-primary: 0 210 255; /* Electric Cyan */
-    --brand-glow: 0 210 255; /* Alias for shadow/ring references */
+    --brand-primary: 0 98 125; /* Cian profundo: >= 4.5:1 sobre los fondos claros */
+    --brand-glow: 0 210 255; /* Cian eléctrico, solo decorativo */
+    --on-brand: 255 255 255;
 
     /* ── Surfaces ──────────────────────────────── */
     --surface-base: 247 249 252; /* Arctic Frost — cool off-white */
@@ -37,6 +38,7 @@
     /* ── Accent ────────────────────────────────── */
     --brand-primary: 0 225 255; /* Brighter Cyan for dark bg */
     --brand-glow: 0 225 255;
+    --on-brand: 8 10 22;
 
     /* ── Surfaces ──────────────────────────────── */
     --surface-base: 8 10 22; /* Midnight Navy */

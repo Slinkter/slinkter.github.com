@@ -55,13 +55,13 @@ const AppShowcaseModal = memo(({ app, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 text-white hover:bg-brand-primary transition-colors"
+                className="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 text-white hover:bg-brand-primary hover:text-brand-on transition-colors"
                 aria-label="Cerrar ficha técnica"
               >
                 <FaTimes size={18} />
               </button>
               <div className="absolute bottom-4 left-6 right-6">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary bg-black/60 px-3 py-1 rounded-full mb-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-glow bg-black/60 px-3 py-1 rounded-full mb-2">
                   <FaMobileAlt /> {app.role}
                 </span>
                 <h3
@@ -123,7 +123,7 @@ const AppShowcaseModal = memo(({ app, onClose }) => {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-xl bg-brand-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity"
+                  className="px-5 py-2.5 rounded-xl bg-brand-primary text-brand-on text-sm font-semibold hover:opacity-90 transition-opacity"
                 >
                   Cerrar Ficha
                 </button>

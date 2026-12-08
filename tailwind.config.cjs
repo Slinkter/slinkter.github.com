@@ -31,6 +31,7 @@ module.exports = {
         brand: {
           primary: "rgb(var(--brand-primary) / <alpha-value>)",
           glow: "rgb(var(--brand-glow) / <alpha-value>)",
+          on: "rgb(var(--on-brand) / <alpha-value>)",
         },
         surface: {
           base: "rgb(var(--surface-base) / <alpha-value>)",
