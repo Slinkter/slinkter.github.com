@@ -46,6 +46,9 @@ jobs:
       - name: Unit & Integration Tests
         run: pnpm test
 
+      - name: Backend Unit Tests (functions/)
+        run: npm --prefix functions ci && node --test functions/test/*.test.js
+
       - name: Build Unified Monorepo (Portada + 4 Apps)
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}

@@ -47,5 +47,5 @@
 - [x] Design system único en `packages/ui` y CSP configurable en `packages/shared`
 - [x] Migrar la portada a `apps/portfolio` y retirar `src/` de la raíz
 - [x] Las 4 demos adoptan el design system; pruebas de accesibilidad con axe
-- [x] Documentación actualizada
-- [ ] Backend probado (emuladores o despliegue)
+- [x] Documentación actualizada (incluye ADR-0014 para `npm` en `functions/`)
+- [x] Backend probado en emuladores y desplegado en `slinkterdev` (verificado con `contact-live`)

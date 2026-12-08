@@ -4,7 +4,11 @@ Historias: HU-P06, HU-P07, HU-T01. Código: `apps/portfolio/src/features/contact
 
 ## Contrato
 
-Las dos funciones se despliegan en el proyecto Firebase `slinkterdev`, región `us-central1`. El despliegue de `functions/` está **pendiente** (ver [`docs/contacto-despliegue.md`](../contacto-despliegue.md)); el contrato describe el código, no un servicio activo.
+Las dos funciones están desplegadas y activas en el proyecto Firebase `slinkterdev`, región `us-central1` (ver [`docs/contacto-despliegue.md`](../contacto-despliegue.md) y ADR-0014):
+- `POST https://sendcontactemail-4tpkbpxonq-uc.a.run.app`
+- `GET https://checkmessagestatus-4tpkbpxonq-uc.a.run.app?id=<id>`
+
+El cliente de la portada (`apps/portfolio/src/entities/contact-message/api/contactApi.ts`) valida con Zod las respuestas JSON recibidas del backend.
 
 ### `POST sendContactEmail`
 Petición: `{ "nombreCompleto": string, "email": string, "mensaje": string }`
@@ -51,5 +55,5 @@ Límites tomados de `functions/validation.js`. Se aplican después de recortar e
 - **Pendiente:** abuso. No hay App Check ni límite de peticiones por IP; la función no está protegida frente a envíos masivos.
 
 ## Pruebas
-- Backend: `node --test functions/test/*.test.js` (sin red; cubre validación, escape HTML y el caso sin `RESEND_API_KEY`).
-- Portada: Playwright intercepta `*.run.app` y `cloudfunctions.net`: nunca se envían correos reales. Mantener esa regla.
+- Backend: `npm --prefix functions ci && node --test functions/test/*.test.js` (sin red; cubre validación, escape HTML y el caso sin `RESEND_API_KEY`; también se ejecuta en CI).
+- Portada: Playwright intercepta `*.run.app` y `cloudfunctions.net` con mocks independientes del host: nunca se envían correos reales en pruebas estándar (`LIVE_CONTACT=1` habilita `e2e/contact-live.spec.ts`). Mantener esa regla.

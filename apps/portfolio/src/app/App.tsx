@@ -8,6 +8,33 @@ export function App() {
     document.title = "LJCR — Portafolio";
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let frameId = 0;
+    const updateParallax = () => {
+      frameId = 0;
+      document.body.style.backgroundPositionY = `${Math.round(window.scrollY * -0.15)}px`;
+    };
+
+    const handleScroll = () => {
+      if (frameId === 0) {
+        frameId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameId !== 0) {
+        window.cancelAnimationFrame(frameId);
+      }
+      document.body.style.backgroundPositionY = "";
+    };
+  }, []);
+
   return (
     <div className="min-h-dvh font-sans text-content-main selection:bg-brand-primary selection:text-brand-on">
       <a

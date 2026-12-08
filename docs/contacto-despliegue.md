@@ -4,7 +4,11 @@ El formulario llama a dos Cloud Functions (`sendContactEmail` y `checkMessageSta
 Si no están desplegadas, el navegador muestra un error y el envío nunca llega al servidor.
 El despliegue de `functions/` es **manual**: ningún workflow de GitHub lo hace.
 
-> **Estado: pendiente.** Las funciones no están desplegadas. El despliegue está bloqueado por permisos IAM: la cuenta de servicio de Compute del proyecto necesita los roles **Service Usage Consumer** y **Cloud Build Service Account**. Hasta resolverlo, los pasos de esta guía no se pueden completar.
+> **Estado: desplegado.** Las dos funciones están activas en `slinkterdev` (`us-central1`) y verificadas extremo a extremo:
+> - `sendContactEmail`: `https://sendcontactemail-4tpkbpxonq-uc.a.run.app`
+> - `checkMessageStatus`: `https://checkmessagestatus-4tpkbpxonq-uc.a.run.app`
+>
+> Nota: `functions/` usa `npm` (ver ADR-0014) para evitar `ERR_PNPM_IGNORED_BUILDS` en Cloud Build.
 
 Proyecto Firebase: `slinkterdev` (ver `.firebaserc`). Región: `us-central1`. Runtime: Node 22 (`functions/package.json`).
 
@@ -42,7 +46,7 @@ firebase functions:secrets:set RESEND_API_KEY --project slinkterdev
 ## 3. Desplegar
 
 ```bash
-cd functions && pnpm install && cd ..
+cd functions && npm ci && cd ..
 firebase deploy --only functions --project slinkterdev
 ```
 
