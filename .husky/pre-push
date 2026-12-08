@@ -1,0 +1,1 @@
+pnpm test && node --test functions/test/*.test.js
