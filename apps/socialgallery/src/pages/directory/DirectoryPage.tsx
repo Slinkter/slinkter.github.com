@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { PeopleDirectoryWidget } from "@/widgets";
+import { PeopleDirectoryWidget } from "@/widgets/people-directory";
 
 const parseRoutePersonId = (rawId: string | undefined): number | null => {
   if (rawId === undefined) return null;

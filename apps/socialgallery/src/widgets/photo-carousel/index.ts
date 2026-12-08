@@ -1,0 +1,1 @@
+export { PhotoCarouselWidget } from "./PhotoCarouselWidget";

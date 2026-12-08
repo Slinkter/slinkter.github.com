@@ -3,23 +3,23 @@ import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ErrorBoundary, Spinner } from "@portfolio/ui";
 import { appQueryClient } from "@/shared";
-import { PokeVerseLayout } from "@/widgets";
-import { HomePage } from "@/pages/HomePage";
+import { PokeVerseLayout } from "@/widgets/pokeverse-layout";
+import { HomePage } from "@/pages/home";
 
 const PokemonDetailPage = lazy(() =>
-  import("@/pages/PokemonDetailPage").then((mod) => ({ default: mod.PokemonDetailPage })),
+  import("@/pages/pokemon-detail").then((mod) => ({ default: mod.PokemonDetailPage })),
 );
 const MultiversePage = lazy(() =>
-  import("@/pages/MultiversePage").then((mod) => ({ default: mod.MultiversePage })),
+  import("@/pages/multiverse").then((mod) => ({ default: mod.MultiversePage })),
 );
 const CharacterDetailPage = lazy(() =>
-  import("@/pages/CharacterDetailPage").then((mod) => ({ default: mod.CharacterDetailPage })),
+  import("@/pages/character-detail").then((mod) => ({ default: mod.CharacterDetailPage })),
 );
 const CollectionPage = lazy(() =>
-  import("@/pages/CollectionPage").then((mod) => ({ default: mod.CollectionPage })),
+  import("@/pages/collection").then((mod) => ({ default: mod.CollectionPage })),
 );
 const NotFoundPage = lazy(() =>
-  import("@/pages/NotFoundPage").then((mod) => ({ default: mod.NotFoundPage })),
+  import("@/pages/not-found").then((mod) => ({ default: mod.NotFoundPage })),
 );
 
 function RouteLoadingFallback() {

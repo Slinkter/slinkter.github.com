@@ -1,4 +1,4 @@
-import { CharacterCatalogWidget } from "@/widgets";
+import { CharacterCatalogWidget } from "@/widgets/character-catalog";
 
 /** Página exploradora de personajes de Rick and Morty (`/multiverse`). */
 export function MultiversePage() {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { API_URL, STATUS_URL } from "@/shared/config/env";
+import { API_URL, STATUS_URL } from "@/shared/config";
 import type { ContactMessage, MessageStatus, SendResult } from "../model/types";
 
 const REQUEST_TIMEOUT_MS = 15_000;

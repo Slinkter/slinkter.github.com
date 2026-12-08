@@ -17,7 +17,7 @@ import {
 } from "@/entities/product";
 import { useCartStore } from "@/features/cart";
 import { formatCategoryLabel } from "@/shared";
-import { WeatherPromoBanner } from "@/widgets";
+import { WeatherPromoBanner } from "@/widgets/weather-promo-banner";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "rating-desc";
 

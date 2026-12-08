@@ -3,21 +3,21 @@ import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ErrorBoundary, Spinner } from "@portfolio/ui";
 import { useVisitorWeather } from "@portfolio/weather";
-import { CatalogPage } from "@/pages/CatalogPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
-import { OrdersPage } from "@/pages/OrdersPage";
-import { ProductDetailPage } from "@/pages/ProductDetailPage";
+import { CatalogPage } from "@/pages/catalog";
+import { NotFoundPage } from "@/pages/not-found";
+import { OrdersPage } from "@/pages/orders";
+import { ProductDetailPage } from "@/pages/product-detail";
 import { queryClient as defaultQueryClient } from "@/shared";
-import { NexShopLayout } from "@/widgets";
+import { NexShopLayout } from "@/widgets/nexshop-layout";
 
 const LazyCheckoutPage = lazy(() =>
-  import("@/pages/CheckoutPage").then((module) => ({
+  import("@/pages/checkout").then((module) => ({
     default: module.CheckoutPage,
   })),
 );
 
 const LazyAdminPage = lazy(() =>
-  import("@/pages/AdminPage").then((module) => ({
+  import("@/pages/admin").then((module) => ({
     default: module.AdminPage,
   })),
 );

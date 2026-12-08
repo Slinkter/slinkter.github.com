@@ -29,7 +29,7 @@ import {
   FavoriteToggleButton,
   pokemonToCollectibleDraft,
 } from "@/features/collectibles-deck";
-import { usePokeVerseWeather } from "@/widgets";
+import { usePokeVerseWeather } from "@/widgets/pokeverse-layout";
 
 function PokemonStatBars({
   stats,

@@ -5,7 +5,8 @@ import {
   getWeatherBoostedTypes,
   WeatherBoostBanner,
 } from "@/features/weather-boost";
-import { PokemonCatalogWidget, usePokeVerseWeather } from "@/widgets";
+import { PokemonCatalogWidget } from "@/widgets/pokemon-catalog";
+import { usePokeVerseWeather } from "@/widgets/pokeverse-layout";
 
 /** Página principal de PokeVerse: Pokédex conectada a los tipos potenciados por el clima. */
 export function HomePage() {

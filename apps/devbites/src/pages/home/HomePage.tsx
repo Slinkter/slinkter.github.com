@@ -4,7 +4,8 @@ import type { VisitorWeatherState } from "@portfolio/weather";
 import { useDessertRecipesQuery } from "@/entities/recipe";
 import { FavoriteToggleButton } from "@/features/recommendations";
 import { WeatherDessertBanner } from "@/features/weather-pairing";
-import { DeveloperBentoWidget, RecipeExplorerWidget } from "@/widgets";
+import { DeveloperBentoWidget } from "@/widgets/developer-bento";
+import { RecipeExplorerWidget } from "@/widgets/recipe-explorer";
 
 export interface HomePageProps {
   weatherState: VisitorWeatherState;

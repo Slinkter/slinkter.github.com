@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { STATUS_URL } from "@/shared/config/env";
+import { STATUS_URL } from "@/shared/config";
 import type { ContactMessage } from "../model/types";
 import {
   NETWORK_ERROR_MESSAGE,

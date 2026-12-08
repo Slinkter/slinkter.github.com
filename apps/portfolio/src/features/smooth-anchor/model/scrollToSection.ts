@@ -1,4 +1,4 @@
-import { HEADER_OFFSET } from "@/shared/config/navigation";
+import { HEADER_OFFSET } from "@/shared/config";
 
 /**
  * Desplaza suavemente a una sección del documento y mueve el foco a su inicio

@@ -1,0 +1,1 @@
+export { CharacterDetailPage } from "./CharacterDetailPage";

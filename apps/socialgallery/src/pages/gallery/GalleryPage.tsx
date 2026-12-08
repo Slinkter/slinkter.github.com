@@ -1,4 +1,5 @@
-import { CatGalleryWidget, PhotoCarouselWidget } from "@/widgets";
+import { CatGalleryWidget } from "@/widgets/cat-gallery";
+import { PhotoCarouselWidget } from "@/widgets/photo-carousel";
 
 /** Página `/gallery` que reúne el carrusel fotográfico Picsum y la galería visual TheCatAPI. */
 export function GalleryPage() {
