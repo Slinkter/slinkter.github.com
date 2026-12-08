@@ -57,3 +57,8 @@ Límites tomados de `functions/validation.js`. Se aplican después de recortar e
 ## Pruebas
 - Backend: `npm --prefix functions ci && node --test functions/test/*.test.js` (sin red; cubre validación, escape HTML y el caso sin `RESEND_API_KEY`; también se ejecuta en CI).
 - Portada: Playwright intercepta `*.run.app` y `cloudfunctions.net` con mocks independientes del host: nunca se envían correos reales en pruebas estándar (`LIVE_CONTACT=1` habilita `e2e/contact-live.spec.ts`). Mantener esa regla.
+
+## Código de ticket y fechas
+- Formato `MSJ-XXXXXX`: 6 caracteres aleatorios sin `0`, `O`, `1`, `I` ni `L` (`functions/ticket.js`).
+- El rastreador acepta minúsculas, espacios o el código sin guion. Los ID antiguos siguen funcionando.
+- Las fechas del correo y del rastreador usan la zona `America/Lima` (`functions/dates.js`).

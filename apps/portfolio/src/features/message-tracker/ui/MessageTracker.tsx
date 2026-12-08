@@ -34,7 +34,7 @@ export function MessageTracker() {
           <Input
             id="ticketId"
             label="Código de ticket"
-            placeholder="ABC-123"
+            placeholder="MSJ-7K3F9Q"
             autoComplete="off"
             spellCheck={false}
             value={ticketId}

@@ -1,5 +1,7 @@
 const { Resend } = require("resend");
 const { FieldValue } = require("firebase-admin/firestore");
+const { createTicketId } = require("./ticket");
+const { formatDateTime } = require("./dates");
 
 // Destinatario del aviso. Se puede sobrescribir con la variable ADMIN_EMAIL.
 const DEFAULT_ADMIN_EMAIL = "luis.j.cueva@gmail.com";
@@ -39,7 +41,7 @@ const createAdminEmailHtml = (data, ticketId) => `
       <li><strong>Ticket:</strong> ${escapeHtml(ticketId)}</li>
       <li><strong>Nombre:</strong> ${escapeHtml(data.nombreCompleto)}</li>
       <li><strong>Email:</strong> <a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></li>
-      <li><strong>Fecha:</strong> ${escapeHtml(new Date().toLocaleString("es-PE"))}</li>
+      <li><strong>Fecha:</strong> ${escapeHtml(formatDateTime(new Date()))}</li>
     </ul>
     <h3>Mensaje:</h3>
     <div style="background-color: #f9fafb; padding: 15px; border-radius: 6px; border-left: 4px solid #2563eb;">
@@ -57,6 +59,19 @@ const createSenderEmailHtml = (data, ticketId) => `
 `;
 
 // --- Lógica Principal ---
+
+/** Reserva un código libre. Si Firestore no responde, el aviso se envía igual. */
+async function reserveTicket(collection) {
+    let docRef = collection.doc(createTicketId());
+    try {
+        for (let attempt = 0; attempt < 5 && (await docRef.get()).exists; attempt += 1) {
+            docRef = collection.doc(createTicketId());
+        }
+    } catch (error) {
+        console.error("No se pudo comprobar el código de ticket:", error);
+    }
+    return docRef;
+}
 
 /**
  * Envía el aviso al dueño, guarda el registro y, si está activado, envía la
@@ -80,7 +95,7 @@ async function sendEmailLogic(contactData, admin) {
     const adminEmail = process.env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL;
 
     // 1. Reservar el ID antes de enviar, para incluirlo en el correo.
-    const docRef = db.collection("mensajes_contacto").doc();
+    const docRef = await reserveTicket(db.collection("mensajes_contacto"));
     const ticketId = docRef.id;
 
     // 2. Aviso al dueño. replyTo permite responder directamente al remitente.
@@ -103,7 +118,7 @@ async function sendEmailLogic(contactData, admin) {
     // 3. Registro para el seguimiento del ticket.
     let savedId = ticketId;
     try {
-        await docRef.set({
+        await docRef.create({
             ...contactData,
             id: ticketId,
             timestamp: FieldValue.serverTimestamp(),

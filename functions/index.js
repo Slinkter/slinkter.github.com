@@ -5,6 +5,8 @@ const admin = require("firebase-admin");
 
 const { sendEmailLogic, ServiceError } = require("./emailSender");
 const { validateContact } = require("./validation");
+const { normalizeTicketId } = require("./ticket");
+const { formatDate } = require("./dates");
 
 // Inicializar Firebase Admin una sola vez
 admin.initializeApp();
@@ -106,7 +108,10 @@ exports.checkMessageStatus = onRequest(
                 });
             }
 
-            const { id } = request.query;
+            const id =
+                typeof request.query.id === "string"
+                    ? normalizeTicketId(request.query.id)
+                    : request.query.id;
 
             if (typeof id !== "string" || !TICKET_ID_RE.test(id)) {
                 return sendJson(response, 400, {
@@ -138,7 +143,7 @@ exports.checkMessageStatus = onRequest(
                         id: docSnap.id,
                         estado: data.estado || "Recibido",
                         fecha: data.timestamp
-                            ? data.timestamp.toDate().toLocaleDateString("es-PE")
+                            ? formatDate(data.timestamp.toDate())
                             : "Desconocida",
                         nombre: data.nombreCompleto,
                     },
