@@ -14,13 +14,13 @@ export function NotFoundPage() {
           <div className="flex flex-wrap justify-center gap-2">
             <Link
               to="/"
-              className="inline-flex min-h-10 items-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              className="inline-flex min-h-10 items-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               Ir al directorio
             </Link>
             <Link
               to="/gallery"
-              className="inline-flex min-h-10 items-center rounded-control border border-line bg-secondary px-4 py-2 text-sm font-medium text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              className="inline-flex min-h-10 items-center rounded-control border border-separator bg-surface-section px-4 py-2 text-sm font-medium text-content-main hover:bg-separator focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               Ver galería
             </Link>

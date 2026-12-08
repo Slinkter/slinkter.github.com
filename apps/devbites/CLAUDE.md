@@ -24,7 +24,9 @@ Capas ordenadas de arriba hacia abajo (`eslint.config.js` bloquea violaciones):
 - Primera línea de `src/main.tsx`: `import "@portfolio/shared/zod";` (modo `jitless` compatible con CSP).
 - Restaurar rutas SPA con `restoreSpaPath(import.meta.env.BASE_URL)` antes de montar `<App />`.
 - TypeScript estricto con **cero `any`**.
-- Estilos exclusivamente con **tokens semánticos** de Tailwind CSS v4 (`@portfolio/ui/styles`: `bg-canvas`, `bg-surface`, `text-content`, `border-line`, etc.); prohibidas clases de paleta cruda (`bg-blue-500`, `text-gray-600`).
+- Estilos exclusivamente con **tokens semánticos** de Tailwind CSS v4 (`@portfolio/ui/styles`: `bg-surface-base`, `bg-surface-elevated`, `text-content-main`, `text-content-muted`, `border-separator`, `bg-brand-primary`, `text-brand-on`, etc.; ver `packages/ui/src/styles/tokens.css`); prohibidas clases de paleta cruda (`bg-blue-500`, `text-gray-600`).
+- Tipografía: Plus Jakarta Sans, que llega con `@portfolio/ui/styles`.
+- Cambios de ruta: el header (`DevBitesHeader`) llama a `usePageFocus(pathname, "DevBites")` de `@portfolio/ui` para actualizar el título y mover el foco al `h1`.
 - Ningún token ni secreto de GitHub en cliente; todo endpoint externo validado con Zod v4 y URLs verificadas con `isSafeHttpUrl`.
 - Prohibido importar desde otras apps (`apps/*`); compartir código únicamente vía `@portfolio/{shared,ui,weather}`.
 - Nunca invocar `navigator.geolocation` al montar; el clima inicia siempre en Lima, Perú vía `@portfolio/weather`.

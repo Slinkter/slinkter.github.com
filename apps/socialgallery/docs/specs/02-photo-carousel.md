@@ -3,7 +3,7 @@
 > **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
 
 ## 1. Propósito y alcance
-Integrar el flujo de `myprojectapi06` (Galería Picsum) dentro de **SocialGallery**, reemplazando la dependencia heredada de Material Tailwind por un carrusel fotográfico ligero, accesible por teclado y estilizado exclusivamente con **Tailwind CSS v4** (tokens semánticos `--ds-*`) y primitivos de `@portfolio/ui`.
+Integrar el flujo de `myprojectapi06` (Galería Picsum) dentro de **SocialGallery**, reemplazando la dependencia heredada de Material Tailwind por un carrusel fotográfico ligero, accesible por teclado y estilizado exclusivamente con **Tailwind CSS v4** (tokens semánticos de `@portfolio/ui`) y primitivos de `@portfolio/ui`.
 
 ## 2. Contratos de datos y API
 - **Origen:** Picsum Photos (`https://picsum.photos/v2/list?page=1&limit=12`).

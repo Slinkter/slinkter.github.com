@@ -7,7 +7,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn("animate-pulse rounded-control bg-skeleton", className)}
+      className={cn("animate-pulse rounded-control bg-surface-section", className)}
     />
   );
 }
@@ -30,11 +30,11 @@ export interface EmptyStateProps {
 
 export function EmptyState({ title, description, action, icon }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-line bg-surface px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-separator bg-surface-elevated px-6 py-12 text-center">
       <div className="mb-3 rounded-full bg-surface-elevated p-3 text-content-muted" aria-hidden="true">
         {icon ?? <Inbox className="size-6" />}
       </div>
-      <h2 className="text-lg font-semibold text-content">{title}</h2>
+      <h2 className="text-lg font-semibold text-content-main">{title}</h2>
       <p className="mt-1 max-w-md text-sm text-content-muted">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -57,12 +57,12 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-card border border-line-danger bg-surface px-6 py-10 text-center"
+      className="flex flex-col items-center justify-center rounded-card border border-line-danger bg-surface-elevated px-6 py-10 text-center"
     >
       <div className="mb-3 rounded-full bg-danger/10 p-3 text-danger-content" aria-hidden="true">
         <AlertTriangle className="size-6" />
       </div>
-      <h2 className="text-lg font-semibold text-content">{title}</h2>
+      <h2 className="text-lg font-semibold text-content-main">{title}</h2>
       <p className="mt-1 max-w-md text-sm text-content-muted">{message}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry} className="mt-4">

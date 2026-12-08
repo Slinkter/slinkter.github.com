@@ -47,7 +47,7 @@ export function HomePage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-content sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-content-main sm:text-4xl">
           Pokédex del Multiverso
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">

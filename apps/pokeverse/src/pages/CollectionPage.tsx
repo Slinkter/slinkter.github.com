@@ -39,7 +39,7 @@ export function CollectionPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <h1 className="text-3xl font-bold tracking-tight text-content sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-content-main sm:text-4xl">
             Mi Colección
           </h1>
           <p className="max-w-2xl text-sm text-content-muted sm:text-base">
@@ -105,12 +105,12 @@ export function CollectionPage() {
               className={cn(
                 "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-control border px-3.5 py-1.5 text-sm font-medium transition-colors",
                 isSelected
-                  ? "border-transparent bg-primary text-on-primary"
-                  : "border-line bg-surface text-content hover:bg-surface-elevated",
+                  ? "border-transparent bg-brand-primary text-brand-on"
+                  : "border-separator bg-surface-elevated text-content-main hover:bg-surface-elevated",
               )}
             >
               <span>{tab.label}</span>
-              <span className="rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-semibold tabular-nums text-content">
+              <span className="rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-semibold tabular-nums text-content-main">
                 {tab.count}
               </span>
             </button>
@@ -135,14 +135,14 @@ export function CollectionPage() {
             <div className="flex flex-wrap justify-center gap-2">
               <Link
                 to="/"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
               >
                 <Sparkles className="size-4" aria-hidden="true" />
                 Explorar Pokédex
               </Link>
               <Link
                 to="/multiverse"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-secondary px-4 py-2 text-sm font-medium text-on-secondary hover:bg-secondary-hover"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-separator bg-surface-section px-4 py-2 text-sm font-medium text-content-main hover:bg-separator"
               >
                 <Compass className="size-4" aria-hidden="true" />
                 Explorar Multiverso
@@ -161,7 +161,7 @@ export function CollectionPage() {
             return (
               <Card
                 key={item.key}
-                className="flex flex-col overflow-hidden transition-colors hover:border-line-control"
+                className="flex flex-col overflow-hidden transition-colors hover:border-content-muted"
               >
                 <div className="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-surface-elevated">
                   <Badge
@@ -194,8 +194,8 @@ export function CollectionPage() {
 
                 <CardBody className="flex flex-1 flex-col gap-3 p-4">
                   <div>
-                    <h2 className="text-base font-semibold text-content">
-                      <Link to={detailPath} className="hover:text-accent hover:underline">
+                    <h2 className="text-base font-semibold text-content-main">
+                      <Link to={detailPath} className="hover:text-brand-primary hover:underline">
                         {item.name}
                       </Link>
                     </h2>

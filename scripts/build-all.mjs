@@ -5,44 +5,46 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
+const rootDist = path.join(rootDir, "dist");
 
-const APPS = [
+/** Demos publicadas en /projects/<slug>/ (ADR-0003). */
+const DEMOS = [
   { slug: "devbites", name: "DevBites" },
   { slug: "pokeverse", name: "PokeVerse" },
   { slug: "nexshop", name: "NexShop" },
   { slug: "socialgallery", name: "SocialGallery" },
 ];
 
-console.log("=== Monorepo Unified Build (Portada + 4 Apps) ===");
+const run = (command) => execSync(command, { cwd: rootDir, stdio: "inherit" });
 
-console.log("\n[1/5] Building root portfolio...");
-execSync("pnpm exec vite build", {
-  cwd: rootDir,
-  stdio: "inherit",
-});
+console.log("=== Build unificado: portada (/) + 4 demos (/projects/<slug>/) ===");
 
-const rootDist = path.join(rootDir, "dist");
+// Partir de un dist limpio: así no quedan archivos de builds anteriores.
+fs.rmSync(rootDist, { recursive: true, force: true });
+
+console.log("\n[1/6] Compilando la portada (apps/portfolio) en la raíz de dist/...");
+run("pnpm --filter @portfolio/portfolio build");
+fs.cpSync(path.join(rootDir, "apps", "portfolio", "dist"), rootDist, { recursive: true });
+
 const projectsDist = path.join(rootDist, "projects");
 fs.mkdirSync(projectsDist, { recursive: true });
 
-for (let i = 0; i < APPS.length; i += 1) {
-  const { slug, name } = APPS[i];
-  console.log(`\n[${i + 2}/5] Building ${name} (/projects/${slug}/)...`);
+DEMOS.forEach(({ slug, name }, index) => {
+  console.log(`\n[${index + 2}/6] Compilando ${name} (/projects/${slug}/)...`);
+  run(`pnpm --filter @portfolio/${slug} build`);
+  fs.cpSync(
+    path.join(rootDir, "apps", slug, "dist"),
+    path.join(projectsDist, slug),
+    { recursive: true },
+  );
+});
 
-  const appDir = path.join(rootDir, "apps", slug);
-  execSync(`pnpm --filter @portfolio/${slug} build`, {
-    cwd: rootDir,
-    stdio: "inherit",
-  });
-
-  const appDist = path.join(appDir, "dist");
-  const targetDist = path.join(projectsDist, slug);
-  fs.rmSync(targetDist, { recursive: true, force: true });
-  fs.cpSync(appDist, targetDist, { recursive: true });
-}
-
-// Generar dist/404.html sin scripts inline (compatible con CSP estricta) para recarga SPA en GitHub Pages
-const root404Html = `<!doctype html>
+console.log("\n[6/6] Generando 404.html y redirección SPA...");
+// Redirección sin scripts inline (compatible con CSP estricta) para recarga SPA en GitHub Pages.
+fs.copyFileSync(path.join(rootDir, "public", "404-redirect.js"), path.join(rootDist, "404-redirect.js"));
+fs.writeFileSync(
+  path.join(rootDist, "404.html"),
+  `<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -56,7 +58,8 @@ const root404Html = `<!doctype html>
     </noscript>
   </body>
 </html>
-`;
-fs.writeFileSync(path.join(rootDist, "404.html"), root404Html, "utf8");
+`,
+  "utf8",
+);
 
 console.log("\nBuild unificado completado en:", rootDist);

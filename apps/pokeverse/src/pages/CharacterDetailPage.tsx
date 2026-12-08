@@ -50,7 +50,7 @@ function CharacterDetailSkeleton() {
       <Skeleton className="h-9 w-40" />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Skeleton className="aspect-square w-full rounded-card lg:col-span-5" />
-        <div className="space-y-4 rounded-card border border-line bg-surface p-6 lg:col-span-7">
+        <div className="space-y-4 rounded-card border border-separator bg-surface-elevated p-6 lg:col-span-7">
           <Skeleton className="h-8 w-56" />
           <Skeleton className="h-6 w-28" />
           <Skeleton className="h-16 w-full" />
@@ -84,7 +84,7 @@ export function CharacterDetailPage() {
       <div>
         <Link
           to="/multiverse"
-          className="inline-flex min-h-10 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-elevated hover:text-content"
+          className="inline-flex min-h-10 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-elevated hover:text-content-main"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Volver al Multiverso
@@ -120,7 +120,7 @@ export function CharacterDetailPage() {
                 <CardBody className="space-y-6 p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="space-y-2">
-                      <h1 className="text-3xl font-bold tracking-tight text-content">
+                      <h1 className="text-3xl font-bold tracking-tight text-content-main">
                         {data.name}
                       </h1>
                       <div className="flex flex-wrap items-center gap-2">
@@ -140,22 +140,22 @@ export function CharacterDetailPage() {
                   </div>
 
                   <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-control border border-line bg-surface-elevated p-3.5">
+                    <div className="rounded-control border border-separator bg-surface-elevated p-3.5">
                       <dt className="flex items-center gap-1.5 text-xs font-medium text-content-muted">
-                        <Globe className="size-3.5 text-accent" aria-hidden="true" />
+                        <Globe className="size-3.5 text-brand-primary" aria-hidden="true" />
                         Planeta de origen
                       </dt>
-                      <dd className="mt-1 text-sm font-semibold text-content">
+                      <dd className="mt-1 text-sm font-semibold text-content-main">
                         {data.origin.name}
                       </dd>
                     </div>
 
-                    <div className="rounded-control border border-line bg-surface-elevated p-3.5">
+                    <div className="rounded-control border border-separator bg-surface-elevated p-3.5">
                       <dt className="flex items-center gap-1.5 text-xs font-medium text-content-muted">
-                        <MapPin className="size-3.5 text-accent" aria-hidden="true" />
+                        <MapPin className="size-3.5 text-brand-primary" aria-hidden="true" />
                         Última ubicación conocida
                       </dt>
-                      <dd className="mt-1 text-sm font-semibold text-content">
+                      <dd className="mt-1 text-sm font-semibold text-content-main">
                         {data.location.name}
                       </dd>
                     </div>
@@ -163,8 +163,8 @@ export function CharacterDetailPage() {
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="flex items-center gap-2 text-lg font-semibold text-content">
-                        <Tv className="size-4 text-accent" aria-hidden="true" />
+                      <h2 className="flex items-center gap-2 text-lg font-semibold text-content-main">
+                        <Tv className="size-4 text-brand-primary" aria-hidden="true" />
                         Episodios ({data.episodeIds.length})
                       </h2>
                     </div>
@@ -175,12 +175,12 @@ export function CharacterDetailPage() {
                           {visibleEpisodes.map((episode) => (
                             <li
                               key={episode.id}
-                              className="flex flex-col rounded-control border border-line bg-surface-elevated px-3 py-2"
+                              className="flex flex-col rounded-control border border-separator bg-surface-elevated px-3 py-2"
                             >
-                              <span className="text-xs font-semibold text-accent">
+                              <span className="text-xs font-semibold text-brand-primary">
                                 {episode.episodeCode}
                               </span>
-                              <span className="text-sm font-medium text-content">
+                              <span className="text-sm font-medium text-content-main">
                                 {episode.name}
                               </span>
                               {episode.airDate ? (

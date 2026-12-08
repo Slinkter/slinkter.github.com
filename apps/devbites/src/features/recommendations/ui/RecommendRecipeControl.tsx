@@ -93,10 +93,10 @@ export function RecommendRecipeControl({
           size="sm"
           onClick={handleQuickRecommend}
           aria-expanded={isOpen}
-          className="border border-line"
+          className="border border-separator"
         >
           {existingForActive ? (
-            <Check className="size-4 text-accent" aria-hidden="true" />
+            <Check className="size-4 text-brand-primary" aria-hidden="true" />
           ) : (
             <MessageSquarePlus className="size-4" aria-hidden="true" />
           )}
@@ -114,10 +114,10 @@ export function RecommendRecipeControl({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-3 rounded-control border border-line bg-surface p-3.5 shadow-xs"
+          className="space-y-3 rounded-control border border-separator bg-surface-elevated p-3.5 shadow-xs"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-content">
+            <p className="text-xs font-semibold text-content-main">
               {activeDeveloper
                 ? `Recomendar "${recipe.title}" como @${activeDeveloper.login}`
                 : `Recomendar "${recipe.title}"`}
@@ -126,7 +126,7 @@ export function RecommendRecipeControl({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Cerrar formulario de recomendación"
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content"
+              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content-main"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -180,7 +180,7 @@ export function RecommendRecipeControl({
 
       <div aria-live="polite" className="min-h-0">
         {feedback && (
-          <p className="text-xs font-medium text-accent">{feedback}</p>
+          <p className="text-xs font-medium text-brand-primary">{feedback}</p>
         )}
       </div>
     </div>

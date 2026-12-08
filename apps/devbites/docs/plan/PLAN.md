@@ -3,7 +3,7 @@
 > **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
 
 > **Ruta base de despliegue:** `/projects/devbites/`  
-> **Stack obligatorio:** React 19 + TypeScript 6 estricto (`zero any`) + Vite 8 + Tailwind CSS v4 (tokens `--ds-*`) + TanStack Query v5 + Zustand v5 + Zod v4 (`jitless`) + React Router v7 + `@portfolio/{shared,ui,weather}`.
+> **Stack obligatorio:** React 19 + TypeScript 6 estricto (`zero any`) + Vite 8 + Tailwind CSS v4 (tokens de `@portfolio/ui`) + TanStack Query v5 + Zustand v5 + Zod v4 (`jitless`) + React Router v7 + `@portfolio/{shared,ui,weather}`.
 
 ---
 
@@ -35,7 +35,7 @@
 - [x] Integrar `<WeatherWidget />` (`@portfolio/weather` con fallback Lima y geolocalización bajo demanda) y `<WeatherDessertBanner />` con tarjeta de postre sugerido según temperatura actual.
 - [x] Implementar `widgets/DeveloperBentoWidget.tsx` (Bento Grid de perfil + métricas + repositorios recientes + postres recomendados).
 - [x] Implementar `widgets/RecipeExplorerWidget.tsx` y `pages/RecipeDetailPage.tsx` con estados `loading` (skeletons), `empty` y `error` accesibles.
-- [x] Implementar páginas completas (`HomePage`, `RecipeDetailPage`, `FavoritesPage`, `NotFoundPage`) con diseño responsive y tokens semánticos `--ds-*` claro/oscuro.
+- [x] Implementar páginas completas (`HomePage`, `RecipeDetailPage`, `FavoritesPage`, `NotFoundPage`) con diseño responsive y tokens semánticos de `@portfolio/ui` claro/oscuro.
 - [x] Verificar paridad funcional respecto a `apps/gitpulse` y `apps/food-recipe` para habilitar su retiro limpio en Fase 4.
 
 ## Fase E — Pruebas >=80%, A11y y build
@@ -43,5 +43,5 @@
 - [x] Escribir pruebas de integración con Testing Library + MSW para los flujos principales y estados `loading`/`empty`/`error`/`rate-limited`.
 - [x] Verificar cobertura `>= 80%` en `entities/` y `features/` mediante `pnpm --filter @portfolio/devbites test:coverage`.
 - [x] Escribir prueba E2E con Playwright cubriendo flujo completo (Fase 5 — E2E externo del monorepo).
-- [x] Auditar accesibilidad WCAG 2.2 AA (navegación por teclado, foco visible, `aria-live`, etiquetas de checklist y contraste claro/oscuro `--ds-*`).
+- [x] Auditar accesibilidad WCAG 2.2 AA (navegación por teclado, foco visible, `aria-live`, etiquetas de checklist y contraste claro/oscuro de `@portfolio/ui`).
 - [x] Ejecutar y verificar en verde `pnpm lint` (`--max-warnings 0`, reglas FSD), `pnpm typecheck`, `pnpm test:coverage` y `pnpm build` (CSP sin scripts inline).

@@ -1,21 +1,31 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--ds-canvas);
-    color: var(--ds-content);
+    background-color: rgb(var(--surface-base));
+    color: rgb(var(--text-main));
     scroll-behavior: smooth;
+    /* La navbar fija (4rem) no tapa el destino de ancla ni el foco */
+    scroll-padding-top: 5rem;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: var(--ds-canvas);
-    color: var(--ds-content);
+    background-color: rgb(var(--surface-base));
+    /* Patrón de puntos decorativo heredado de la portada */
+    background-image: radial-gradient(
+      rgb(var(--dot-color) / var(--dot-opacity)) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+    color: rgb(var(--text-main));
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
   }
 
   :focus-visible {
-    outline: 2px solid var(--ds-focus);
+    outline: 2px solid rgb(var(--brand-primary));
     outline-offset: 2px;
     scroll-margin-top: 5rem;
   }
@@ -27,6 +37,48 @@
   }
 }
 
+@layer components {
+  /* Esqueleto de carga con brillo animado (portada) */
+  .skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--surface-elevated)) 25%,
+      rgb(var(--surface-section)) 50%,
+      rgb(var(--surface-elevated)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Titular con degradado de marca (portada) */
+  .text-gradient-brand {
+    background-image: linear-gradient(to right, rgb(var(--gradient-from)), rgb(var(--gradient-to)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Resplandor atmosférico del hero */
+  .hero-glow {
+    background: radial-gradient(
+      ellipse 80% 60% at 50% -20%,
+      rgb(var(--brand-primary) / 0.12) 0%,
+      transparent 70%
+    );
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Reducción de movimiento (WCAG 2.3.3). Lo aplican también las animaciones de CSS y Reveal. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

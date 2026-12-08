@@ -64,7 +64,7 @@ function PokemonStatBars({
         return (
           <li key={stat.name} className="space-y-1">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-content">{stat.label}</span>
+              <span className="font-medium text-content-main">{stat.label}</span>
               <span className="font-semibold tabular-nums text-content-muted">
                 {stat.baseStat} / {MAX_BASE_STAT}
               </span>
@@ -81,7 +81,7 @@ function PokemonStatBars({
                 data-testid={`stat-bar-${stat.name}`}
                 style={{ transform: `scaleX(${scale})` }}
                 className={cn(
-                  "h-full w-full origin-left rounded-full bg-accent-solid",
+                  "h-full w-full origin-left rounded-full bg-brand-primary",
                   !prefersReducedMotion &&
                     "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out",
                 )}
@@ -101,7 +101,7 @@ function PokemonDetailSkeleton() {
       <Skeleton className="h-9 w-36" />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Skeleton className="aspect-square w-full rounded-card" />
-        <div className="space-y-4 rounded-card border border-line bg-surface p-6">
+        <div className="space-y-4 rounded-card border border-separator bg-surface-elevated p-6">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-6 w-32" />
           <Skeleton className="h-4 w-full" />
@@ -131,7 +131,7 @@ export function PokemonDetailPage() {
       <div>
         <Link
           to="/"
-          className="inline-flex min-h-10 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-elevated hover:text-content"
+          className="inline-flex min-h-10 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-elevated hover:text-content-main"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Volver a la Pokédex
@@ -156,9 +156,9 @@ export function PokemonDetailPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="flex items-center gap-2.5 rounded-card border border-line bg-surface-elevated px-4 py-3 text-sm text-content"
+                className="flex items-center gap-2.5 rounded-card border border-separator bg-surface-elevated px-4 py-3 text-sm text-content-main"
               >
-                <WifiOff className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                <WifiOff className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
                 <span>
                   Mostrando ficha desde el respaldo offline de Gen 1.
                 </span>
@@ -167,7 +167,7 @@ export function PokemonDetailPage() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <Card className="flex flex-col items-center justify-center bg-surface-elevated p-8 lg:col-span-5">
-                <span className="self-start rounded-full bg-surface px-3 py-1 text-xs font-semibold tabular-nums text-content-muted">
+                <span className="self-start rounded-full bg-surface-elevated px-3 py-1 text-xs font-semibold tabular-nums text-content-muted">
                   {formatPokemonId(data.pokemon.id)}
                 </span>
                 <img
@@ -183,7 +183,7 @@ export function PokemonDetailPage() {
                 <CardBody className="space-y-6 p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="space-y-2">
-                      <h1 className="text-3xl font-bold tracking-tight text-content">
+                      <h1 className="text-3xl font-bold tracking-tight text-content-main">
                         {formatPokemonName(data.pokemon.name)}
                       </h1>
                       <div className="flex flex-wrap items-center gap-2">
@@ -205,27 +205,27 @@ export function PokemonDetailPage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <div className="rounded-control border border-line bg-surface-elevated p-3">
+                    <div className="rounded-control border border-separator bg-surface-elevated p-3">
                       <p className="flex items-center gap-1.5 text-xs text-content-muted">
-                        <Ruler className="size-3.5 text-accent" aria-hidden="true" />
+                        <Ruler className="size-3.5 text-brand-primary" aria-hidden="true" />
                         Altura
                       </p>
-                      <p className="mt-1 text-base font-semibold tabular-nums text-content">
+                      <p className="mt-1 text-base font-semibold tabular-nums text-content-main">
                         {(data.pokemon.heightDecimetres / 10).toFixed(1)} m
                       </p>
                     </div>
-                    <div className="rounded-control border border-line bg-surface-elevated p-3">
+                    <div className="rounded-control border border-separator bg-surface-elevated p-3">
                       <p className="flex items-center gap-1.5 text-xs text-content-muted">
-                        <Scale className="size-3.5 text-accent" aria-hidden="true" />
+                        <Scale className="size-3.5 text-brand-primary" aria-hidden="true" />
                         Peso
                       </p>
-                      <p className="mt-1 text-base font-semibold tabular-nums text-content">
+                      <p className="mt-1 text-base font-semibold tabular-nums text-content-main">
                         {(data.pokemon.weightHectograms / 10).toFixed(1)} kg
                       </p>
                     </div>
-                    <div className="col-span-2 rounded-control border border-line bg-surface-elevated p-3 sm:col-span-1">
+                    <div className="col-span-2 rounded-control border border-separator bg-surface-elevated p-3 sm:col-span-1">
                       <p className="text-xs text-content-muted">Habilidades</p>
-                      <p className="mt-1 text-sm font-semibold text-content">
+                      <p className="mt-1 text-sm font-semibold text-content-main">
                         {data.pokemon.abilities.length > 0
                           ? data.pokemon.abilities.map(formatPokemonName).join(", ")
                           : "Sin datos"}
@@ -234,7 +234,7 @@ export function PokemonDetailPage() {
                   </div>
 
                   <div className="space-y-3">
-                    <h2 className="text-lg font-semibold text-content">
+                    <h2 className="text-lg font-semibold text-content-main">
                       Estadísticas base
                     </h2>
                     <PokemonStatBars

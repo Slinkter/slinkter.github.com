@@ -8,8 +8,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-surface-elevated text-content border-line",
-  accent: "bg-accent-solid text-on-accent border-transparent",
+  neutral: "bg-surface-elevated text-content-main border-separator",
+  accent: "bg-brand-primary text-brand-on border-transparent",
   success: "bg-success text-on-success border-transparent",
   warning: "bg-warning text-on-warning border-transparent",
   danger: "bg-danger text-on-danger border-transparent",

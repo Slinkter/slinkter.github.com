@@ -40,3 +40,12 @@
 - [x] Ejecutar `pnpm install --frozen-lockfile` (copia limpia), `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` en todo el monorepo
 - [x] Ejecutar tests E2E de Playwright en portada (incluyendo formulario de contacto y rastreador originales sin envío real) y en las 4 apps (incluyendo clima, vista móvil y recarga de rutas)
 - [x] Escribir `CLAUDE.md` y `README.md` en raíz y en cada app + propuesta de commit local sin push e informes finales
+
+## Fase 6 — Portada unificada y design system único (ADR-0010 a 0013)
+> Reemplaza lo que la Fase 5 decía sobre conservar la portada en React 18 / Tailwind 3.
+- [x] ADR-0010 a 0013, spec P-03 y `apps/portfolio/CLAUDE.md`
+- [x] Design system único en `packages/ui` y CSP configurable en `packages/shared`
+- [x] Migrar la portada a `apps/portfolio` y retirar `src/` de la raíz
+- [x] Las 4 demos adoptan el design system; pruebas de accesibilidad con axe
+- [x] Documentación actualizada
+- [ ] Backend probado (emuladores o despliegue)

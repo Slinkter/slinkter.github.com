@@ -87,12 +87,12 @@ export function CatGalleryWidget() {
       <Card>
         <CardHeader className="flex-wrap">
           <div className="flex items-center gap-2.5">
-            <Cat className="size-5 text-accent" aria-hidden="true" />
+            <Cat className="size-5 text-brand-primary" aria-hidden="true" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2
                   id="cat-gallery-heading"
-                  className="font-display text-lg font-bold text-content"
+                  className="font-display text-lg font-bold text-content-main"
                 >
                   Galería Visual de Gatos
                 </h2>
@@ -126,10 +126,10 @@ export function CatGalleryWidget() {
             <div
               role="status"
               aria-live="polite"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface-elevated px-4 py-3 text-xs text-content sm:text-sm"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-separator bg-surface-elevated px-4 py-3 text-xs text-content-main sm:text-sm"
             >
               <div className="flex items-center gap-2">
-                <AlertCircle className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                <AlertCircle className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
                 <span>{response.notice}</span>
               </div>
               <Button
@@ -162,7 +162,7 @@ export function CatGalleryWidget() {
                 <div className="text-center">
                   <Link
                     to="/favorites"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary hover:underline"
                   >
                     <Heart className="size-4" aria-hidden="true" />
                     Ir a mis favoritos guardados
@@ -216,7 +216,7 @@ export function CatGalleryWidget() {
 
                       <CardFooter className="mt-auto gap-2 px-3.5 py-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-content">
+                          <p className="truncate text-sm font-semibold text-content-main">
                             {cat.label}
                           </p>
                           <p className="truncate text-xs tabular-nums text-content-muted">

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @source "../";
 @source "../../../weather/src";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Modo oscuro por clase en <html> (lo alterna useTheme), igual que la portada */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @import "./tokens.css";
 @import "./base.css";

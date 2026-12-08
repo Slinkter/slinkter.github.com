@@ -121,7 +121,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-content sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-content-main sm:text-4xl">
           Catálogo NexShop
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">
@@ -138,7 +138,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
 
       <section
         aria-label="Filtros y búsqueda del catálogo"
-        className="rounded-card border border-line bg-surface p-4 shadow-xs"
+        className="rounded-card border border-separator bg-surface-elevated p-4 shadow-xs"
       >
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -159,7 +159,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
                 value={rawSearch}
                 onChange={(event) => setRawSearch(event.target.value)}
                 placeholder="Buscar por nombre, marca o categoría..."
-                className="min-h-11 w-full rounded-control border border-line-control bg-surface py-2 pr-9 pl-9 text-sm text-content placeholder:text-content-muted"
+                className="min-h-11 w-full rounded-control border border-content-muted bg-surface-elevated py-2 pr-9 pl-9 text-sm text-content-main placeholder:text-content-muted"
               />
               {rawSearch.length > 0 && (
                 <button
@@ -169,7 +169,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
                     setDebouncedSearch("");
                   }}
                   aria-label="Limpiar búsqueda"
-                  className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content"
+                  className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content-main"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -191,7 +191,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
                 setSelectedCategory(event.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className="min-h-11 w-full rounded-control border border-line-control bg-surface px-3 py-2 text-sm text-content"
+              className="min-h-11 w-full rounded-control border border-content-muted bg-surface-elevated px-3 py-2 text-sm text-content-main"
             >
               <option value="all">Todas las categorías</option>
               {categories.map((category) => (
@@ -213,7 +213,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
               id={sortId}
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value as SortOption)}
-              className="min-h-11 w-full rounded-control border border-line-control bg-surface px-3 py-2 text-sm text-content"
+              className="min-h-11 w-full rounded-control border border-content-muted bg-surface-elevated px-3 py-2 text-sm text-content-main"
             >
               <option value="featured">Destacados</option>
               <option value="price-asc">Precio: menor a mayor</option>
@@ -223,15 +223,15 @@ export function CatalogPage({ weather }: CatalogPageProps) {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-content-muted">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-separator pt-3 text-xs text-content-muted">
           <span className="inline-flex items-center gap-1.5">
             <SlidersHorizontal className="size-3.5" aria-hidden="true" />
             Mostrando{" "}
-            <strong className="font-semibold text-content tabular-nums">
+            <strong className="font-semibold text-content-main tabular-nums">
               {visibleProducts.length}
             </strong>{" "}
             de{" "}
-            <strong className="font-semibold text-content tabular-nums">
+            <strong className="font-semibold text-content-main tabular-nums">
               {filteredProducts.length}
             </strong>{" "}
             productos
@@ -257,7 +257,7 @@ export function CatalogPage({ weather }: CatalogPageProps) {
             {Array.from({ length: 8 }).map((_, index) => (
               <div
                 key={index}
-                className="space-y-3 rounded-card border border-line bg-surface p-4"
+                className="space-y-3 rounded-card border border-separator bg-surface-elevated p-4"
               >
                 <Skeleton className="aspect-[4/3] w-full" />
                 <Skeleton className="h-4 w-2/3" />

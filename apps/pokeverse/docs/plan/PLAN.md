@@ -27,7 +27,7 @@ Referencia: [Spec 01](../specs/01-pokemon-catalog.md), [Spec 02](../specs/02-mul
 ## Fase D — Páginas, layout, tokens semánticos y accesibilidad (WCAG 2.2 AA)
 - [x] Integrar `AppShell` (`@portfolio/ui`) con navegación entre Explorador del Multiverso y Mi Colección (`/collection`) mostrando contador de favoritos en tiempo real y selector de tema claro/oscuro.
 - [x] Construir las páginas `ExplorePage` (tabs/secciones Pokémon y Rick & Morty + `WeatherBoostBanner`), `PokemonDetailPage`, `CharacterDetailPage` y `CollectionPage`.
-- [x] Garantizar diseño 100% basado en tokens `--ds-*` de Tailwind CSS v4, `StateBoundary`/`Skeleton`/`EmptyState`/`ErrorState`, imágenes con `loading="lazy"` y cumplimiento WCAG 2.2 AA (navegación por teclado, foco visible, contraste, `prefers-reduced-motion`, ARIA).
+- [x] Garantizar diseño 100% basado en tokens de `@portfolio/ui` de Tailwind CSS v4, `StateBoundary`/`Skeleton`/`EmptyState`/`ErrorState`, imágenes con `loading="lazy"` y cumplimiento WCAG 2.2 AA (navegación por teclado, foco visible, contraste, `prefers-reduced-motion`, ARIA).
 
 ## Fase E — Verificación integral, E2E y retiro de `apps/pokedex`
 - [x] Ejecutar y verificar en verde `pnpm --filter @portfolio/pokeverse lint` (`--max-warnings 0`), `typecheck`, `test` (con cobertura `>= 80%` en `entities/` y `features/`) y `build`.

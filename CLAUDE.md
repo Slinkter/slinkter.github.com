@@ -4,37 +4,41 @@ Guía operativa para trabajar en `slinkter.github.com` (publicado en `https://sl
 
 ## Comandos principales
 Package manager: **pnpm** (Node `>=22.22.2`).
-- `pnpm dev` — Levanta la portada original en `http://localhost:5173` (Vite 5 + middleware para servir `dist/projects/<app>/` compilados).
-- `pnpm lint` — ESLint 10 (`--max-warnings 0`, reglas FSD) en los 3 paquetes y 4 apps + ESLint 9 (`--max-warnings 0`) en la portada raíz `src/`.
-- `pnpm typecheck` — `tsc --noEmit` estricto (TypeScript 6) en los 3 paquetes y 4 apps.
-- `pnpm test` / `pnpm test:coverage` — Vitest 5 + Testing Library + MSW (cobertura >= 80% en `entities/` y `features/`).
-- `pnpm build` — Build unificado (`scripts/build-all.mjs`): portada raíz (Vite 5 + Tailwind 3) en `dist/` + 4 apps (Vite 8 + Tailwind 4) en `dist/projects/<app>/` + `dist/404.html`.
-- `pnpm test:e2e` — Suite Playwright E2E contra el build unificado (`vite preview`), con bloqueo global de `*.run.app` / `cloudfunctions.net` para probar el formulario de contacto sin envíos reales.
-- `pnpm check` — Ejecuta `lint`, `typecheck`, `test` y `build`.
+- `pnpm dev` — Levanta la portada (`apps/portfolio`) en `http://localhost:5173`. Las demos se desarrollan con `pnpm --filter @portfolio/<app> dev`.
+- `pnpm lint` — ESLint 10 (`--max-warnings 0`, reglas FSD) en todos los paquetes y apps.
+- `pnpm typecheck` — `tsc --noEmit` estricto (TypeScript 6).
+- `pnpm test` / `pnpm test:coverage` — Vitest 5 + Testing Library (cobertura >= 80% en `entities/` y `features/`).
+- `node --test functions/test/*.test.js` — Pruebas del backend (fuera del workspace).
+- `pnpm build` — Build unificado (`scripts/build-all.mjs`): portada en `dist/` + 4 demos en `dist/projects/<app>/` + `dist/404.html`.
+- `pnpm preview` — Sirve `dist/` como GitHub Pages (`scripts/serve-dist.mjs`).
+- `pnpm test:e2e` — Build + Playwright (portada, demos y accesibilidad con axe). El formulario se prueba con mocks; `e2e/contact-live.spec.ts` solo corre con `LIVE_CONTACT=1` y envía correos reales.
+- `pnpm check` — `lint`, `typecheck`, `test` y `build`.
 
-## Arquitectura del monorepo y aislamiento de stacks
+## Arquitectura del monorepo (un solo stack, ADR-0010)
 ```text
-src/               Portada raíz original (React 18, JS, Tailwind CSS v3, Vite 5, ESLint 9) + activos preservados (src/cv/, src/diplomado/)
-apps/              4 apps modernas (React 19, TypeScript 6, Tailwind CSS v4, Vite 8, ESLint 10 FSD)
+apps/              React 19, TypeScript 6, Tailwind CSS v4, Vite 8, ESLint 10 FSD
+  portfolio/       /                        (portada: hero, habilidades, proyectos, contacto, rastreador)
   devbites/        /projects/devbites/      (GitHub + TheMealDB + clima -> postre)
   pokeverse/       /projects/pokeverse/     (PokéAPI LRU + Rick and Morty + clima -> tipos)
   nexshop/         /projects/nexshop/       (E-commerce + Checkout + Admin + clima -> envío)
   socialgallery/   /projects/socialgallery/ (Personas + Posts + Carrusel + Gatos + clima por geo)
-packages/          Paquetes compartidos (React 19, TypeScript 6, Vite 8, Vitest 5, ESLint 10, devDependencies propias)
+packages/
   shared/          @portfolio/shared  (HTTP, AppError, LRU O(1), Zod jitless, CSP, storage, SPA path)
-  ui/              @portfolio/ui      (tokens Tailwind v4 claro/oscuro, primitivos WCAG 2.2 AA, AppShell)
+  ui/              @portfolio/ui      (design system único, ADR-0011: tokens, componentes, iconos de marca)
   weather/         @portfolio/weather (Open-Meteo sin API key, geolocalización on-demand + fallback Lima)
-functions/         Firebase Cloud Functions de correo (preservado)
-docs/              ADRs raíz (`docs/adr/`) y plan maestro (`docs/plan/PLAN.md`)
+functions/         Firebase Cloud Functions de correo (fuera del workspace, lockfile propio)
+public/            404-redirect.js (se copia a dist/)
+docs/              ADRs (`docs/adr/`), specs (`docs/specs/`) y plan (`docs/plan/PLAN.md`)
 ```
 
 ## Convenciones y límites (verificados por ESLint)
-- **Apps demo sin red (ADR-0009):** ninguna app puede conectarse a servidores ni terceros. Los datos viven en `apps/<app>/src/app/demo.ts` (NexShop: catálogo local). No añadir APIs, SDKs remotos ni imágenes externas.
-- **Aislamiento portada vs apps:** la portada raíz usa React 18 / Tailwind 3 (`tailwind.config.cjs` limitado a `./index.html` y `./src/**`) / PostCSS / Vite 5 / ESLint 9; las 4 apps usan `css: { postcss: { plugins: [] } }` y Tailwind v4 (`@tailwindcss/vite`); `eslint.fsd.mjs` usa aliases `@fsd/*` para no colisionar con ESLint 9 de la raíz.
-- **Portada raíz (`src/`):** conservar el diseño y componentes originales del tag `backup-pre-portfolio-v2`; las 4 tarjetas de proyectos en `src/features/projects/data/projects.js` usan imports estáticos locales desde `src/assets/*.png`.
-- **FSD estricto en cada app (`apps/*`):** `app -> pages -> widgets -> features -> entities -> shared`. Importaciones solo hacia abajo y únicamente por el `index.ts` público de cada slice.
-- **Aislamiento de apps:** las apps importan desde `@portfolio/*`; nunca una app de otra.
-- **TypeScript 6 (`~6.0.3`) en `apps/*` y `packages/*`:** `strict: true`, cero `any` (`@typescript-eslint/no-explicit-any: error`), ver ADR-0001.
-- **Estilos en `apps/*` y `packages/*`:** solo Tailwind CSS v4 con tokens semánticos (`bg-canvas`, `bg-surface`, `text-content`…). Prohibido Material Tailwind y CSS ad-hoc.
-- **Seguridad:** cero secretos en el repo; `import "@portfolio/shared/zod"` siempre como primera línea en `main.tsx` de las apps para CSP `jitless`.
-- **Preservado:** nunca borrar `src/cv/`, `src/diplomado/`, `public/cv-luis-cueva.pdf` ni `functions/`.
+- **Demos sin red (ADR-0009):** las 4 demos no se conectan a servidores ni terceros. Los datos viven en `apps/<app>/src/app/demo.ts` (NexShop: catálogo local). No añadir APIs, SDKs remotos ni imágenes externas.
+- **Red de la portada (ADR-0013):** solo hacia sus Cloud Functions (`VITE_API_URL`, `VITE_STATUS_URL`), declaradas en la CSP.
+- **FSD estricto en cada app:** `app -> pages -> widgets -> features -> entities -> shared`. Importaciones solo hacia abajo y por el `index.ts` público de cada slice.
+- **Aislamiento de apps:** importan desde `@portfolio/*`; nunca una app de otra.
+- **TypeScript 6 (`~6.0.3`):** `strict: true`, cero `any`, ver ADR-0001.
+- **Estilos (ADR-0011):** solo Tailwind CSS v4 con los tokens de `@portfolio/ui` (`bg-surface-base`, `bg-surface-elevated`, `text-content-main`, `text-content-muted`, `border-separator`, `bg-brand-primary`, `text-brand-on`…). Tipografía Plus Jakarta Sans. Prohibidas las clases de paleta cruda, Material Tailwind y CSS ad-hoc.
+- **Movimiento e iconos (ADR-0012):** CSS y `Reveal`; `lucide-react` y SVG de marca en `@portfolio/ui`. Sin `motion` ni `react-icons`.
+- **Accesibilidad:** WCAG 2.2 AA en claro y oscuro; `e2e/a11y.spec.ts` no admite violaciones graves ni críticas.
+- **Seguridad:** cero secretos en el repo; `import "@portfolio/shared/zod"` como primera línea en cada `main.tsx`.
+- **Preservado:** nunca borrar `apps/portfolio/src/cv/`, `apps/portfolio/src/diplomado/`, `apps/portfolio/public/cv-luis-cueva.pdf`, `apps/portfolio/src/assets/_original-png/`, `apps/portfolio/src/assets/_sin-uso/` ni `functions/`.

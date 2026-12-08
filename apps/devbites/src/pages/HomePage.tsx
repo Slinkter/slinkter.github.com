@@ -40,10 +40,10 @@ export function HomePage({ weatherState }: HomePageProps) {
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+        <p className="text-xs font-semibold uppercase tracking-widest text-brand-primary">
           Perfiles GitHub · Catálogo de Postres · Demo local
         </p>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-content sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-content-main sm:text-4xl">
           DevBites: código abierto y postres para cada clima
         </h1>
         <p className="max-w-2xl text-sm text-content-muted sm:text-base">

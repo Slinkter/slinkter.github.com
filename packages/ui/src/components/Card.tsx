@@ -5,7 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "rounded-card border border-line bg-surface text-content shadow-sm",
+        "rounded-card border border-separator bg-surface-elevated text-content-main shadow-sm",
         className,
       )}
       {...props}
@@ -16,7 +16,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex items-center justify-between gap-3 border-b border-line px-5 py-4", className)}
+      className={cn("flex items-center justify-between gap-3 border-b border-separator px-5 py-4", className)}
       {...props}
     />
   );
@@ -29,7 +29,7 @@ export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex items-center justify-between gap-3 border-t border-line px-5 py-3.5", className)}
+      className={cn("flex items-center justify-between gap-3 border-t border-separator px-5 py-3.5", className)}
       {...props}
     />
   );

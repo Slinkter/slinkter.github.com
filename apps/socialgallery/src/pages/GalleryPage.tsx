@@ -5,7 +5,7 @@ export function GalleryPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-1.5">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-content sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-content-main sm:text-3xl">
           Carrusel Fotográfico &amp; Galería Visual
         </h1>
         <p className="max-w-3xl text-sm text-content-muted sm:text-base">

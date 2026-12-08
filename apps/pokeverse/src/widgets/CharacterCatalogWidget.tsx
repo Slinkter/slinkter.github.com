@@ -35,7 +35,7 @@ function CharacterCatalogSkeleton() {
       {Array.from({ length: 8 }, (_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-card border border-line bg-surface"
+          className="overflow-hidden rounded-card border border-separator bg-surface-elevated"
         >
           <Skeleton className="aspect-square w-full rounded-none" />
           <div className="space-y-3 p-4">
@@ -91,7 +91,7 @@ export function CharacterCatalogWidget() {
 
   return (
     <section aria-label="Catálogo de personajes de Rick and Morty" className="space-y-5">
-      <div className="rounded-card border border-line bg-surface p-4 shadow-xs sm:p-5">
+      <div className="rounded-card border border-separator bg-surface-elevated p-4 shadow-xs sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
             <Input
@@ -128,8 +128,8 @@ export function CharacterCatalogWidget() {
               className={cn(
                 "inline-flex min-h-10 cursor-pointer items-center rounded-control border px-3.5 py-1.5 text-sm font-medium transition-colors",
                 statusFilter === "all"
-                  ? "border-transparent bg-primary text-on-primary"
-                  : "border-line bg-surface-elevated text-content hover:bg-secondary",
+                  ? "border-transparent bg-brand-primary text-brand-on"
+                  : "border-separator bg-surface-elevated text-content-main hover:bg-surface-section",
               )}
             >
               Todos
@@ -146,8 +146,8 @@ export function CharacterCatalogWidget() {
                   className={cn(
                     "inline-flex min-h-10 cursor-pointer items-center rounded-control border px-3.5 py-1.5 text-sm font-medium transition-colors",
                     isSelected
-                      ? "border-transparent bg-primary text-on-primary"
-                      : "border-line bg-surface-elevated text-content hover:bg-secondary",
+                      ? "border-transparent bg-brand-primary text-brand-on"
+                      : "border-separator bg-surface-elevated text-content-main hover:bg-surface-section",
                   )}
                 >
                   {getCharacterStatusLabel(status)}
@@ -186,13 +186,13 @@ export function CharacterCatalogWidget() {
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-content-muted">
             <p className="tabular-nums">
-              Mostrando <strong className="text-content">{items.length}</strong> de{" "}
-              <strong className="text-content">{total}</strong> personajes
+              Mostrando <strong className="text-content-main">{items.length}</strong> de{" "}
+              <strong className="text-content-main">{total}</strong> personajes
             </p>
             {totalPages > 0 ? (
               <p className="tabular-nums">
-                Página <strong className="text-content">{currentPage}</strong> de{" "}
-                <strong className="text-content">{totalPages}</strong>
+                Página <strong className="text-content-main">{currentPage}</strong> de{" "}
+                <strong className="text-content-main">{totalPages}</strong>
               </p>
             ) : null}
           </div>
@@ -214,7 +214,7 @@ export function CharacterCatalogWidget() {
           {totalPages > 1 ? (
             <nav
               aria-label="Paginación de personajes"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-separator bg-surface-elevated px-4 py-3"
             >
               <Button
                 variant="secondary"

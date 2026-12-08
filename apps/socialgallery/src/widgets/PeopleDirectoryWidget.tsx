@@ -53,7 +53,7 @@ function DirectoryListSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="flex items-center gap-3 rounded-control border border-line bg-surface p-3"
+          className="flex items-center gap-3 rounded-control border border-separator bg-surface-elevated p-3"
         >
           <Skeleton className="size-10 shrink-0 rounded-full" />
           <div className="min-w-0 flex-1 space-y-2">
@@ -93,7 +93,7 @@ function PostsSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="space-y-2 rounded-control border border-line bg-surface p-4"
+          className="space-y-2 rounded-control border border-separator bg-surface-elevated p-4"
         >
           <Skeleton className="h-4 w-2/3" />
           <Skeleton className="h-3 w-full" />
@@ -198,13 +198,13 @@ function PersonProfilePanel({
           <div className="flex items-center gap-3.5">
             <div
               aria-hidden="true"
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-on-primary"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-primary font-display text-base font-bold text-brand-on"
             >
               {getPersonInitials(person.name)}
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-xl font-bold text-content">
+                <h2 className="font-display text-xl font-bold text-content-main">
                   {person.name}
                 </h2>
                 <Badge tone="neutral" className="tabular-nums">
@@ -223,18 +223,18 @@ function PersonProfilePanel({
           <PersonLocationWeatherBadge person={person} />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-2.5 rounded-control border border-line bg-surface-elevated/60 p-4">
+            <div className="space-y-2.5 rounded-control border border-separator bg-surface-elevated/60 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-content-muted">
                 Contacto
               </h3>
               <dl className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-content">
-                  <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-content-main">
+                  <Mail className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
                   <dt className="sr-only">Correo electrónico</dt>
                   <dd className="truncate">
                     <a
                       href={`mailto:${person.email}`}
-                      className="hover:text-accent hover:underline"
+                      className="hover:text-brand-primary hover:underline"
                     >
                       {person.email}
                     </a>
@@ -242,25 +242,25 @@ function PersonProfilePanel({
                 </div>
 
                 {person.phone && (
-                  <div className="flex items-center gap-2 text-content">
-                    <Phone className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-content-main">
+                    <Phone className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
                     <dt className="sr-only">Teléfono</dt>
                     <dd className="truncate tabular-nums">{person.phone}</dd>
                   </div>
                 )}
 
                 {safeWebsiteUrl && (
-                  <div className="flex items-center gap-2 text-content">
-                    <Globe className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-content-main">
+                    <Globe className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
                     <dt className="sr-only">Sitio web</dt>
                     <dd className="truncate">
                       <a
                         href={safeWebsiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                        className="inline-flex items-center gap-1 text-brand-primary hover:underline"
                       >
-                        <span>{person.website}</span>
+                        <span>{person.website}<span className="sr-only"> (se abre en una pestaña nueva)</span></span>
                         <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                       </a>
                     </dd>
@@ -269,14 +269,14 @@ function PersonProfilePanel({
               </dl>
             </div>
 
-            <div className="space-y-2.5 rounded-control border border-line bg-surface-elevated/60 p-4">
+            <div className="space-y-2.5 rounded-control border border-separator bg-surface-elevated/60 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-content-muted">
                 Organización y dirección
               </h3>
-              <div className="space-y-2 text-sm text-content">
+              <div className="space-y-2 text-sm text-content-main">
                 <p className="flex items-start gap-2">
                   <Building2
-                    className="mt-0.5 size-4 shrink-0 text-accent"
+                    className="mt-0.5 size-4 shrink-0 text-brand-primary"
                     aria-hidden="true"
                   />
                   <span>
@@ -291,7 +291,7 @@ function PersonProfilePanel({
 
                 <p className="flex items-start gap-2 text-content-muted">
                   <MapPin
-                    className="mt-0.5 size-4 shrink-0 text-accent"
+                    className="mt-0.5 size-4 shrink-0 text-brand-primary"
                     aria-hidden="true"
                   />
                   <span>
@@ -313,10 +313,10 @@ function PersonProfilePanel({
       <section aria-labelledby="person-posts-heading" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <FileText className="size-5 text-accent" aria-hidden="true" />
+            <FileText className="size-5 text-brand-primary" aria-hidden="true" />
             <h3
               id="person-posts-heading"
-              className="font-display text-lg font-bold text-content"
+              className="font-display text-lg font-bold text-content-main"
             >
               Publicaciones recientes
             </h3>
@@ -334,7 +334,7 @@ function PersonProfilePanel({
           <div
             role="status"
             aria-live="polite"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line-danger bg-surface p-4"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line-danger bg-surface-elevated p-4"
           >
             <div className="flex items-start gap-3">
               <AlertTriangle
@@ -342,7 +342,7 @@ function PersonProfilePanel({
                 aria-hidden="true"
               />
               <div>
-                <p className="text-sm font-semibold text-content">
+                <p className="text-sm font-semibold text-content-main">
                   No se pudieron cargar las publicaciones de {person.name}
                 </p>
                 <p className="text-xs text-content-muted">
@@ -369,14 +369,14 @@ function PersonProfilePanel({
             {posts.map((post) => (
               <li
                 key={post.id}
-                className="rounded-card border border-line bg-surface p-4 shadow-xs"
+                className="rounded-card border border-separator bg-surface-elevated p-4 shadow-xs"
               >
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <Badge tone="neutral" className="tabular-nums">
                     Post #{post.id}
                   </Badge>
                 </div>
-                <h4 className="font-semibold capitalize text-content">
+                <h4 className="font-semibold capitalize text-content-main">
                   {post.title}
                 </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-content-muted">
@@ -466,7 +466,7 @@ export function PeopleDirectoryWidget({
             <div>
               <h2
                 id="directory-panel-heading"
-                className="font-display text-lg font-bold text-content"
+                className="font-display text-lg font-bold text-content-main"
               >
                 Directorio
               </h2>
@@ -502,7 +502,7 @@ export function PeopleDirectoryWidget({
                       setJumpFeedback(null);
                     }}
                     aria-label="Limpiar búsqueda"
-                    className="absolute right-2.5 top-9 inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                    className="absolute right-2.5 top-9 inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-content-muted hover:bg-surface-elevated hover:text-content-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -510,8 +510,8 @@ export function PeopleDirectoryWidget({
               </div>
 
               {exactMatch && (
-                <div className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-elevated px-3 py-2 text-xs">
-                  <span className="truncate text-content">
+                <div className="flex items-center justify-between gap-2 rounded-control border border-separator bg-surface-elevated px-3 py-2 text-xs">
+                  <span className="truncate text-content-main">
                     Coincidencia O(1): <strong>{exactMatch.name}</strong> (@{exactMatch.username})
                   </span>
                   <Button
@@ -580,10 +580,10 @@ export function PeopleDirectoryWidget({
                         onClick={() => selectPerson(person.id)}
                         className={cn(
                           "flex w-full cursor-pointer items-start gap-3 rounded-control border p-3 text-left motion-safe:transition-colors",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                           isSelected
-                            ? "border-primary bg-primary text-on-primary"
-                            : "border-line bg-surface text-content hover:bg-surface-elevated",
+                            ? "border-brand-primary bg-brand-primary text-brand-on"
+                            : "border-separator bg-surface-elevated text-content-main hover:bg-surface-elevated",
                         )}
                       >
                         <span
@@ -591,8 +591,8 @@ export function PeopleDirectoryWidget({
                           className={cn(
                             "flex size-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-bold",
                             isSelected
-                              ? "bg-surface text-content"
-                              : "bg-surface-elevated text-content",
+                              ? "bg-surface-elevated text-content-main"
+                              : "bg-surface-elevated text-content-main",
                           )}
                         >
                           {getPersonInitials(person.name)}
@@ -604,7 +604,7 @@ export function PeopleDirectoryWidget({
                             <span
                               className={cn(
                                 "shrink-0 text-xs tabular-nums",
-                                isSelected ? "text-on-primary/80" : "text-content-muted",
+                                isSelected ? "text-brand-on/80" : "text-content-muted",
                               )}
                             >
                               #{person.id}
@@ -613,7 +613,7 @@ export function PeopleDirectoryWidget({
                           <span
                             className={cn(
                               "block truncate text-xs",
-                              isSelected ? "text-on-primary/85" : "text-content-muted",
+                              isSelected ? "text-brand-on/85" : "text-content-muted",
                             )}
                           >
                             @{person.username} · {person.email}
@@ -621,7 +621,7 @@ export function PeopleDirectoryWidget({
                           <span
                             className={cn(
                               "mt-1 inline-flex items-center gap-1 text-xs",
-                              isSelected ? "text-on-primary/85" : "text-content-muted",
+                              isSelected ? "text-brand-on/85" : "text-content-muted",
                             )}
                           >
                             <MapPin className="size-3 shrink-0" aria-hidden="true" />

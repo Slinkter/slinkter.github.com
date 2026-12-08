@@ -10,7 +10,7 @@ Fronteras verificadas automáticamente por `eslint.config.js` (`createFsdConfig(
 
 ```text
 src/
-├── main.tsx                                   # 1° "@portfolio/shared/zod", fuentes, @portfolio/ui/styles, restoreSpaPath()
+├── main.tsx                                   # 1° "@portfolio/shared/zod", @portfolio/ui/styles, restoreSpaPath()
 ├── app/
 │   └── App.tsx                                # QueryClientProvider, ErrorBoundary, BrowserRouter (basename=BASE_URL)
 ├── pages/
@@ -46,11 +46,12 @@ src/
 - **FSD estricto:** nunca importar capas superiores ni hacer deep imports (`@/entities/*/*`, `@/features/*/*`, `@/widgets/*/*`).
 - **Aislamiento entre apps:** jamás importar archivos de otra app del monorepo; reutilizar solo `@portfolio/shared`, `@portfolio/ui` y `@portfolio/weather`.
 - **TypeScript 6 estricto:** cero `any`, manejo explícito de `noUncheckedIndexedAccess` y contratos validados en borde con **Zod v4** (`jitless` inicializado en `src/main.tsx` y `src/test/setup.ts`).
-- **Design System Tailwind v4:** usar exclusivamente tokens semánticos (`bg-surface`, `bg-surface-elevated`, `text-content`, `text-content-muted`, `border-line`, `bg-primary`, etc.). Cero clases de paleta fija (`bg-blue-500`) y cero Material Tailwind.
+- **Design System Tailwind v4:** usar exclusivamente tokens semánticos (`bg-surface-base`, `bg-surface-elevated`, `text-content-main`, `text-content-muted`, `border-separator`, `bg-brand-primary`, `text-brand-on`, etc.; ver `packages/ui/src/styles/tokens.css`). Tipografía Plus Jakarta Sans, que llega con `@portfolio/ui/styles`. Cero clases de paleta fija (`bg-blue-500`) y cero Material Tailwind.
+- **Cambios de ruta:** `SocialGalleryLayout` llama a `usePageFocus(pathname, "SocialGallery")` de `@portfolio/ui` (título y foco por ruta).
 - **Seguridad y privacidad:**
   - TheCatAPI opera 100% **sin API key** (nunca enviar `x-api-key`).
   - Todas las URLs externas de perfil/galería se validan con `isSafeHttpUrl` de `@portfolio/shared`.
-  - Coordenadas `geo` se sanean con `sanitizeGeoCoordinates` y `sanitizeCoordinates` de `@portfolio/weather` antes de consultar Open-Meteo.
+  - Coordenadas `geo` se sanean con `sanitizeGeoCoordinates` (`entities/person`) y `sanitizeCoordinates` de `@portfolio/weather` antes de consultar Open-Meteo.
 - **Resiliencia:**
   - Perfil y publicaciones se cargan en paralelo; si fallan los posts, el perfil permanece íntegro y ofrece **"Reintentar publicaciones"**.
   - Si falla Open-Meteo para una persona, el perfil no se bloquea y ofrece reintento inline.

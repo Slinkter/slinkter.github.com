@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@portfolio/shared";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -21,7 +21,7 @@ export function Input({
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-content">
+        <label htmlFor={id} className="text-sm font-medium text-content-main">
           {label}
         </label>
       )}
@@ -30,9 +30,9 @@ export function Input({
         aria-invalid={error ? true : undefined}
         aria-describedby={errorId ?? hintId}
         className={cn(
-          "min-h-11 w-full rounded-control border bg-surface px-3.5 py-2 text-sm text-content placeholder:text-content-muted transition-colors",
-          error ? "border-line-danger" : "border-line-control",
-          "disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled",
+          "min-h-11 w-full rounded-control border bg-surface-elevated px-3.5 py-2 text-sm text-content-main placeholder:text-content-muted transition-colors",
+          error ? "border-line-danger" : "border-content-muted",
+          "disabled:cursor-not-allowed disabled:bg-separator disabled:text-content-muted",
           className,
         )}
         {...props}
@@ -45,6 +45,43 @@ export function Input({
       {hint && !error && (
         <p id={hintId} className="text-xs text-content-muted">
           {hint}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  error?: string;
+}
+
+/** Área de texto con la misma semántica que Input (label asociado, aria-invalid, error anunciado). */
+export function TextArea({ id, label, error, className, ...props }: TextAreaProps) {
+  const errorId = id && error ? `${id}-error` : undefined;
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <label htmlFor={id} className="text-sm font-medium text-content-main">
+          {label}
+        </label>
+      )}
+      <textarea
+        id={id}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId}
+        className={cn(
+          "w-full resize-none rounded-control border bg-surface-elevated px-3.5 py-2 text-sm text-content-main placeholder:text-content-muted transition-colors",
+          error ? "border-line-danger" : "border-content-muted",
+          "disabled:cursor-not-allowed disabled:bg-separator disabled:text-content-muted",
+          className,
+        )}
+        {...props}
+      />
+      {error && (
+        <p id={errorId} role="alert" className="text-sm text-danger-content">
+          {error}
         </p>
       )}
     </div>

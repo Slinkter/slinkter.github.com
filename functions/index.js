@@ -1,91 +1,129 @@
 const { onRequest } = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
-const cors = require("cors")({ origin: true });
+const cors = require("cors");
 const admin = require("firebase-admin");
 
-// Importar lógica de envío
-const { sendEmailLogic } = require("./emailSender");
+const { sendEmailLogic, ServiceError } = require("./emailSender");
+const { validateContact } = require("./validation");
 
 // Inicializar Firebase Admin una sola vez
 admin.initializeApp();
 
+const REGION = "us-central1";
+
+// Orígenes autorizados a llamar al backend (portada en producción y entorno local).
+const ALLOWED_ORIGINS = new Set([
+    "https://slinkter.github.io",
+    "http://localhost:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]);
+
+// Si el origen no está permitido, cors no añade cabeceras y el navegador bloquea la respuesta.
+const corsHandler = cors({
+    origin: (origin, callback) => {
+        // Sin cabecera Origin (curl, health checks) no hay contexto de navegador.
+        callback(null, !origin || ALLOWED_ORIGINS.has(origin));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+});
+
+const sendJson = (response, status, body) => response.status(status).json(body);
+
 exports.sendContactEmail = onRequest(
     {
+        region: REGION,
         timeoutSeconds: 60,
         memory: "256MiB",
         secrets: ["RESEND_API_KEY"],
         invoker: "public",
     },
     (request, response) => {
-        return cors(request, response, async () => {
-            // Validar método
+        corsHandler(request, response, async () => {
             if (request.method !== "POST") {
-                return response.status(405).json({
+                return sendJson(response, 405, {
                     success: false,
-                    message: "Method Not Allowed",
+                    message: "Método no permitido. Usa POST.",
+                });
+            }
+
+            const validation = validateContact(request.body);
+            if (!validation.ok) {
+                return sendJson(response, 400, {
+                    success: false,
+                    message: validation.errors.join(" "),
                 });
             }
 
             try {
-                const contactData = request.body;
+                const result = await sendEmailLogic(validation.data, admin);
 
-                // Ejecutar lógica
-                const result = await sendEmailLogic(contactData, admin);
+                logger.info("Mensaje de contacto procesado", {
+                    id: result.id,
+                    emailStatus: result.emailStatus,
+                    confirmationStatus: result.confirmationStatus,
+                });
 
-                logger.info("Email enviado exitosamente", result);
-
-                return response.status(200).json({
+                return sendJson(response, 200, {
                     success: true,
                     message: "Mensaje enviado correctamente",
                     data: result,
                 });
             } catch (error) {
-                logger.error("Error en sendContactEmail:", error);
+                if (error instanceof ServiceError) {
+                    logger.error("Error controlado en sendContactEmail", error);
+                    return sendJson(response, error.status, {
+                        success: false,
+                        message: error.publicMessage,
+                    });
+                }
 
-                // Manejo de errores seguro
-                return response.status(500).json({
+                logger.error("Error inesperado en sendContactEmail", error);
+                return sendJson(response, 500, {
                     success: false,
-                    message: error.message || "Error interno del servidor",
+                    message: "Error interno del servidor.",
                 });
             }
         });
     }
 );
 
+const TICKET_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
 exports.checkMessageStatus = onRequest(
     {
+        region: REGION,
         timeoutSeconds: 30,
-        memory: "256MiB", // Aumentado de 128MiB para evitar límite excedido
+        memory: "256MiB",
         invoker: "public",
     },
     (request, response) => {
-        return cors(request, response, async () => {
-            // Solo permitir GET
+        corsHandler(request, response, async () => {
             if (request.method !== "GET") {
-                return response.status(405).json({
+                return sendJson(response, 405, {
                     success: false,
-                    message: "Method Not Allowed. Use GET.",
+                    message: "Método no permitido. Usa GET.",
                 });
             }
 
             const { id } = request.query;
 
-            if (!id) {
-                return response.status(400).json({
+            if (typeof id !== "string" || !TICKET_ID_RE.test(id)) {
+                return sendJson(response, 400, {
                     success: false,
-                    message: "Falta el ID del mensaje.",
+                    message: "El número de ticket no es válido.",
                 });
             }
 
             try {
-                const docRef = admin
+                const docSnap = await admin
                     .firestore()
                     .collection("mensajes_contacto")
-                    .doc(id);
-                const docSnap = await docRef.get();
+                    .doc(id)
+                    .get();
 
                 if (!docSnap.exists) {
-                    return response.status(404).json({
+                    return sendJson(response, 404, {
                         success: false,
                         message: "Mensaje no encontrado.",
                     });
@@ -93,21 +131,21 @@ exports.checkMessageStatus = onRequest(
 
                 const data = docSnap.data();
 
-                // Devolvemos solo datos seguros (no email, no telefono)
-                return response.status(200).json({
+                // Solo datos seguros: sin correo ni mensaje.
+                return sendJson(response, 200, {
                     success: true,
                     data: {
                         id: docSnap.id,
                         estado: data.estado || "Recibido",
                         fecha: data.timestamp
-                            ? data.timestamp.toDate().toLocaleDateString()
+                            ? data.timestamp.toDate().toLocaleDateString("es-PE")
                             : "Desconocida",
-                        nombre: data.nombreCompleto, // Para que el usuario sepa que es suyo
+                        nombre: data.nombreCompleto,
                     },
                 });
             } catch (error) {
                 logger.error("Error consultando estado:", error);
-                return response.status(500).json({
+                return sendJson(response, 500, {
                     success: false,
                     message: "Error interno al consultar estado.",
                 });

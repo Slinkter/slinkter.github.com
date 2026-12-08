@@ -46,4 +46,4 @@ Permitir a cualquier visitante explorar el catálogo de **NexShop** (`/projects/
 ### Escenario 7: Accesibilidad y diseño responsive
 - **Given** navegación únicamente por teclado o lector de pantalla en móvil, tablet y escritorio.
 - **When** el usuario recorre filtros, tarjetas y detalle.
-- **Then** todos los controles tienen `aria-label` o `<label>` explícito, foco visible (`focus-visible`), contraste >= 4.5:1 con tokens `--ds-*` y la cuadrícula adapta columnas (`1 / 2 / 3 / 4`) sin desbordamiento horizontal.
+- **Then** todos los controles tienen `aria-label` o `<label>` explícito, foco visible (`focus-visible`), contraste >= 4.5:1 con tokens de `@portfolio/ui` y la cuadrícula adapta columnas (`1 / 2 / 3 / 4`) sin desbordamiento horizontal.

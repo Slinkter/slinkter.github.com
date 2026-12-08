@@ -138,14 +138,14 @@ export function PhotoCarouselWidget() {
       aria-label="Galería fotográfica destacada"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+      className="rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
     >
       <Card>
         <CardHeader className="flex-wrap">
           <div className="flex items-center gap-2.5">
-            <Camera className="size-5 text-accent" aria-hidden="true" />
+            <Camera className="size-5 text-brand-primary" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-lg font-bold text-content">
+              <h2 className="font-display text-lg font-bold text-content-main">
                 Carrusel Fotográfico
               </h2>
               <p className="text-xs text-content-muted">
@@ -215,7 +215,7 @@ export function PhotoCarouselWidget() {
             {activePhoto && (
               <div className="space-y-4">
                 {/* Visor principal con relación 16:9 fija para evitar CLS */}
-                <div className="relative overflow-hidden rounded-card border border-line bg-surface-elevated">
+                <div className="relative overflow-hidden rounded-card border border-separator bg-surface-elevated">
                   <div className="aspect-video w-full">
                     {brokenIds.has(activePhoto.id) ? (
                       <div
@@ -224,7 +224,7 @@ export function PhotoCarouselWidget() {
                         className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-content-muted"
                       >
                         <ImageOff className="size-10" aria-hidden="true" />
-                        <p className="text-sm font-medium text-content">
+                        <p className="text-sm font-medium text-content-main">
                           Imagen no disponible — {activePhoto.author}
                         </p>
                       </div>
@@ -250,7 +250,7 @@ export function PhotoCarouselWidget() {
                       size="sm"
                       onClick={goPrevious}
                       aria-label="Fotografía anterior"
-                      className="pointer-events-auto min-h-11 rounded-full bg-surface/90 shadow-sm backdrop-blur hover:bg-surface"
+                      className="pointer-events-auto min-h-11 rounded-full bg-surface-elevated/90 shadow-sm backdrop-blur hover:bg-surface-elevated"
                     >
                       <ChevronLeft className="size-5" aria-hidden="true" />
                     </Button>
@@ -259,7 +259,7 @@ export function PhotoCarouselWidget() {
                       size="sm"
                       onClick={goNext}
                       aria-label="Fotografía siguiente"
-                      className="pointer-events-auto min-h-11 rounded-full bg-surface/90 shadow-sm backdrop-blur hover:bg-surface"
+                      className="pointer-events-auto min-h-11 rounded-full bg-surface-elevated/90 shadow-sm backdrop-blur hover:bg-surface-elevated"
                     >
                       <ChevronRight className="size-5" aria-hidden="true" />
                     </Button>
@@ -267,9 +267,9 @@ export function PhotoCarouselWidget() {
                 </div>
 
                 {/* Pie de foto, región aria-live y acciones */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface-elevated/60 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-separator bg-surface-elevated/60 px-4 py-3">
                   <div aria-live="polite" className="min-w-0">
-                    <p className="text-sm font-semibold text-content">
+                    <p className="text-sm font-semibold text-content-main">
                       Foto {safeIndex + 1} de {total} — Autor: {activePhoto.author}
                     </p>
                     <p className="text-xs text-content-muted tabular-nums">
@@ -301,9 +301,9 @@ export function PhotoCarouselWidget() {
                         href={activePhoto.pageUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-sm font-medium text-content hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-separator bg-surface-elevated px-3 py-1.5 text-sm font-medium text-content-main hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                       >
-                        <span>Ver original</span>
+                        <span>Ver original<span className="sr-only"> (se abre en una pestaña nueva)</span></span>
                         <ExternalLink className="size-3.5" aria-hidden="true" />
                       </a>
                     )}
@@ -327,9 +327,9 @@ export function PhotoCarouselWidget() {
                         aria-current={isCurrent ? "true" : undefined}
                         className={cn(
                           "group relative aspect-video cursor-pointer overflow-hidden rounded-control border-2 bg-surface-elevated motion-safe:transition-all",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated",
                           isCurrent
-                            ? "border-accent opacity-100 ring-1 ring-accent"
+                            ? "border-brand-primary opacity-100 ring-1 ring-brand-primary"
                             : "border-transparent opacity-70 hover:opacity-100",
                         )}
                       >

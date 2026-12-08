@@ -213,7 +213,7 @@ export function AdminPage() {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-3xl font-bold tracking-tight text-content">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-content-main">
               Panel de Administración
             </h1>
             <Badge tone="warning">
@@ -235,14 +235,14 @@ export function AdminPage() {
 
       <div
         role="note"
-        className="flex items-start gap-3 rounded-card border border-line bg-warning/15 p-4 text-sm text-content"
+        className="flex items-start gap-3 rounded-card border border-separator bg-warning/15 p-4 text-sm text-content-main"
       >
         <AlertTriangle
           className="mt-0.5 size-5 shrink-0 text-warning"
           aria-hidden="true"
         />
         <div>
-          <p className="font-semibold text-content">{access.noticeTitle}</p>
+          <p className="font-semibold text-content-main">{access.noticeTitle}</p>
           <p className="mt-0.5 text-xs text-content-muted sm:text-sm">
             {access.noticeDescription}
           </p>
@@ -253,14 +253,14 @@ export function AdminPage() {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center justify-between gap-3 rounded-control border border-line bg-surface-elevated px-4 py-3 text-sm text-content"
+          className="flex items-center justify-between gap-3 rounded-control border border-separator bg-surface-elevated px-4 py-3 text-sm text-content-main"
         >
           <span>{feedback}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
             aria-label="Cerrar notificación"
-            className="cursor-pointer text-content-muted hover:text-content"
+            className="cursor-pointer text-content-muted hover:text-content-main"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -275,7 +275,7 @@ export function AdminPage() {
           <p className="text-xs font-medium text-content-muted">
             Productos activos
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-content tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-content-main tabular-nums">
             {metrics.activeProducts} / {metrics.totalProducts}
           </p>
         </Card>
@@ -283,7 +283,7 @@ export function AdminPage() {
           <p className="text-xs font-medium text-content-muted">
             Stock bajo (≤ 5)
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-content tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-content-main tabular-nums">
             {metrics.lowStockProducts}
           </p>
         </Card>
@@ -291,7 +291,7 @@ export function AdminPage() {
           <p className="text-xs font-medium text-content-muted">
             Pedidos totales
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-content tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-content-main tabular-nums">
             {metrics.totalOrders}
           </p>
         </Card>
@@ -299,7 +299,7 @@ export function AdminPage() {
           <p className="text-xs font-medium text-content-muted">
             Ingresos simulados
           </p>
-          <p className="mt-1 font-display text-2xl font-bold text-content tabular-nums">
+          <p className="mt-1 font-display text-2xl font-bold text-content-main tabular-nums">
             {formatCurrency(metrics.grossRevenue)}
           </p>
         </Card>
@@ -308,7 +308,7 @@ export function AdminPage() {
       <div
         role="tablist"
         aria-label="Secciones de administración"
-        className="flex gap-2 border-b border-line pb-2"
+        className="flex gap-2 border-b border-separator pb-2"
       >
         <Button
           role="tab"
@@ -379,7 +379,7 @@ export function AdminPage() {
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-line bg-surface-elevated text-xs uppercase text-content-muted">
+                  <thead className="border-b border-separator bg-surface-elevated text-xs uppercase text-content-muted">
                     <tr>
                       <th className="px-4 py-3">Producto</th>
                       <th className="px-4 py-3">Categoría</th>
@@ -389,7 +389,7 @@ export function AdminPage() {
                       <th className="px-4 py-3 text-right">Acciones</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-line">
+                  <tbody className="divide-y divide-separator">
                     {filteredProducts.map((product) => (
                       <tr key={product.id} className="hover:bg-surface-elevated/40">
                         <td className="px-4 py-3">
@@ -400,7 +400,7 @@ export function AdminPage() {
                               className="size-10 shrink-0 rounded-control object-cover bg-surface-elevated"
                             />
                             <div className="min-w-0">
-                              <p className="max-w-xs truncate font-semibold text-content">
+                              <p className="max-w-xs truncate font-semibold text-content-main">
                                 {product.title}
                               </p>
                               <p className="text-xs text-content-muted">
@@ -412,10 +412,10 @@ export function AdminPage() {
                         <td className="px-4 py-3 text-content-muted">
                           {formatCategoryLabel(product.category)}
                         </td>
-                        <td className="px-4 py-3 font-semibold tabular-nums text-content">
+                        <td className="px-4 py-3 font-semibold tabular-nums text-content-main">
                           {formatCurrency(product.price)}
                         </td>
-                        <td className="px-4 py-3 tabular-nums text-content">
+                        <td className="px-4 py-3 tabular-nums text-content-main">
                           {product.stock}
                         </td>
                         <td className="px-4 py-3">
@@ -480,7 +480,7 @@ export function AdminPage() {
               action={
                 <Link
                   to="/"
-                  className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                  className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
                 >
                   Ir al catálogo
                 </Link>
@@ -495,7 +495,7 @@ export function AdminPage() {
                     <CardHeader className="flex-wrap">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-display font-bold text-content">
+                          <span className="font-display font-bold text-content-main">
                             {order.id}
                           </span>
                           <Badge tone={getOrderStatusTone(order.status)}>
@@ -508,7 +508,7 @@ export function AdminPage() {
                           {formatDateTime(order.createdAt)}
                         </p>
                       </div>
-                      <span className="text-lg font-bold tabular-nums text-content">
+                      <span className="text-lg font-bold tabular-nums text-content-main">
                         {formatCurrency(order.total)}
                       </span>
                     </CardHeader>
@@ -554,7 +554,7 @@ export function AdminPage() {
       {isFormOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-canvas/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-surface-base/75 backdrop-blur-xs"
             aria-hidden="true"
             onClick={closeForm}
           />
@@ -562,7 +562,7 @@ export function AdminPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={`${baseId}-product-modal-title`}
-            className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-card border border-line bg-surface p-6 text-content shadow-xl"
+            className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-card border border-separator bg-surface-elevated p-6 text-content-main shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <h2
@@ -575,7 +575,7 @@ export function AdminPage() {
                 type="button"
                 onClick={closeForm}
                 aria-label="Cerrar formulario de producto"
-                className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content hover:bg-surface-elevated"
+                className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content-main hover:bg-surface-elevated"
               >
                 <X className="size-5" aria-hidden="true" />
               </button>
@@ -612,7 +612,7 @@ export function AdminPage() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor={`${baseId}-description`}
-                  className="text-sm font-medium text-content"
+                  className="text-sm font-medium text-content-main"
                 >
                   Descripción
                 </label>
@@ -628,7 +628,7 @@ export function AdminPage() {
                       description: event.target.value,
                     }))
                   }
-                  className="w-full rounded-control border border-line-control bg-surface px-3.5 py-2 text-sm text-content placeholder:text-content-muted"
+                  className="w-full rounded-control border border-content-muted bg-surface-elevated px-3.5 py-2 text-sm text-content-main placeholder:text-content-muted"
                 />
                 {formErrors.description && (
                   <p role="alert" className="text-xs font-medium text-danger-content">
@@ -713,7 +713,7 @@ export function AdminPage() {
       {deletingProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-canvas/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-surface-base/75 backdrop-blur-xs"
             aria-hidden="true"
             onClick={() => setDeletingProduct(null)}
           />
@@ -721,7 +721,7 @@ export function AdminPage() {
             role="alertdialog"
             aria-modal="true"
             aria-labelledby={`${baseId}-delete-title`}
-            className="relative z-10 w-full max-w-md rounded-card border border-line bg-surface p-6 text-content shadow-xl"
+            className="relative z-10 w-full max-w-md rounded-card border border-separator bg-surface-elevated p-6 text-content-main shadow-xl"
           >
             <h2
               id={`${baseId}-delete-title`}
@@ -731,7 +731,7 @@ export function AdminPage() {
             </h2>
             <p className="mt-2 text-sm text-content-muted">
               Se eliminará{" "}
-              <strong className="text-content">{deletingProduct.title}</strong>{" "}
+              <strong className="text-content-main">{deletingProduct.title}</strong>{" "}
               del inventario local de NexShop.
             </p>
             <div className="mt-5 flex justify-end gap-2">

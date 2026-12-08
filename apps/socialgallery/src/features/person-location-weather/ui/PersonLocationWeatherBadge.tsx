@@ -40,7 +40,7 @@ function ConditionIcon({
   isDay: boolean;
   className?: string;
 }) {
-  const iconClass = cn("size-4 shrink-0 text-accent", className);
+  const iconClass = cn("size-4 shrink-0 text-brand-primary", className);
 
   switch (condition) {
     case "clear":
@@ -98,12 +98,12 @@ export function PersonLocationWeatherBadge({
     return (
       <div
         className={cn(
-          "inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-control border border-line bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
+          "inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-control border border-separator bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
           className,
         )}
       >
-        <span className="inline-flex items-center gap-1 font-medium text-content">
-          <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 font-medium text-content-main">
+          <MapPin className="size-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
           <span>{location.cityLabel}</span>
         </span>
         <span aria-hidden="true">·</span>
@@ -118,12 +118,12 @@ export function PersonLocationWeatherBadge({
         role="status"
         aria-live="polite"
         className={cn(
-          "inline-flex flex-wrap items-center gap-2 rounded-control border border-line bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
+          "inline-flex flex-wrap items-center gap-2 rounded-control border border-separator bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
           className,
         )}
       >
-        <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
-        <span className="font-medium text-content">{location.cityLabel}</span>
+        <MapPin className="size-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
+        <span className="font-medium text-content-main">{location.cityLabel}</span>
         <Skeleton className="h-3.5 w-28" />
         <span className="sr-only">Cargando clima y hora local de {location.cityLabel}…</span>
       </div>
@@ -135,12 +135,12 @@ export function PersonLocationWeatherBadge({
       <div
         role="status"
         className={cn(
-          "inline-flex flex-wrap items-center gap-2 rounded-control border border-line bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
+          "inline-flex flex-wrap items-center gap-2 rounded-control border border-separator bg-surface-elevated px-3 py-1.5 text-xs text-content-muted",
           className,
         )}
       >
-        <span className="inline-flex items-center gap-1 font-medium text-content">
-          <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 font-medium text-content-main">
+          <MapPin className="size-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
           <span>{location.cityLabel}</span>
         </span>
         <span className="inline-flex items-center gap-1 text-danger-content">
@@ -150,7 +150,7 @@ export function PersonLocationWeatherBadge({
         <button
           type="button"
           onClick={() => void refetch()}
-          className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-control border border-line bg-surface px-2 py-0.5 text-xs font-medium text-content hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-control border border-separator bg-surface-elevated px-2 py-0.5 text-xs font-medium text-content-main hover:bg-surface-section focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
           aria-label={`Reintentar clima para ${location.cityLabel}`}
         >
           <RefreshCw className="size-3" aria-hidden="true" />
@@ -173,13 +173,13 @@ export function PersonLocationWeatherBadge({
     <div
       aria-label={`Clima y hora local en ${location.cityLabel}`}
       className={cn(
-        "flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-control border border-line bg-surface-elevated px-3 py-2 text-xs text-content sm:text-sm",
+        "flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-control border border-separator bg-surface-elevated px-3 py-2 text-xs text-content-main sm:text-sm",
         compact && "px-2.5 py-1.5 text-xs",
         className,
       )}
     >
-      <span className="inline-flex items-center gap-1.5 font-medium text-content">
-        <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 font-medium text-content-main">
+        <MapPin className="size-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
         <span>{location.cityLabel}</span>
         {location.isMappedCity && !compact && (
           <span className="text-xs font-normal text-content-muted">
@@ -188,7 +188,7 @@ export function PersonLocationWeatherBadge({
         )}
       </span>
 
-      <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-content">
+      <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-content-main">
         <ConditionIcon condition={weather.condition} isDay={weather.isDay} />
         <span>{Math.round(weather.temperatureC)}°C</span>
         <span className="font-normal text-content-muted">{weather.conditionLabel}</span>

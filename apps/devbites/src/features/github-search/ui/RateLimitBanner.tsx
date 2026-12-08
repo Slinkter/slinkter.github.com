@@ -18,7 +18,7 @@ export function RateLimitBanner({
     <div
       role={info.isShowingCached ? "status" : "alert"}
       aria-live="polite"
-      className="rounded-card border border-line-danger bg-surface-elevated p-4 text-content"
+      className="rounded-card border border-line-danger bg-surface-elevated p-4 text-content-main"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
@@ -29,13 +29,13 @@ export function RateLimitBanner({
             <AlertTriangle className="size-5" />
           </span>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-content">
+            <h3 className="text-sm font-semibold text-content-main">
               Límite temporal de consultas alcanzado
             </h3>
             <p className="text-sm text-content-muted">{info.message}</p>
             {info.resetTimeLabel && (
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-content">
-                <Clock className="size-3.5 text-accent" aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-content-main">
+                <Clock className="size-3.5 text-brand-primary" aria-hidden="true" />
                 <span>Reinicio estimado: {info.resetTimeLabel}</span>
               </p>
             )}

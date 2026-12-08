@@ -36,7 +36,7 @@ Consolidar y modernizar las capacidades de `myprojectapi01` (GitExplorer), `mypr
 ## 4. Requisitos de accesibilidad (WCAG 2.2 AA)
 - Campo de búsqueda con `<label>` visible o accesible, `type="search"`, `aria-describedby` para reglas de formato/errores y botón explícito de limpiar búsqueda.
 - Región `aria-live="polite"` para anunciar cantidad de resultados, errores de validación o avisos de rate-limit.
-- Contraste mínimo 4.5:1 usando únicamente tokens semánticos `--ds-*` de `@portfolio/ui`.
+- Contraste mínimo 4.5:1 usando únicamente tokens semánticos de `@portfolio/ui`.
 - Navegación completa por teclado (`Tab`, `Enter`) en tarjetas de resultado y enlaces de repositorios.
 
 ## 5. Criterios de aceptación (Given / When / Then)

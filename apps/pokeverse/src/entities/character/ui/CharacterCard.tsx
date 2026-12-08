@@ -31,7 +31,7 @@ export function CharacterCard({ character, actionSlot }: CharacterCardProps) {
   const statusTone = getCharacterStatusTone(character.status);
 
   return (
-    <Card className="group flex flex-col overflow-hidden transition-colors hover:border-line-control">
+    <Card className="group flex flex-col overflow-hidden transition-colors hover:border-content-muted">
       <div className="relative aspect-square w-full overflow-hidden bg-surface-elevated">
         {actionSlot ? (
           <div className="absolute top-2.5 right-2.5 z-10">{actionSlot}</div>
@@ -63,17 +63,17 @@ export function CharacterCard({ character, actionSlot }: CharacterCardProps) {
           <span className="text-xs font-medium text-content-muted">{character.species}</span>
         </div>
 
-        <h3 className="text-base font-semibold text-content">
+        <h3 className="text-base font-semibold text-content-main">
           <Link
             to={`/character/${character.id}`}
-            className="hover:text-accent hover:underline"
+            className="hover:text-brand-primary hover:underline"
           >
             {character.name}
           </Link>
         </h3>
 
         <p className="mt-auto flex items-center gap-1.5 text-xs text-content-muted">
-          <MapPin className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
+          <MapPin className="size-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
           <span className="truncate">{character.locationName}</span>
         </p>
       </CardBody>

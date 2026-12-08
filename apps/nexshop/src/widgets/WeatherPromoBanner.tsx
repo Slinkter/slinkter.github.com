@@ -29,7 +29,7 @@ export function WeatherPromoBanner({
   return (
     <section
       aria-label="Recomendaciones según el clima actual"
-      className="rounded-card border border-line bg-surface p-5 shadow-sm"
+      className="rounded-card border border-separator bg-surface-elevated p-5 shadow-sm"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-1.5">
@@ -45,7 +45,7 @@ export function WeatherPromoBanner({
                 : "Selección inteligente"}
             </Badge>
           </div>
-          <h2 className="font-display text-xl font-bold text-content">
+          <h2 className="font-display text-xl font-bold text-content-main">
             {merchandising.headline}
           </h2>
           <p className="max-w-2xl text-sm text-content-muted">
@@ -57,10 +57,10 @@ export function WeatherPromoBanner({
           role={shippingNotice.hasDelayRisk ? "status" : undefined}
           className={
             shippingNotice.severity === "warning"
-              ? "flex max-w-md items-start gap-2.5 rounded-control border border-line bg-warning/15 px-3.5 py-2.5 text-xs text-content"
+              ? "flex max-w-md items-start gap-2.5 rounded-control border border-separator bg-warning/15 px-3.5 py-2.5 text-xs text-content-main"
               : shippingNotice.severity === "success"
-                ? "flex max-w-md items-start gap-2.5 rounded-control border border-line bg-success/10 px-3.5 py-2.5 text-xs text-content"
-                : "flex max-w-md items-start gap-2.5 rounded-control border border-line bg-surface-elevated px-3.5 py-2.5 text-xs text-content"
+                ? "flex max-w-md items-start gap-2.5 rounded-control border border-separator bg-success/10 px-3.5 py-2.5 text-xs text-content-main"
+                : "flex max-w-md items-start gap-2.5 rounded-control border border-separator bg-surface-elevated px-3.5 py-2.5 text-xs text-content-main"
           }
         >
           {shippingNotice.hasDelayRisk ? (
@@ -70,12 +70,12 @@ export function WeatherPromoBanner({
             />
           ) : (
             <Truck
-              className="mt-0.5 size-4 shrink-0 text-accent"
+              className="mt-0.5 size-4 shrink-0 text-brand-primary"
               aria-hidden="true"
             />
           )}
           <div>
-            <p className="font-semibold text-content">{shippingNotice.title}</p>
+            <p className="font-semibold text-content-main">{shippingNotice.title}</p>
             <p className="mt-0.5 text-content-muted">{shippingNotice.message}</p>
           </div>
         </div>
@@ -104,12 +104,12 @@ export function WeatherPromoBanner({
                   />
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-accent">
+                  <p className="text-xs font-medium text-brand-primary">
                     {merchandising.reasonBadge}
                   </p>
                   <Link
                     to={`/product/${encodeURIComponent(product.id)}`}
-                    className="mt-0.5 line-clamp-2 text-sm font-semibold text-content hover:text-accent"
+                    className="mt-0.5 line-clamp-2 text-sm font-semibold text-content-main hover:text-brand-primary"
                   >
                     {product.title}
                   </Link>
@@ -119,8 +119,8 @@ export function WeatherPromoBanner({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-line pt-2.5">
-                <span className="text-sm font-bold text-content tabular-nums">
+              <div className="flex items-center justify-between gap-2 border-t border-separator pt-2.5">
+                <span className="text-sm font-bold text-content-main tabular-nums">
                   {formatCurrency(product.price)}
                 </span>
                 <Button

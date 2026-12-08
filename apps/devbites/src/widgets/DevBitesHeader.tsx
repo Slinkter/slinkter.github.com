@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { CakeSlice, Heart, Home, UserCheck } from "lucide-react";
-import { AppShell, Badge } from "@portfolio/ui";
+import { AppShell, Badge, usePageFocus } from "@portfolio/ui";
 import { WeatherWidget, type VisitorWeatherState } from "@portfolio/weather";
 import { useRecommendationsStore } from "@/features/recommendations";
 
@@ -13,8 +13,8 @@ export interface DevBitesHeaderProps {
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-10 items-center gap-2 rounded-control px-3 py-1.5 text-sm font-medium transition-colors ${
     isActive
-      ? "bg-primary text-on-primary"
-      : "text-content-muted hover:bg-surface-elevated hover:text-content"
+      ? "bg-brand-primary text-brand-on"
+      : "text-content-muted hover:bg-surface-elevated hover:text-content-main"
   }`;
 
 /** Layout principal de DevBites integrado con `AppShell`, contador reactivo de favoritos y `WeatherWidget`. */
@@ -22,6 +22,8 @@ export function DevBitesHeader({
   weatherState,
   children,
 }: DevBitesHeaderProps) {
+  const { pathname } = useLocation();
+  usePageFocus(pathname, "DevBites");
   const favoritesCount = useRecommendationsStore(
     (state) => state.favorites.length,
   );
@@ -34,10 +36,10 @@ export function DevBitesHeader({
       brand={
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-display text-base font-bold text-content"
+          className="inline-flex items-center gap-2 font-display text-base font-bold text-content-main"
         >
           <span
-            className="flex size-8 items-center justify-center rounded-control bg-primary text-on-primary"
+            className="flex size-8 items-center justify-center rounded-control bg-brand-primary text-brand-on"
             aria-hidden="true"
           >
             <CakeSlice className="size-4" />
@@ -68,10 +70,10 @@ export function DevBitesHeader({
         activeDeveloper ? (
           <Link
             to={`/dev/${encodeURIComponent(activeDeveloper.login)}`}
-            className="hidden items-center gap-1.5 rounded-full border border-line bg-surface-elevated px-2.5 py-1 text-xs font-medium text-content transition-colors hover:bg-secondary md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-separator bg-surface-elevated px-2.5 py-1 text-xs font-medium text-content-main transition-colors hover:bg-surface-section md:inline-flex"
             aria-label={`Desarrollador activo: @${activeDeveloper.login}`}
           >
-            <UserCheck className="size-3.5 text-accent" aria-hidden="true" />
+            <UserCheck className="size-3.5 text-brand-primary" aria-hidden="true" />
             <span>@{activeDeveloper.login}</span>
           </Link>
         ) : undefined
