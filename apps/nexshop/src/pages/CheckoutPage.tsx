@@ -144,19 +144,19 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
             <Badge tone="warning" className="mb-2">
               Transacción simulada de demostración
             </Badge>
-            <h1 className="font-display text-2xl font-bold text-content">
+            <h1 className="font-display text-2xl font-bold text-content-main">
               ¡Pedido registrado con éxito!
             </h1>
             <p className="mt-1 text-sm text-content-muted">
               Orden{" "}
-              <strong className="font-semibold text-content">
+              <strong className="font-semibold text-content-main">
                 {completedOrder.id}
               </strong>{" "}
               · {formatDateTime(completedOrder.createdAt)}
             </p>
           </div>
 
-          <div className="mt-6 space-y-3 rounded-control border border-line bg-surface-elevated p-4 text-sm">
+          <div className="mt-6 space-y-3 rounded-control border border-separator bg-surface-elevated p-4 text-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="text-content-muted">Estado actual</span>
               <Badge tone={getOrderStatusTone(completedOrder.status)}>
@@ -165,7 +165,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-content-muted">Método de pago</span>
-              <span className="font-medium text-content">
+              <span className="font-medium text-content-main">
                 {completedOrder.paymentMethod === "card" &&
                 completedOrder.cardLast4
                   ? `Tarjeta simulada •••• ${completedOrder.cardLast4}`
@@ -174,11 +174,11 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-content-muted">Envío climático</span>
-              <span className="text-right font-medium text-content">
+              <span className="text-right font-medium text-content-main">
                 {completedOrder.weatherDeliveryNote}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-2 border-t border-line pt-3 text-base font-bold text-content">
+            <div className="flex items-center justify-between gap-2 border-t border-separator pt-3 text-base font-bold text-content-main">
               <span>Total simulado</span>
               <span className="tabular-nums">
                 {formatCurrency(completedOrder.total)}
@@ -189,13 +189,13 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/orders"
-              className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
             >
               Ver mis pedidos
             </Link>
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-secondary px-4 py-2 text-sm font-medium text-on-secondary hover:bg-secondary-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-control border border-separator bg-surface-section px-4 py-2 text-sm font-medium text-content-main hover:bg-separator"
             >
               Volver al catálogo
             </Link>
@@ -214,7 +214,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
           action={
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
             >
               Ir al catálogo
             </Link>
@@ -227,7 +227,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-content">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-content-main">
           Checkout simulado
         </h1>
         <p className="text-sm text-content-muted">
@@ -240,10 +240,10 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
         role="status"
         className={
           shippingNotice.severity === "warning"
-            ? "flex items-start gap-3 rounded-card border border-line bg-warning/15 p-4 text-sm text-content"
+            ? "flex items-start gap-3 rounded-card border border-separator bg-warning/15 p-4 text-sm text-content-main"
             : shippingNotice.severity === "success"
-              ? "flex items-start gap-3 rounded-card border border-line bg-success/10 p-4 text-sm text-content"
-              : "flex items-start gap-3 rounded-card border border-line bg-surface-elevated p-4 text-sm text-content"
+              ? "flex items-start gap-3 rounded-card border border-separator bg-success/10 p-4 text-sm text-content-main"
+              : "flex items-start gap-3 rounded-card border border-separator bg-surface-elevated p-4 text-sm text-content-main"
         }
       >
         {shippingNotice.hasDelayRisk ? (
@@ -253,12 +253,12 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
           />
         ) : (
           <Truck
-            className="mt-0.5 size-5 shrink-0 text-accent"
+            className="mt-0.5 size-5 shrink-0 text-brand-primary"
             aria-hidden="true"
           />
         )}
         <div>
-          <p className="font-semibold text-content">{shippingNotice.title}</p>
+          <p className="font-semibold text-content-main">{shippingNotice.title}</p>
           <p className="mt-0.5 text-content-muted">{shippingNotice.message}</p>
         </div>
       </div>
@@ -272,7 +272,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
           {errors.form && (
             <div
               role="alert"
-              className="rounded-control border border-line-danger bg-surface p-3 text-sm font-medium text-danger-content"
+              className="rounded-control border border-line-danger bg-surface-elevated p-3 text-sm font-medium text-danger-content"
             >
               {errors.form}
             </div>
@@ -280,7 +280,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
 
           <Card>
             <CardHeader>
-              <h2 className="font-display text-lg font-bold text-content">
+              <h2 className="font-display text-lg font-bold text-content-main">
                 1. Datos de envío
               </h2>
             </CardHeader>
@@ -352,7 +352,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
 
           <Card>
             <CardHeader>
-              <h2 className="font-display text-lg font-bold text-content">
+              <h2 className="font-display text-lg font-bold text-content-main">
                 2. Pago simulado
               </h2>
               <Badge tone="warning">Sin cobro real</Badge>
@@ -370,11 +370,11 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                   onClick={() => updateField("paymentMethod", "card")}
                   className={
                     form.paymentMethod === "card"
-                      ? "flex cursor-pointer items-center gap-2.5 rounded-control border-2 border-accent-solid bg-surface-elevated p-3 text-left text-sm font-semibold text-content"
-                      : "flex cursor-pointer items-center gap-2.5 rounded-control border border-line bg-surface p-3 text-left text-sm font-medium text-content-muted hover:bg-surface-elevated"
+                      ? "flex cursor-pointer items-center gap-2.5 rounded-control border-2 border-brand-primary bg-surface-elevated p-3 text-left text-sm font-semibold text-content-main"
+                      : "flex cursor-pointer items-center gap-2.5 rounded-control border border-separator bg-surface-elevated p-3 text-left text-sm font-medium text-content-muted hover:bg-surface-elevated"
                   }
                 >
-                  <CreditCard className="size-4 text-accent" aria-hidden="true" />
+                  <CreditCard className="size-4 text-brand-primary" aria-hidden="true" />
                   <span>Tarjeta simulada (Luhn)</span>
                 </button>
 
@@ -385,11 +385,11 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                   onClick={() => updateField("paymentMethod", "demo-transfer")}
                   className={
                     form.paymentMethod === "demo-transfer"
-                      ? "flex cursor-pointer items-center gap-2.5 rounded-control border-2 border-accent-solid bg-surface-elevated p-3 text-left text-sm font-semibold text-content"
-                      : "flex cursor-pointer items-center gap-2.5 rounded-control border border-line bg-surface p-3 text-left text-sm font-medium text-content-muted hover:bg-surface-elevated"
+                      ? "flex cursor-pointer items-center gap-2.5 rounded-control border-2 border-brand-primary bg-surface-elevated p-3 text-left text-sm font-semibold text-content-main"
+                      : "flex cursor-pointer items-center gap-2.5 rounded-control border border-separator bg-surface-elevated p-3 text-left text-sm font-medium text-content-muted hover:bg-surface-elevated"
                   }
                 >
-                  <Landmark className="size-4 text-accent" aria-hidden="true" />
+                  <Landmark className="size-4 text-brand-primary" aria-hidden="true" />
                   <span>Transferencia demo</span>
                 </button>
               </div>
@@ -448,15 +448,15 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                   />
                 </div>
               ) : (
-                <p className="rounded-control border border-line bg-surface-elevated p-3 text-xs text-content-muted">
+                <p className="rounded-control border border-separator bg-surface-elevated p-3 text-xs text-content-muted">
                   La transferencia demo registra la orden inmediatamente en el
                   historial local sin solicitar datos de tarjeta.
                 </p>
               )}
 
-              <div className="flex items-start gap-2 rounded-control border border-line bg-surface-elevated p-3 text-xs text-content-muted">
+              <div className="flex items-start gap-2 rounded-control border border-separator bg-surface-elevated p-3 text-xs text-content-muted">
                 <ShieldAlert
-                  className="mt-0.5 size-4 shrink-0 text-accent"
+                  className="mt-0.5 size-4 shrink-0 text-brand-primary"
                   aria-hidden="true"
                 />
                 <span>
@@ -483,7 +483,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
         <aside className="space-y-4 lg:col-span-5" aria-label="Resumen del pedido">
           <Card>
             <CardHeader>
-              <h2 className="font-display text-lg font-bold text-content">
+              <h2 className="font-display text-lg font-bold text-content-main">
                 Resumen ({totals.itemCount})
               </h2>
             </CardHeader>
@@ -500,14 +500,14 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                       className="size-12 shrink-0 rounded-control object-cover bg-surface-elevated"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium text-content">
+                      <p className="truncate font-medium text-content-main">
                         {item.title}
                       </p>
                       <p className="text-xs text-content-muted">
                         Cant. {item.quantity} × {formatCurrency(item.price)}
                       </p>
                     </div>
-                    <span className="font-semibold text-content tabular-nums">
+                    <span className="font-semibold text-content-main tabular-nums">
                       {formatCurrency(item.price * item.quantity)}
                     </span>
                   </li>
@@ -517,7 +517,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
               <form
                 onSubmit={handleApplyCoupon}
                 noValidate
-                className="space-y-2 border-t border-line pt-4"
+                className="space-y-2 border-t border-separator pt-4"
               >
                 <div className="flex items-start gap-2">
                   <div className="flex-1">
@@ -539,7 +539,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                 </div>
 
                 {couponCode && (
-                  <div className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-elevated px-3 py-2 text-xs">
+                  <div className="flex items-center justify-between gap-2 rounded-control border border-separator bg-surface-elevated px-3 py-2 text-xs">
                     <Badge tone="success">
                       <Tag className="size-3" aria-hidden="true" />
                       {couponCode}
@@ -555,7 +555,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                 )}
               </form>
 
-              <dl className="space-y-2 border-t border-line pt-4 text-sm">
+              <dl className="space-y-2 border-t border-separator pt-4 text-sm">
                 <div className="flex justify-between text-content-muted">
                   <dt>Subtotal</dt>
                   <dd className="tabular-nums">
@@ -563,7 +563,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                   </dd>
                 </div>
                 {totals.discount > 0 && (
-                  <div className="flex justify-between font-medium text-accent">
+                  <div className="flex justify-between font-medium text-brand-primary">
                     <dt>Descuento</dt>
                     <dd className="tabular-nums">
                       -{formatCurrency(totals.discount)}
@@ -578,7 +578,7 @@ export function CheckoutPage({ weather }: CheckoutPageProps) {
                       : formatCurrency(totals.shippingCost)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-line pt-2 text-base font-bold text-content">
+                <div className="flex justify-between border-t border-separator pt-2 text-base font-bold text-content-main">
                   <dt>Total</dt>
                   <dd className="tabular-nums">
                     {formatCurrency(totals.total)}

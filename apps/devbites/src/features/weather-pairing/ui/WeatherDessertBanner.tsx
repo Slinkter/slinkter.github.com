@@ -60,7 +60,7 @@ function WeatherDessertBannerView({
 
   return (
     <section aria-labelledby="weather-pairing-heading">
-      <Card className="min-h-[12rem] overflow-hidden border-line bg-surface">
+      <Card className="min-h-[12rem] overflow-hidden border-separator bg-surface-elevated">
         <CardBody className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
@@ -87,7 +87,7 @@ function WeatherDessertBannerView({
             <div className="space-y-1">
               <h2
                 id="weather-pairing-heading"
-                className="font-display text-xl font-bold text-content sm:text-2xl"
+                className="font-display text-xl font-bold text-content-main sm:text-2xl"
               >
                 {profile
                   ? profile.headline
@@ -124,7 +124,7 @@ function WeatherDessertBannerView({
 
           <div className="lg:col-span-5">
             {isDessertsLoading && !suggestedRecipe ? (
-              <div className="flex items-center gap-4 rounded-control border border-line bg-surface-elevated p-3">
+              <div className="flex items-center gap-4 rounded-control border border-separator bg-surface-elevated p-3">
                 <Skeleton className="h-20 w-24 shrink-0" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-3/4" />
@@ -132,10 +132,10 @@ function WeatherDessertBannerView({
                 </div>
               </div>
             ) : suggestedRecipe ? (
-              <div className="flex flex-col gap-3 rounded-control border border-line bg-surface-elevated p-3.5 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 rounded-control border border-separator bg-surface-elevated p-3.5 sm:flex-row sm:items-center">
                 <Link
                   to={`/recipe/${encodeURIComponent(suggestedRecipe.id)}`}
-                  className="block aspect-video w-full shrink-0 overflow-hidden rounded-control bg-surface sm:h-24 sm:w-32 sm:aspect-auto"
+                  className="block aspect-video w-full shrink-0 overflow-hidden rounded-control bg-surface-elevated sm:h-24 sm:w-32 sm:aspect-auto"
                 >
                   <img
                     src={
@@ -157,10 +157,10 @@ function WeatherDessertBannerView({
                     <p className="text-xs font-medium text-content-muted">
                       Postre sugerido para este clima
                     </p>
-                    <h3 className="truncate font-display text-base font-semibold text-content">
+                    <h3 className="truncate font-display text-base font-semibold text-content-main">
                       <Link
                         to={`/recipe/${encodeURIComponent(suggestedRecipe.id)}`}
-                        className="hover:text-accent hover:underline"
+                        className="hover:text-brand-primary hover:underline"
                       >
                         {suggestedRecipe.title}
                       </Link>
@@ -170,7 +170,7 @@ function WeatherDessertBannerView({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={`/recipe/${encodeURIComponent(suggestedRecipe.id)}`}
-                      className="inline-flex min-h-10 items-center gap-1 py-1 text-xs font-semibold text-accent hover:underline"
+                      className="inline-flex min-h-10 items-center gap-1 py-1 text-xs font-semibold text-brand-primary hover:underline"
                     >
                       <span>Ver receta</span>
                       <ArrowRight className="size-3.5" aria-hidden="true" />

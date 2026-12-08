@@ -36,7 +36,7 @@ export function FavoriteToggleButton({
         showLabel ? "min-h-11 px-4 py-2" : "min-h-10 min-w-10 p-2",
         collected
           ? "border-transparent bg-danger text-on-danger hover:bg-danger-hover"
-          : "border-line bg-surface/95 text-content hover:bg-surface-elevated",
+          : "border-separator bg-surface-elevated/95 text-content-main hover:bg-surface-elevated",
         className,
       )}
     >

@@ -33,7 +33,7 @@
 
 ## Fase E — Pruebas, Calidad y Documentación
 - [x] Escribir pruebas unitarias y de integración con Vitest + Testing Library + MSW (catálogo DummyJSON + fallback FakeStore + respaldo local, carrito, Luhn/MMYY/CVC/cupones, weather merchandising, CRUD admin y flujos UI) superando `>= 80%` de cobertura en `src/entities/` y `src/features/`.
-- [x] Verificar cumplimiento WCAG 2.2 AA (navegación por teclado, contraste tokens `--ds-*` claro/oscuro, `aria-label`, `aria-live`, foco en modales/drawers).
+- [x] Verificar cumplimiento WCAG 2.2 AA (navegación por teclado, contraste tokens de `@portfolio/ui` claro/oscuro, `aria-label`, `aria-live`, foco en modales/drawers).
 - [x] Ejecutar `pnpm --filter @portfolio/nexshop lint`, `typecheck`, `test:coverage` y `build` con cero errores y cero advertencias.
 - [x] Redactar `apps/nexshop/README.md` y `apps/nexshop/CLAUDE.md` en español.
 - [x] Prueba E2E Playwright a nivel monorepo y retiro de `apps/nexcommerce` (coordinado fuera de `apps/nexshop` en fase global del monorepo).

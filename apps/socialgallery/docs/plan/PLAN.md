@@ -2,7 +2,7 @@
 
 > **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
 
-Plan detallado por fases (A–E) para construir **SocialGallery** (`base: /projects/socialgallery/`) siguiendo FSD estricto (`app -> pages -> widgets -> features -> entities -> shared`), TypeScript 6 estricto (cero `any`), Tailwind CSS v4 con tokens semánticos `--ds-*` y cobertura >= 80% en `entities/` y `features/`.
+Plan detallado por fases (A–E) para construir **SocialGallery** (`base: /projects/socialgallery/`) siguiendo FSD estricto (`app -> pages -> widgets -> features -> entities -> shared`), TypeScript 6 estricto (cero `any`), Tailwind CSS v4 con tokens semánticos de `@portfolio/ui` y cobertura >= 80% en `entities/` y `features/`.
 
 ## Fase A — Base del paquete y configuración
 - [x] Inicializar `apps/socialgallery/package.json` con dependencias del workspace (`@portfolio/shared`, `@portfolio/ui`, `@portfolio/weather`) y stack estándar (`react`, `react-router`, `@tanstack/react-query`, `zustand`, `zod`, `lucide-react`)
@@ -29,7 +29,7 @@ Plan detallado por fases (A–E) para construir **SocialGallery** (`base: /proje
 - [x] Implementar `widgets/CatGalleryWidget` con tarjetas compuestas, badge de modo demo local sin API key, toggle de favoritos, botón "Cargar nuevos gatos" y respaldo ante rate-limit
 - [x] Implementar `pages/DirectoryPage` (`/` y `/person/:id`), `pages/GalleryPage` (`/gallery`), `pages/FavoritesPage` (`/favorites`) y `pages/NotFoundPage` (`*`)
 - [x] Configurar `src/app/App.tsx` (`QueryClientProvider`, `ErrorBoundary`, `BrowserRouter` con `basename={import.meta.env.BASE_URL}`)
-- [x] Realizar revisión WCAG 2.2 AA en modo claro/oscuro (contraste >= 4.5:1 con tokens `--ds-*`, navegación por teclado completa, regiones `aria-live`, ausencia de CLS)
+- [x] Realizar revisión WCAG 2.2 AA en modo claro/oscuro (contraste >= 4.5:1 con tokens de `@portfolio/ui`, navegación por teclado completa, regiones `aria-live`, ausencia de CLS)
 
 ## Fase E — Verificación integral y documentación final
 - [x] Ejecutar `pnpm --filter @portfolio/socialgallery lint` (0 errores, 0 warnings)

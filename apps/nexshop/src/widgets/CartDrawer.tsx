@@ -23,6 +23,7 @@ export function CartDrawer() {
   const titleId = useId();
   const couponInputId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
 
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);
@@ -52,6 +53,22 @@ export function CartDrawer() {
       if (event.key === "Escape") {
         event.preventDefault();
         closeDrawer();
+        return;
+      }
+      // Foco atrapado dentro del diálogo mientras está abierto (WCAG 2.4.3)
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -85,20 +102,21 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-canvas/75 backdrop-blur-xs"
+        className="fixed inset-0 bg-surface-base/75 backdrop-blur-xs"
         aria-hidden="true"
         onClick={closeDrawer}
       />
 
       <aside
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-line bg-surface text-content shadow-xl"
+        className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-separator bg-surface-elevated text-content-main shadow-xl"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-separator px-5 py-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="size-5 text-accent" aria-hidden="true" />
+            <ShoppingBag className="size-5 text-brand-primary" aria-hidden="true" />
             <h2 id={titleId} className="font-display text-lg font-bold">
               Tu carrito ({totals.itemCount})
             </h2>
@@ -109,16 +127,16 @@ export function CartDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Cerrar carrito"
-            className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-control text-content transition-colors hover:bg-surface-elevated"
+            className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-control text-content-main transition-colors hover:bg-surface-elevated"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="border-b border-line bg-surface-elevated px-5 py-3">
+        <div className="border-b border-separator bg-surface-elevated px-5 py-3">
           <div className="flex items-center justify-between gap-2 text-xs font-medium">
-            <span className="inline-flex items-center gap-1.5 text-content">
-              <Truck className="size-4 text-accent" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-content-main">
+              <Truck className="size-4 text-brand-primary" aria-hidden="true" />
               {totals.hasFreeShipping
                 ? "¡Tienes envío gratis desbloqueado!"
                 : `Te faltan ${formatCurrency(totals.freeShippingRemaining)} para envío gratis`}
@@ -133,13 +151,13 @@ export function CartDrawer() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={totals.freeShippingProgress}
-            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-line"
+            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-separator"
           >
             <div
               className={
                 totals.hasFreeShipping
                   ? "h-full bg-success transition-all"
-                  : "h-full bg-accent-solid transition-all"
+                  : "h-full bg-brand-primary transition-all"
               }
               style={{ width: `${totals.freeShippingProgress}%` }}
             />
@@ -152,7 +170,7 @@ export function CartDrawer() {
               <div className="mb-3 rounded-full bg-surface-elevated p-4 text-content-muted">
                 <ShoppingBag className="size-7" aria-hidden="true" />
               </div>
-              <p className="text-base font-semibold text-content">
+              <p className="text-base font-semibold text-content-main">
                 Tu carrito está vacío
               </p>
               <p className="mt-1 max-w-xs text-sm text-content-muted">
@@ -168,7 +186,7 @@ export function CartDrawer() {
               {items.map((item) => (
                 <li
                   key={item.productId}
-                  className="flex gap-3 rounded-card border border-line bg-surface-elevated/50 p-3"
+                  className="flex gap-3 rounded-card border border-separator bg-surface-elevated/50 p-3"
                 >
                   <img
                     src={sanitizeProductImageUrl(item.thumbnail)}
@@ -177,32 +195,32 @@ export function CartDrawer() {
                   />
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="line-clamp-2 text-sm font-semibold text-content">
+                      <p className="line-clamp-2 text-sm font-semibold text-content-main">
                         {item.title}
                       </p>
                       <button
                         type="button"
                         onClick={() => removeItem(item.productId)}
                         aria-label={`Eliminar ${item.title} del carrito`}
-                        className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface hover:text-danger-content"
+                        className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-danger-content"
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
                       </button>
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-content tabular-nums">
+                      <span className="text-sm font-bold text-content-main tabular-nums">
                         {formatCurrency(item.price * item.quantity)}
                       </span>
 
-                      <div className="inline-flex items-center gap-1 rounded-control border border-line bg-surface p-0.5">
+                      <div className="inline-flex items-center gap-1 rounded-control border border-separator bg-surface-elevated p-0.5">
                         <button
                           type="button"
                           onClick={() =>
                             updateQuantity(item.productId, item.quantity - 1)
                           }
                           aria-label={`Disminuir cantidad de ${item.title}`}
-                          className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-control text-content hover:bg-surface-elevated"
+                          className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-control text-content-main hover:bg-surface-elevated"
                         >
                           <Minus className="size-3.5" aria-hidden="true" />
                         </button>
@@ -219,7 +237,7 @@ export function CartDrawer() {
                             updateQuantity(item.productId, item.quantity + 1)
                           }
                           aria-label={`Aumentar cantidad de ${item.title}`}
-                          className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-control text-content hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
+                          className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-control text-content-main hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Plus className="size-3.5" aria-hidden="true" />
                         </button>
@@ -237,7 +255,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="space-y-4 border-t border-line bg-surface px-5 py-4">
+          <div className="space-y-4 border-t border-separator bg-surface-elevated px-5 py-4">
             <form onSubmit={handleApplyCoupon} className="space-y-2" noValidate>
               <div className="flex items-start gap-2">
                 <div className="flex-1">
@@ -259,7 +277,7 @@ export function CartDrawer() {
               </div>
 
               {couponCode && (
-                <div className="flex items-center justify-between gap-2 rounded-control border border-line bg-surface-elevated px-3 py-2 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-control border border-separator bg-surface-elevated px-3 py-2 text-xs">
                   <Badge tone="success">
                     <Tag className="size-3" aria-hidden="true" />
                     {couponCode}
@@ -281,7 +299,7 @@ export function CartDrawer() {
                 <dd className="tabular-nums">{formatCurrency(totals.subtotal)}</dd>
               </div>
               {totals.discount > 0 && (
-                <div className="flex justify-between font-medium text-accent">
+                <div className="flex justify-between font-medium text-brand-primary">
                   <dt>Descuento</dt>
                   <dd className="tabular-nums">
                     -{formatCurrency(totals.discount)}
@@ -296,7 +314,7 @@ export function CartDrawer() {
                     : formatCurrency(totals.shippingCost)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-line pt-2 text-base font-bold text-content">
+              <div className="flex justify-between border-t border-separator pt-2 text-base font-bold text-content-main">
                 <dt>Total</dt>
                 <dd className="tabular-nums">{formatCurrency(totals.total)}</dd>
               </div>

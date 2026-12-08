@@ -54,8 +54,8 @@ test("Formulario de contacto original y rastreador funcionan sin enviar correos 
     await route.abort("blockedbyclient");
   });
 
-  // Mock específico del endpoint de envío del formulario original
-  await page.route(/^https:\/\/sendcontactemail-hkbrg3axna-uc\.a\.run\.app(\/|\?|$)/, async (route) => {
+  // Mock específico del endpoint de envío del formulario original (independiente del host)
+  await page.route(/https:\/\/[^/]*sendcontactemail[^/]*(\/|\?|$)/i, async (route) => {
     sentPayload = route.request().postDataJSON() as Record<string, unknown>;
     await route.fulfill({
       status: 200,
@@ -68,8 +68,8 @@ test("Formulario de contacto original y rastreador funcionan sin enviar correos 
     });
   });
 
-  // Mock específico del endpoint de rastreo de estado
-  await page.route(/^https:\/\/checkmessagestatus-hkbrg3axna-uc\.a\.run\.app(\/|\?|$)/, async (route) => {
+  // Mock específico del endpoint de rastreo de estado (independiente del host)
+  await page.route(/https:\/\/[^/]*checkmessagestatus[^/]*(\/|\?|$)/i, async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -166,4 +166,20 @@ test("DevBites: cada sugerencia visible devuelve resultados en la demo", async (
   }
   await page.getByRole("button", { name: "Buscar “ice cream”" }).click();
   await expect(page.getByText("Ice cream de lúcuma").first()).toBeVisible();
+});
+
+test("Portada en móvil: abre y cierra el menú de navegación con Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+
+  const toggleButton = page.getByRole("button", { name: "Abrir menú de navegación" });
+  await expect(toggleButton).toBeVisible();
+  await toggleButton.click();
+
+  const mobileMenu = page.locator("#mobile-menu");
+  await expect(mobileMenu).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(mobileMenu).toBeHidden();
+  await expect(toggleButton).toBeFocused();
 });

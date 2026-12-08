@@ -1,51 +1,110 @@
-import type { ButtonHTMLAttributes } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ComponentType,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { cn } from "@portfolio/shared";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "neutral" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type IconComponent = ComponentType<{ className?: string }>;
+
+interface ButtonVisualProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Icono decorativo (aria-hidden). */
+  icon?: IconComponent;
+  /** Sustituye el contenido por un estado "Procesando…" anunciado a lectores de pantalla. */
+  isLoading?: boolean;
+  children?: ReactNode;
 }
+
+export type ButtonProps = ButtonVisualProps &
+  ButtonHTMLAttributes<HTMLButtonElement> & { as?: "button" };
+
+export type ButtonLinkProps = ButtonVisualProps &
+  AnchorHTMLAttributes<HTMLAnchorElement> & { as: "a" };
+
+const BASE =
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition-all " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base " +
+  "disabled:cursor-not-allowed disabled:opacity-70 motion-safe:hover:scale-105 motion-safe:active:scale-95";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary hover:bg-primary-hover border border-transparent",
+    "bg-brand-primary text-brand-on shadow-lg shadow-brand-primary/30 hover:opacity-90",
   secondary:
-    "bg-secondary text-on-secondary hover:bg-secondary-hover border border-line",
+    "bg-surface-elevated text-content-main border border-separator shadow-sm hover:bg-surface-base",
+  neutral:
+    "bg-surface-elevated text-content-main border border-separator shadow-md hover:bg-surface-section hover:border-brand-primary/30",
   ghost:
-    "bg-transparent text-content hover:bg-surface-elevated border border-transparent",
+    "bg-transparent text-content-main hover:bg-surface-elevated",
   danger:
-    "bg-danger text-on-danger hover:bg-danger-hover border border-transparent",
+    "bg-danger text-on-danger hover:bg-danger-hover shadow-lg",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3 py-1.5 text-sm",
-  md: "min-h-11 px-4 py-2 text-sm",
-  lg: "min-h-12 px-5 py-2.5 text-base",
+  sm: "min-h-9 px-4 py-1.5 text-sm",
+  md: "min-h-11 px-8 py-3 text-base",
+  lg: "min-h-12 px-10 py-3.5 text-lg",
 };
 
-export function Button({
-  variant = "primary",
-  size = "md",
-  type = "button",
-  className,
-  disabled,
-  ...props
-}: ButtonProps) {
+function Content({ icon: Icon, isLoading, children }: Pick<ButtonVisualProps, "icon" | "isLoading" | "children">) {
+  if (isLoading) {
+    return (
+      <span role="status" className="inline-flex items-center gap-2">
+        <span
+          aria-hidden="true"
+          className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+        <span>Procesando...</span>
+      </span>
+    );
+  }
+  return (
+    <>
+      {Icon && (
+        <span aria-hidden="true" className="inline-flex">
+          <Icon className="size-5" />
+        </span>
+      )}
+      {/* Sin envoltorio: así icono y texto pasados como hijos comparten el flex y el gap */}
+      {children}
+    </>
+  );
+}
+
+export function Button(props: ButtonProps): ReactElement;
+export function Button(props: ButtonLinkProps): ReactElement;
+export function Button(props: ButtonProps | ButtonLinkProps): ReactElement {
+  const { variant = "primary", size = "md", icon, isLoading = false, className, ...rest } = props;
+  const classes = cn(BASE, VARIANT_CLASSES[variant], SIZE_CLASSES[size], className);
+  const content = <Content icon={icon} isLoading={isLoading}>{props.children}</Content>;
+
+  if (rest.as === "a") {
+    const { as: asLink, ...anchorProps } = rest;
+    void asLink;
+    return (
+      <a className={classes} aria-busy={isLoading || undefined} {...anchorProps}>
+        {content}
+      </a>
+    );
+  }
+
+  const { as: asButton, type = "button", disabled, ...buttonProps } = rest;
+  void asButton;
   return (
     <button
       type={type}
-      disabled={disabled}
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-control font-medium transition-colors",
-        "disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-disabled",
-        VARIANT_CLASSES[variant],
-        SIZE_CLASSES[size],
-        className,
-      )}
-      {...props}
-    />
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+      className={classes}
+      {...buttonProps}
+    >
+      {content}
+    </button>
   );
 }

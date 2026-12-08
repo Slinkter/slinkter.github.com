@@ -5,9 +5,9 @@ import {
   ShoppingCart,
   Store,
 } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { cn } from "@portfolio/shared";
-import { AppShell, Badge, Button } from "@portfolio/ui";
+import { AppShell, Badge, Button, usePageFocus } from "@portfolio/ui";
 import { WeatherWidget, type VisitorWeatherState } from "@portfolio/weather";
 import { calculateCartTotals, useCartStore } from "@/features/cart";
 import { CartDrawer } from "./CartDrawer";
@@ -21,11 +21,13 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     "inline-flex min-h-10 items-center gap-1.5 rounded-control px-3 py-2 text-sm font-medium transition-colors",
     isActive
-      ? "bg-primary text-on-primary"
-      : "text-content-muted hover:bg-surface-elevated hover:text-content",
+      ? "bg-brand-primary text-brand-on"
+      : "text-content-muted hover:bg-surface-elevated hover:text-content-main",
   );
 
 export function NexShopLayout({ weatherState, children }: NexShopLayoutProps) {
+  const { pathname } = useLocation();
+  usePageFocus(pathname, "NexShop");
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);
   const openDrawer = useCartStore((state) => state.openDrawer);
@@ -38,10 +40,10 @@ export function NexShopLayout({ weatherState, children }: NexShopLayoutProps) {
       <AppShell
         brand={
           <div className="flex items-center gap-2">
-            <span className="inline-flex size-8 items-center justify-center rounded-control bg-primary text-on-primary">
+            <span className="inline-flex size-8 items-center justify-center rounded-control bg-brand-primary text-brand-on">
               <Store className="size-4" aria-hidden="true" />
             </span>
-            <span className="font-display text-base font-bold tracking-tight text-content">
+            <span className="font-display text-base font-bold tracking-tight text-content-main">
               NexShop
             </span>
             <Badge tone="warning" className="hidden sm:inline-flex">

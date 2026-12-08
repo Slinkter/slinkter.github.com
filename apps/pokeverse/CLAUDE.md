@@ -13,7 +13,7 @@ Guía de contexto y reglas de ingeniería para trabajar dentro de `apps/pokevers
 ## Arquitectura FSD obligatoria (verificada por `eslint.config.js`)
 ```text
 src/
-  main.tsx                     # 1ra línea: @portfolio/shared/zod, fuentes, estilos, restoreSpaPath()
+  main.tsx                     # 1ra línea: @portfolio/shared/zod, @portfolio/ui/styles, restoreSpaPath()
   app/App.tsx                  # QueryClientProvider, ErrorBoundary, BrowserRouter (BASE_URL)
   pages/                       # HomePage, PokemonDetailPage, MultiversePage, CharacterDetailPage, CollectionPage, NotFoundPage
   widgets/                     # PokeVerseLayout, PokemonCatalogWidget, CharacterCatalogWidget
@@ -31,7 +31,9 @@ src/
 - **FSD**: `shared` -> `entities` -> `features` -> `widgets` -> `pages` -> `app`. Nunca importar capas superiores ni rutas internas de otros slices (siempre a través del `index.ts` público).
 - **TypeScript 6 estricto**: cero `any`, `noUncheckedIndexedAccess` activo.
 - **Zod v4 (`jitless`)**: `@portfolio/shared/zod` debe mantenerse como primera importación de `src/main.tsx` y `src/test/setup.ts` para cumplir CSP sin `unsafe-eval`.
-- **UI y accesibilidad**: usar exclusivamente componentes de `@portfolio/ui` y tokens semánticos `--ds-*` de Tailwind CSS v4 (cero clases de paleta como `bg-blue-500`, cero archivos CSS propios). Respetar WCAG 2.2 AA y `prefers-reduced-motion`.
+- **UI y accesibilidad**: usar exclusivamente componentes de `@portfolio/ui` y tokens semánticos de Tailwind CSS v4 (`bg-surface-base`, `bg-surface-elevated`, `text-content-main`, `text-content-muted`, `border-separator`, `bg-brand-primary`, `text-brand-on`; ver `packages/ui/src/styles/tokens.css`). Cero clases de paleta como `bg-blue-500` y cero archivos CSS propios. Respetar WCAG 2.2 AA y `prefers-reduced-motion`.
+- **Tipografía**: Plus Jakarta Sans, que llega con `@portfolio/ui/styles`; no se importan fuentes en `main.tsx`.
+- **Cambios de ruta**: `PokeVerseLayout` llama a `usePageFocus(pathname, "PokeVerse")` de `@portfolio/ui` (título y foco por ruta).
 - **Idioma**: textos de interfaz, comentarios y documentación en español; componentes/tipos en `PascalCase`, funciones/hooks en `camelCase`.
 
 ## Comandos de verificación

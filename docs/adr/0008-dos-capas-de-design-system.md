@@ -1,6 +1,6 @@
 # ADR-0008: La portada conserva sus tokens; `@portfolio/ui` es la referencia
 
-- **Estado:** Propuesto
+- **Estado:** Reemplazado por ADR-0010
 - **Fecha:** 2026-12-07
 
 ## Contexto

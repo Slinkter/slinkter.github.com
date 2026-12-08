@@ -1,6 +1,4 @@
 import "@portfolio/shared/zod";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
 import "@portfolio/ui/styles";
 
 import { StrictMode } from "react";

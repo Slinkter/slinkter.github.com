@@ -98,7 +98,7 @@ export function DeveloperBentoWidget({
       <div className="space-y-1">
         <h2
           id="developer-bento-heading"
-          className="font-display text-xl font-bold text-content sm:text-2xl"
+          className="font-display text-xl font-bold text-content-main sm:text-2xl"
         >
           Perfil de GitHub y repositorios recientes
         </h2>
@@ -225,8 +225,8 @@ export function DeveloperBentoWidget({
           <Card className="lg:col-span-8">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Code2 className="size-5 text-accent" aria-hidden="true" />
-                <h3 className="font-display text-base font-semibold text-content">
+                <Code2 className="size-5 text-brand-primary" aria-hidden="true" />
+                <h3 className="font-display text-base font-semibold text-content-main">
                   Repositorios recientes
                 </h3>
               </div>
@@ -249,7 +249,7 @@ export function DeveloperBentoWidget({
                   {repos.map((repo) => (
                     <li
                       key={repo.id}
-                      className="flex flex-col justify-between gap-3 rounded-control border border-line bg-surface-elevated p-3.5"
+                      className="flex flex-col justify-between gap-3 rounded-control border border-separator bg-surface-elevated p-3.5"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-start justify-between gap-2">
@@ -257,7 +257,7 @@ export function DeveloperBentoWidget({
                             href={repo.htmlUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-content hover:text-accent hover:underline"
+                            className="inline-flex items-center gap-1 font-semibold text-content-main hover:text-brand-primary hover:underline"
                           >
                             <span className="break-all">{repo.name}</span>
                             <ExternalLink
@@ -283,7 +283,7 @@ export function DeveloperBentoWidget({
 
                       <div className="flex flex-wrap items-center gap-3 text-xs text-content-muted">
                         <span className="inline-flex items-center gap-1 tabular-nums">
-                          <Star className="size-3.5 text-accent" aria-hidden="true" />
+                          <Star className="size-3.5 text-brand-primary" aria-hidden="true" />
                           <span>{repo.stargazersCount}</span>
                           <span className="sr-only">estrellas</span>
                         </span>
@@ -309,10 +309,10 @@ export function DeveloperBentoWidget({
             <CardHeader>
               <div className="flex items-center gap-2">
                 <HeartHandshake
-                  className="size-5 text-accent"
+                  className="size-5 text-brand-primary"
                   aria-hidden="true"
                 />
-                <h3 className="font-display text-base font-semibold text-content">
+                <h3 className="font-display text-base font-semibold text-content-main">
                   Postres de @{profile.login}
                 </h3>
               </div>
@@ -320,7 +320,7 @@ export function DeveloperBentoWidget({
             </CardHeader>
             <CardBody className="space-y-3">
               {devRecommendations.length === 0 ? (
-                <div className="space-y-3 rounded-control border border-dashed border-line bg-surface-elevated/50 p-4 text-center">
+                <div className="space-y-3 rounded-control border border-dashed border-separator bg-surface-elevated/50 p-4 text-center">
                   <p className="text-sm text-content-muted">
                     Aún no hay postres recomendados para @{profile.login}.
                   </p>
@@ -343,7 +343,7 @@ export function DeveloperBentoWidget({
                   {devRecommendations.map((item) => (
                     <li
                       key={`${item.recommendedBy}-${item.recipeId}`}
-                      className="flex items-start gap-3 rounded-control border border-line bg-surface-elevated p-2.5"
+                      className="flex items-start gap-3 rounded-control border border-separator bg-surface-elevated p-2.5"
                     >
                       <img
                         src={item.thumbnail}
@@ -356,7 +356,7 @@ export function DeveloperBentoWidget({
                       <div className="min-w-0 flex-1 space-y-1">
                         <Link
                           to={`/recipe/${encodeURIComponent(item.recipeId)}`}
-                          className="block truncate text-sm font-semibold text-content hover:text-accent hover:underline"
+                          className="block truncate text-sm font-semibold text-content-main hover:text-brand-primary hover:underline"
                         >
                           {item.title}
                         </Link>
@@ -372,7 +372,7 @@ export function DeveloperBentoWidget({
                           removeRecommendation(item.recommendedBy, item.recipeId)
                         }
                         aria-label={`Quitar recomendación ${item.title} de @${item.recommendedBy}`}
-                        className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface hover:text-danger-content"
+                        className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-danger-content"
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
                       </button>

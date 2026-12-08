@@ -19,7 +19,7 @@ Consolidar y modernizar `myprojectapi07` rescatando las correcciones arquitectó
 1. **Caché LRU real O(1)**: toda lectura exitosa en caché promueve la entrada a la posición más reciente; al alcanzar el límite (`50` entradas, TTL `15 min`), se expulsa la entrada menos recientemente usada.
 2. **Seed Gen 1 solo en error**: los datos completos (incluyendo `stats`) se obtienen siempre desde PokéAPI o desde la caché LRU válida. La semilla Gen 1 se usa únicamente como fallback ante fallos de red/API y no sobrescribe la caché LRU.
 3. **Animación de estadísticas**: cada barra (`hp`, `attack`, `defense`, `special-attack`, `special-defense`, `speed`) se escala horizontalmente (`transform: scaleX(...)` con `origin-left` sobre base `255`), desactivando la animación cuando `prefers-reduced-motion: reduce` está activo.
-4. **Tokens semánticos**: las insignias de tipo y barras de estado utilizan tokens `--ds-*` y clases Tailwind v4 semánticas (sin paleta hardcoded ni Material Tailwind).
+4. **Tokens semánticos**: las insignias de tipo y barras de estado utilizan tokens de `@portfolio/ui` y clases Tailwind v4 semánticas (sin paleta hardcoded ni Material Tailwind).
 
 ## 4. Criterios de aceptación (Given / When / Then)
 

@@ -49,7 +49,7 @@ export function FavoritesPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold text-content">
+        <h1 className="font-display text-3xl font-bold text-content-main">
           Favoritos y recomendaciones
         </h1>
         <p className="text-sm text-content-muted">
@@ -70,7 +70,7 @@ export function FavoritesPage() {
           action={
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on transition-colors hover:bg-brand-primary/90"
             >
               Explorar postres y perfiles
             </Link>
@@ -84,10 +84,10 @@ export function FavoritesPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Heart className="size-5 text-accent" aria-hidden="true" />
+                <Heart className="size-5 text-brand-primary" aria-hidden="true" />
                 <h2
                   id="saved-favorites-heading"
-                  className="font-display text-xl font-bold text-content"
+                  className="font-display text-xl font-bold text-content-main"
                 >
                   Recetas favoritas
                 </h2>
@@ -156,12 +156,12 @@ export function FavoritesPage() {
           >
             <div className="flex items-center gap-2">
               <HeartHandshake
-                className="size-5 text-accent"
+                className="size-5 text-brand-primary"
                 aria-hidden="true"
               />
               <h2
                 id="dev-recommendations-heading"
-                className="font-display text-xl font-bold text-content"
+                className="font-display text-xl font-bold text-content-main"
               >
                 Recomendaciones por desarrollador
               </h2>
@@ -182,9 +182,9 @@ export function FavoritesPage() {
                     <CardHeader>
                       <Link
                         to={`/dev/${encodeURIComponent(username)}`}
-                        className="inline-flex items-center gap-2 font-display text-base font-semibold text-content hover:text-accent hover:underline"
+                        className="inline-flex items-center gap-2 font-display text-base font-semibold text-content-main hover:text-brand-primary hover:underline"
                       >
-                        <User className="size-4 text-accent" aria-hidden="true" />
+                        <User className="size-4 text-brand-primary" aria-hidden="true" />
                         <span>@{username}</span>
                       </Link>
                       <Badge tone="neutral">
@@ -197,7 +197,7 @@ export function FavoritesPage() {
                         {items.map((item) => (
                           <li
                             key={`${item.recommendedBy}-${item.recipeId}`}
-                            className="flex items-start gap-3.5 rounded-control border border-line bg-surface-elevated p-3"
+                            className="flex items-start gap-3.5 rounded-control border border-separator bg-surface-elevated p-3"
                           >
                             <Link
                               to={`/recipe/${encodeURIComponent(item.recipeId)}`}
@@ -215,7 +215,7 @@ export function FavoritesPage() {
                             <div className="min-w-0 flex-1 space-y-1">
                               <Link
                                 to={`/recipe/${encodeURIComponent(item.recipeId)}`}
-                                className="block truncate font-semibold text-content hover:text-accent hover:underline"
+                                className="block truncate font-semibold text-content-main hover:text-brand-primary hover:underline"
                               >
                                 {item.title}
                               </Link>
@@ -224,7 +224,7 @@ export function FavoritesPage() {
                                 {formatShortDate(item.createdAt)}
                               </p>
                               {item.note && (
-                                <p className="text-xs text-content">
+                                <p className="text-xs text-content-main">
                                   “{item.note}”
                                 </p>
                               )}

@@ -24,7 +24,7 @@ export function ProductCard({
     <Card className="flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md">
       <Link
         to={`/product/${encodeURIComponent(product.id)}`}
-        className="group relative block aspect-[4/3] overflow-hidden bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="group relative block aspect-[4/3] overflow-hidden bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
       >
         <img
           src={imageSrc}
@@ -51,7 +51,7 @@ export function ProductCard({
             {formatCategoryLabel(product.category)}
           </span>
           <span
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-content tabular-nums"
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-content-main tabular-nums"
             aria-label={`Valoración ${product.rating} de 5`}
           >
             <Star className="size-3.5 fill-current text-warning" aria-hidden="true" />
@@ -60,13 +60,13 @@ export function ProductCard({
         </div>
 
         {highlightReason && (
-          <p className="text-xs font-medium text-accent">{highlightReason}</p>
+          <p className="text-xs font-medium text-brand-primary">{highlightReason}</p>
         )}
 
         <div className="flex-1">
           <Link
             to={`/product/${encodeURIComponent(product.id)}`}
-            className="line-clamp-2 text-base font-semibold text-content transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="line-clamp-2 text-base font-semibold text-content-main transition-colors hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
           >
             {product.title}
           </Link>
@@ -75,9 +75,9 @@ export function ProductCard({
           </p>
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-separator pt-3">
           <div>
-            <p className="text-lg font-bold text-content tabular-nums">
+            <p className="text-lg font-bold text-content-main tabular-nums">
               {formatCurrency(product.price)}
             </p>
             <p className="text-xs text-content-muted">

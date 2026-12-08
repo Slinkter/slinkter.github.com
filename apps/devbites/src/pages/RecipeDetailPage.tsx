@@ -77,7 +77,7 @@ export function RecipeDetailPage() {
       <div className="space-y-6">
         <Link
           to="/"
-          className="inline-flex min-h-10 items-center gap-2 rounded-control border border-line bg-surface px-3.5 py-2 text-sm font-medium text-content transition-colors hover:bg-surface-elevated"
+          className="inline-flex min-h-10 items-center gap-2 rounded-control border border-separator bg-surface-elevated px-3.5 py-2 text-sm font-medium text-content-main transition-colors hover:bg-surface-elevated"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           <span>Volver al explorador</span>
@@ -91,7 +91,7 @@ export function RecipeDetailPage() {
             action={
               <Link
                 to="/"
-                className="inline-flex min-h-10 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                className="inline-flex min-h-10 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
               >
                 Explorar postres
               </Link>
@@ -129,7 +129,7 @@ export function RecipeDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/"
-          className="inline-flex min-h-10 items-center gap-2 rounded-control border border-line bg-surface px-3.5 py-2 text-sm font-medium text-content transition-colors hover:bg-surface-elevated"
+          className="inline-flex min-h-10 items-center gap-2 rounded-control border border-separator bg-surface-elevated px-3.5 py-2 text-sm font-medium text-content-main transition-colors hover:bg-surface-elevated"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           <span>Volver al explorador</span>
@@ -141,7 +141,7 @@ export function RecipeDetailPage() {
               href={recipe.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 py-2 text-sm font-medium text-accent transition-colors hover:bg-surface-elevated hover:underline"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-separator bg-surface-elevated px-3.5 py-2 text-sm font-medium text-brand-primary transition-colors hover:bg-surface-elevated hover:underline"
             >
               <span>Ver fuente original</span>
               <ExternalLink className="size-4" aria-hidden="true" />
@@ -153,9 +153,9 @@ export function RecipeDetailPage() {
               href={recipe.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 py-2 text-sm font-medium text-content transition-colors hover:bg-surface-elevated"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-separator bg-surface-elevated px-3.5 py-2 text-sm font-medium text-content-main transition-colors hover:bg-surface-elevated"
             >
-              <Video className="size-4 text-accent" aria-hidden="true" />
+              <Video className="size-4 text-brand-primary" aria-hidden="true" />
               <span>Ver video</span>
               <span className="sr-only">(abre en una nueva pestaña)</span>
             </a>
@@ -190,7 +190,7 @@ export function RecipeDetailPage() {
                 ))}
               </div>
 
-              <h1 className="font-display text-2xl font-bold text-content sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold text-content-main sm:text-3xl">
                 {recipe.title}
               </h1>
 
@@ -205,10 +205,10 @@ export function RecipeDetailPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <CheckSquare
-                  className="size-5 text-accent"
+                  className="size-5 text-brand-primary"
                   aria-hidden="true"
                 />
-                <h2 className="font-display text-base font-semibold text-content">
+                <h2 className="font-display text-base font-semibold text-content-main">
                   Checklist de ingredientes
                 </h2>
               </div>
@@ -262,8 +262,8 @@ export function RecipeDetailPage() {
                           htmlFor={checkboxId}
                           className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-control border px-3 py-2 text-sm transition-colors ${
                             isChecked
-                              ? "border-line bg-surface-elevated/60 text-content-muted line-through"
-                              : "border-line bg-surface text-content hover:bg-surface-elevated"
+                              ? "border-separator bg-surface-elevated/60 text-content-muted line-through"
+                              : "border-separator bg-surface-elevated text-content-main hover:bg-surface-elevated"
                           }`}
                         >
                           <span className="flex items-center gap-3">
@@ -272,7 +272,7 @@ export function RecipeDetailPage() {
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => toggleIngredient(ingredient.id)}
-                              className="size-4 shrink-0 cursor-pointer accent-primary"
+                              className="size-4 shrink-0 cursor-pointer accent-brand-primary"
                             />
                             <span className="font-medium">
                               {ingredient.name}
@@ -294,7 +294,7 @@ export function RecipeDetailPage() {
         <div className="lg:col-span-7">
           <Card>
             <CardHeader>
-              <h2 className="font-display text-lg font-semibold text-content">
+              <h2 className="font-display text-lg font-semibold text-content-main">
                 Preparación paso a paso
               </h2>
               <Badge tone="neutral">{recipe.instructions.length} pasos</Badge>
@@ -309,15 +309,15 @@ export function RecipeDetailPage() {
                   {recipe.instructions.map((step, index) => (
                     <li
                       key={`${recipe.id}-step-${index}`}
-                      className="flex gap-3.5 rounded-control border border-line bg-surface-elevated/50 p-4"
+                      className="flex gap-3.5 rounded-control border border-separator bg-surface-elevated/50 p-4"
                     >
                       <span
-                        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold tabular-nums text-on-primary"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-primary text-xs font-bold tabular-nums text-brand-on"
                         aria-hidden="true"
                       >
                         {index + 1}
                       </span>
-                      <p className="text-sm leading-relaxed text-content">
+                      <p className="text-sm leading-relaxed text-content-main">
                         {step}
                       </p>
                     </li>

@@ -76,7 +76,7 @@ export function ProductDetailPage() {
       <nav aria-label="Ruta de navegación">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-medium text-brand-primary hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Volver al catálogo
@@ -116,7 +116,7 @@ export function ProductDetailPage() {
             action={
               <Link
                 to="/"
-                className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
               >
                 Explorar catálogo
               </Link>
@@ -127,7 +127,7 @@ export function ProductDetailPage() {
         {product && (
           <Card className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-2">
             <div className="space-y-3">
-              <div className="overflow-hidden rounded-card border border-line bg-surface-elevated">
+              <div className="overflow-hidden rounded-card border border-separator bg-surface-elevated">
                 <img
                   src={activeImage}
                   alt={product.title}
@@ -150,8 +150,8 @@ export function ProductDetailPage() {
                       aria-current={idx === selectedImageIndex ? "true" : undefined}
                       className={
                         idx === selectedImageIndex
-                          ? "size-16 shrink-0 cursor-pointer overflow-hidden rounded-control border-2 border-accent-solid"
-                          : "size-16 shrink-0 cursor-pointer overflow-hidden rounded-control border border-line opacity-75 hover:opacity-100"
+                          ? "size-16 shrink-0 cursor-pointer overflow-hidden rounded-control border-2 border-brand-primary"
+                          : "size-16 shrink-0 cursor-pointer overflow-hidden rounded-control border border-separator opacity-75 hover:opacity-100"
                       }
                     >
                       <img
@@ -179,13 +179,13 @@ export function ProductDetailPage() {
                   )}
                 </div>
 
-                <h1 className="font-display text-2xl font-bold text-content sm:text-3xl">
+                <h1 className="font-display text-2xl font-bold text-content-main sm:text-3xl">
                   {product.title}
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-4 text-sm">
                   <span
-                    className="inline-flex items-center gap-1 font-semibold text-content tabular-nums"
+                    className="inline-flex items-center gap-1 font-semibold text-content-main tabular-nums"
                     aria-label={`Valoración ${product.rating} de 5`}
                   >
                     <Star
@@ -202,7 +202,7 @@ export function ProductDetailPage() {
                   </Badge>
                 </div>
 
-                <p className="text-3xl font-bold text-content tabular-nums">
+                <p className="text-3xl font-bold text-content-main tabular-nums">
                   {formatCurrency(product.price)}
                 </p>
 
@@ -211,13 +211,13 @@ export function ProductDetailPage() {
                 </p>
               </div>
 
-              <div className="space-y-4 border-t border-line pt-5">
+              <div className="space-y-4 border-t border-separator pt-5">
                 {!isOutOfStock && (
                   <div className="flex items-center gap-4">
-                    <span className="text-sm font-medium text-content">
+                    <span className="text-sm font-medium text-content-main">
                       Cantidad
                     </span>
-                    <div className="inline-flex items-center gap-2 rounded-control border border-line bg-surface-elevated p-1">
+                    <div className="inline-flex items-center gap-2 rounded-control border border-separator bg-surface-elevated p-1">
                       <button
                         type="button"
                         disabled={clampedQuantity <= 1}
@@ -225,7 +225,7 @@ export function ProductDetailPage() {
                           setQuantity((prev) => Math.max(1, prev - 1))
                         }
                         aria-label="Disminuir cantidad"
-                        className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content-main hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Minus className="size-4" aria-hidden="true" />
                       </button>
@@ -244,7 +244,7 @@ export function ProductDetailPage() {
                           )
                         }
                         aria-label="Aumentar cantidad"
-                        className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-control text-content-main hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Plus className="size-4" aria-hidden="true" />
                       </button>
@@ -269,7 +269,7 @@ export function ProductDetailPage() {
                 {justAdded && (
                   <p
                     role="status"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-accent"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary"
                   >
                     <CheckCircle2 className="size-4" aria-hidden="true" />
                     Añadido correctamente a tu carrito.

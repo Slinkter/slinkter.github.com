@@ -40,7 +40,7 @@ export function FavoritesPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-content sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-content-main sm:text-3xl">
               Mis Favoritos
             </h1>
             <Badge tone={items.length > 0 ? "accent" : "neutral"} className="tabular-nums">
@@ -65,7 +65,7 @@ export function FavoritesPage() {
         <div
           role="tablist"
           aria-label="Filtrar favoritos por origen"
-          className="inline-flex flex-wrap gap-1 rounded-control border border-line bg-surface p-1"
+          className="inline-flex flex-wrap gap-1 rounded-control border border-separator bg-surface-elevated p-1"
         >
           {FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.value;
@@ -83,10 +83,10 @@ export function FavoritesPage() {
                 onClick={() => setActiveFilter(option.value)}
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-control px-3 py-1.5 text-sm font-medium motion-safe:transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                   isSelected
-                    ? "bg-primary text-on-primary"
-                    : "text-content-muted hover:bg-surface-elevated hover:text-content",
+                    ? "bg-brand-primary text-brand-on"
+                    : "text-content-muted hover:bg-surface-elevated hover:text-content-main",
                 )}
               >
                 <span>{option.label}</span>
@@ -105,7 +105,7 @@ export function FavoritesPage() {
           action={
             <Link
               to="/gallery"
-              className="inline-flex min-h-10 items-center gap-2 rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              className="inline-flex min-h-10 items-center gap-2 rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Images className="size-4" aria-hidden="true" />
               Explorar galería
@@ -149,7 +149,7 @@ export function FavoritesPage() {
 
                 <CardFooter className="mt-auto flex-wrap gap-2 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-content">
+                    <p className="truncate text-sm font-semibold text-content-main">
                       {item.title}
                     </p>
                     <p className="truncate text-xs text-content-muted">
@@ -163,8 +163,8 @@ export function FavoritesPage() {
                         href={item.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Abrir origen externo de ${item.title}`}
-                        className="inline-flex min-h-9 items-center justify-center rounded-control border border-line bg-surface px-2.5 text-content hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        aria-label={`Abrir origen externo de ${item.title} (se abre en una pestaña nueva)`}
+                        className="inline-flex min-h-9 items-center justify-center rounded-control border border-separator bg-surface-elevated px-2.5 text-content-main hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                       >
                         <ExternalLink className="size-4" aria-hidden="true" />
                       </a>

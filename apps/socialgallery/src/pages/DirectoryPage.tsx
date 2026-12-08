@@ -17,7 +17,7 @@ export function DirectoryPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-1.5">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-content sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-content-main sm:text-3xl">
           Directorio Social &amp; Clima Simulado
         </h1>
         <p className="max-w-3xl text-sm text-content-muted sm:text-base">

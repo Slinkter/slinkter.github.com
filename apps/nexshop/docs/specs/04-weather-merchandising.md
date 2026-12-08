@@ -27,9 +27,9 @@ Integrar el paquete compartido `@portfolio/weather` en **NexShop** para ofrecer 
 ### Escenario 3: Aviso dinámico de envío en catálogo y checkout
 - **Given** el resumen de compra en `/projects/nexshop/checkout` (y el banner superior del catálogo).
 - **When** la condición actual es adversa (`storm`, `rain`, `snow` o `fog`).
-- **Then** se muestra un aviso semántico de advertencia (`--ds-warning`) indicando posible demora logística (ej. `"Clima con lluvia/tormenta: el envío estándar puede demorar 24 h adicionales"`), sin bloquear la compra.
+- **Then** se muestra un aviso semántico de advertencia (token `warning` de `@portfolio/ui`) indicando posible demora logística (ej. `"Clima con lluvia/tormenta: el envío estándar puede demorar 24 h adicionales"`), sin bloquear la compra.
 - **When** la condición actual es favorable (`clear`, `cloudy`, `wind`).
-- **Then** se muestra un aviso informativo/positivo (`--ds-success` / `--ds-info`) confirmando `"Envío estándar rápido disponible (24–48 h)"`.
+- **Then** se muestra un aviso informativo/positivo (token `success` de `@portfolio/ui`) confirmando `"Envío estándar rápido disponible (24–48 h)"`.
 
 ### Escenario 4: Degradación elegante ante fallo de Open-Meteo
 - **Given** que el servicio Open-Meteo no responde o devuelve error.

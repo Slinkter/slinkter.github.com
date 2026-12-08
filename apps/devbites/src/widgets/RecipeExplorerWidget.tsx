@@ -126,7 +126,7 @@ export function RecipeExplorerWidget({
       <div className="space-y-1">
         <h2
           id="recipe-explorer-heading"
-          className="font-display text-xl font-bold text-content sm:text-2xl"
+          className="font-display text-xl font-bold text-content-main sm:text-2xl"
         >
           Explorador de postres y recetas
         </h2>
@@ -153,7 +153,7 @@ export function RecipeExplorerWidget({
                 type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Limpiar búsqueda de recetas"
-                className="absolute top-[2.15rem] right-2.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-content"
+                className="absolute top-[2.15rem] right-2.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-content-main"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -175,8 +175,8 @@ export function RecipeExplorerWidget({
                   onClick={() => handleSelectChip(chip)}
                   className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     isPressed
-                      ? "border-transparent bg-primary text-on-primary"
-                      : "border-line bg-surface-elevated text-content hover:bg-secondary"
+                      ? "border-transparent bg-brand-primary text-brand-on"
+                      : "border-separator bg-surface-elevated text-content-main hover:bg-surface-section"
                   }`}
                 >
                   <Search className="size-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function RecipeExplorerWidget({
       <div aria-live="polite" className="text-sm text-content-muted">
         {!activeQuery.isLoading && !activeQuery.isError && (
           <span>
-            Mostrando <strong className="text-content">{recipes.length}</strong>{" "}
+            Mostrando <strong className="text-content-main">{recipes.length}</strong>{" "}
             {recipes.length === 1 ? "receta" : "recetas"}
             {isCustomSearch
               ? ` para “${debouncedQuery}”`

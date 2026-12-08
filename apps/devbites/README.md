@@ -23,7 +23,7 @@ Aplicación frontend estática desplegada en **`/projects/devbites/`** que conso
 
 ## Stack técnico
 - **React 19** + **TypeScript 6** (`strict: true`, cero `any`) + **Vite 8**
-- **Tailwind CSS v4** con tokens semánticos `--ds-*` claro/oscuro (`@portfolio/ui`)
+- **Tailwind CSS v4** con tokens semánticos claro/oscuro (`@portfolio/ui`: `bg-surface-base`, `text-content-main`, `bg-brand-primary`…) y tipografía Plus Jakarta Sans
 - **TanStack Query v5** + **Zustand v5** + **Zod v4 (`jitless`)** + **React Router v7**
 - **Vitest** + **Testing Library** + **MSW v2** + **ESLint 10 (FSD)**
 

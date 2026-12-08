@@ -21,9 +21,9 @@ export function PokemonCard({ pokemon, boostBadge, actionSlot }: PokemonCardProp
   const formattedId = formatPokemonId(pokemon.id);
 
   return (
-    <Card className="group flex flex-col overflow-hidden transition-colors hover:border-line-control">
+    <Card className="group flex flex-col overflow-hidden transition-colors hover:border-content-muted">
       <div className="relative flex aspect-4/3 items-center justify-center bg-surface-elevated p-4">
-        <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-content-muted">
+        <span className="absolute top-3 left-3 rounded-full bg-surface-elevated/90 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-content-muted">
           {formattedId}
         </span>
 
@@ -50,10 +50,10 @@ export function PokemonCard({ pokemon, boostBadge, actionSlot }: PokemonCardProp
 
       <CardBody className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold text-content">
+          <h3 className="text-base font-semibold text-content-main">
             <Link
               to={`/pokemon/${pokemon.id}`}
-              className="hover:text-accent hover:underline"
+              className="hover:text-brand-primary hover:underline"
             >
               {displayName}
             </Link>

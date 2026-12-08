@@ -35,7 +35,7 @@ function WeatherBoostBannerView({
     return (
       <section
         aria-label="Tipos Pokémon potenciados por clima"
-        className="rounded-card border border-line bg-surface p-4"
+        className="rounded-card border border-separator bg-surface-elevated p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-2">
@@ -57,10 +57,10 @@ function WeatherBoostBannerView({
       <section
         aria-label="Tipos Pokémon potenciados por clima"
         role="status"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-sm text-content-muted"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-separator bg-surface-elevated px-4 py-3 text-sm text-content-muted"
       >
         <div className="flex items-center gap-2">
-          <CloudAlert className="size-4 shrink-0 text-accent" aria-hidden="true" />
+          <CloudAlert className="size-4 shrink-0 text-brand-primary" aria-hidden="true" />
           <span>
             El pronóstico del clima no está disponible ahora; el catálogo Pokémon sigue operativo.
           </span>
@@ -95,12 +95,12 @@ function WeatherBoostBannerView({
   return (
     <section
       aria-label="Tipos Pokémon potenciados por el clima"
-      className="rounded-card border border-line bg-surface p-4 shadow-xs sm:p-5"
+      className="rounded-card border border-separator bg-surface-elevated p-4 shadow-xs sm:p-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-solid px-2.5 py-0.5 text-xs font-semibold text-on-accent">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-2.5 py-0.5 text-xs font-semibold text-brand-on">
               <Sparkles className="size-3.5" aria-hidden="true" />
               Clima activo: {conditionLabel}
             </span>
@@ -108,7 +108,7 @@ function WeatherBoostBannerView({
               {weather.location.label} · {Math.round(weather.temperatureC)}°C
             </span>
           </div>
-          <h2 className="text-base font-semibold text-content">
+          <h2 className="text-base font-semibold text-content-main">
             Tipos Pokémon potenciados ahora
           </h2>
           <p className="text-sm text-content-muted">
@@ -128,8 +128,8 @@ function WeatherBoostBannerView({
                 className={cn(
                   "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-control border px-3 py-1.5 text-sm font-medium transition-colors",
                   isPressed
-                    ? "border-transparent bg-primary text-on-primary"
-                    : "border-line bg-surface-elevated text-content hover:bg-secondary",
+                    ? "border-transparent bg-brand-primary text-brand-on"
+                    : "border-separator bg-surface-elevated text-content-main hover:bg-surface-section",
                 )}
               >
                 <Sparkles className="size-3.5" aria-hidden="true" />

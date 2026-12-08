@@ -61,4 +61,4 @@ Permite explorar un directorio interactivo de personas, filtrar al instante por 
 ### Escenario 7: Accesibilidad WCAG 2.2 AA y diseño sin Material Tailwind
 - **Given** cualquier usuario navegando exclusivamente con teclado o lector de pantalla en tema claro u oscuro.
 - **When** recorre el campo de búsqueda, las tarjetas del directorio y el detalle de publicaciones.
-- **Then** todos los controles son elementos nativos o primitivos de `@portfolio/ui`, muestran anillo de foco visible, usan tokens semánticos Tailwind v4 (`--ds-*`) con contraste >= 4.5:1, y el elemento seleccionado expone `aria-pressed="true"` o `aria-current="true"`.
+- **Then** todos los controles son elementos nativos o primitivos de `@portfolio/ui`, muestran anillo de foco visible, usan tokens semánticos Tailwind v4 de `@portfolio/ui` con contraste >= 4.5:1, y el elemento seleccionado expone `aria-pressed="true"` o `aria-current="true"`.

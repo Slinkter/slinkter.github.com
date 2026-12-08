@@ -12,7 +12,7 @@ export function NotFoundPage() {
         action={
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+            className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand-primary px-4 py-2 text-sm font-medium text-brand-on hover:bg-brand-primary/90"
           >
             Volver al catálogo
           </Link>

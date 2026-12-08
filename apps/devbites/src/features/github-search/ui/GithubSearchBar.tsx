@@ -67,7 +67,7 @@ export function GithubSearchBar({
               type="button"
               onClick={onClear}
               aria-label="Limpiar búsqueda de desarrollador"
-              className="absolute top-[2.15rem] right-2.5 inline-flex size-8 items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-content"
+              className="absolute top-[2.15rem] right-2.5 inline-flex size-8 items-center justify-center rounded-control text-content-muted transition-colors hover:bg-surface-elevated hover:text-content-main"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -82,7 +82,7 @@ export function GithubSearchBar({
 
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-xs font-medium text-content-muted">
-          <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
+          <Sparkles className="size-3.5 text-brand-primary" aria-hidden="true" />
           <span>Perfiles sugeridos:</span>
         </span>
         {SUGGESTED_DEVELOPERS.map((dev) => {
@@ -95,8 +95,8 @@ export function GithubSearchBar({
               onClick={() => onSelectDeveloper(dev)}
               className={`inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 isSelected
-                  ? "border-transparent bg-primary text-on-primary"
-                  : "border-line bg-surface text-content hover:bg-surface-elevated"
+                  ? "border-transparent bg-brand-primary text-brand-on"
+                  : "border-separator bg-surface-elevated text-content-main hover:bg-surface-elevated"
               }`}
             >
               @{dev}
@@ -126,16 +126,16 @@ export function GithubSearchBar({
               <button
                 type="button"
                 onClick={() => onSelectDeveloper(dev.login)}
-                className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-control border border-line bg-surface px-3 py-2 text-left transition-colors hover:bg-surface-elevated"
+                className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-control border border-separator bg-surface-elevated px-3 py-2 text-left transition-colors hover:bg-surface-elevated"
               >
                 <img
                   src={dev.avatarUrl}
                   alt={`Avatar de ${dev.login}`}
                   width={36}
                   height={36}
-                  className="size-9 shrink-0 rounded-full border border-line bg-surface-elevated object-cover"
+                  className="size-9 shrink-0 rounded-full border border-separator bg-surface-elevated object-cover"
                 />
-                <span className="truncate text-sm font-medium text-content">
+                <span className="truncate text-sm font-medium text-content-main">
                   @{dev.login}
                 </span>
               </button>

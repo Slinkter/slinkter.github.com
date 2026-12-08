@@ -21,7 +21,7 @@ export function RecipeCard({ recipe, actions, badgeText }: RecipeCardProps) {
     <Card className="group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md">
       <Link
         to={`/recipe/${encodeURIComponent(recipe.id)}`}
-        className="relative block aspect-video w-full overflow-hidden bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        className="relative block aspect-video w-full overflow-hidden bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
       >
         {recipe.thumbnail ? (
           <img
@@ -39,7 +39,7 @@ export function RecipeCard({ recipe, actions, badgeText }: RecipeCardProps) {
           </div>
         )}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <Badge tone="neutral" className="bg-surface/90 backdrop-blur">
+          <Badge tone="neutral" className="bg-surface-elevated/90 backdrop-blur">
             {badgeText ?? recipe.category}
           </Badge>
           {recipe.area && (
@@ -52,10 +52,10 @@ export function RecipeCard({ recipe, actions, badgeText }: RecipeCardProps) {
 
       <CardBody className="flex flex-1 flex-col justify-between gap-3">
         <div className="space-y-1.5">
-          <h3 className="line-clamp-2 font-display text-base font-semibold text-content">
+          <h3 className="line-clamp-2 font-display text-base font-semibold text-content-main">
             <Link
               to={`/recipe/${encodeURIComponent(recipe.id)}`}
-              className="hover:text-accent hover:underline"
+              className="hover:text-brand-primary hover:underline"
             >
               {recipe.title}
             </Link>
@@ -64,7 +64,7 @@ export function RecipeCard({ recipe, actions, badgeText }: RecipeCardProps) {
 
         <Link
           to={`/recipe/${encodeURIComponent(recipe.id)}`}
-          className="inline-flex min-h-10 items-center gap-1.5 py-1.5 text-sm font-medium text-accent hover:underline"
+          className="inline-flex min-h-10 items-center gap-1.5 py-1.5 text-sm font-medium text-brand-primary hover:underline"
         >
           <span>Ver receta e ingredientes</span>
           <ArrowRight className="size-4" aria-hidden="true" />

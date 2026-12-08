@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Heart, Images, Sparkles, Users } from "lucide-react";
 import { cn } from "@portfolio/shared";
-import { AppShell, Badge } from "@portfolio/ui";
+import { AppShell, Badge, usePageFocus } from "@portfolio/ui";
 import { WeatherWidget } from "@portfolio/weather";
 import {
   selectFavoritesCount,
@@ -16,10 +16,10 @@ export interface SocialGalleryLayoutProps {
 const navLinkClass = (isActive: boolean): string =>
   cn(
     "inline-flex min-h-10 items-center gap-1.5 rounded-control px-3 py-1.5 text-sm font-medium motion-safe:transition-colors",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated",
     isActive
-      ? "bg-primary text-on-primary"
-      : "text-content-muted hover:bg-surface-elevated hover:text-content",
+      ? "bg-brand-primary text-brand-on"
+      : "text-content-muted hover:bg-surface-elevated hover:text-content-main",
   );
 
 /**
@@ -29,6 +29,7 @@ const navLinkClass = (isActive: boolean): string =>
 export function SocialGalleryLayout({ children }: SocialGalleryLayoutProps) {
   const favoritesCount = useFavoritesStore(selectFavoritesCount);
   const { pathname } = useLocation();
+  usePageFocus(pathname, "SocialGallery");
   const isDirectoryRoute =
     pathname === "/" ||
     pathname.startsWith("/person/") ||
@@ -37,8 +38,8 @@ export function SocialGalleryLayout({ children }: SocialGalleryLayoutProps) {
   return (
     <AppShell
       brand={
-        <span className="inline-flex items-center gap-2 font-display text-base tracking-tight text-content">
-          <span className="flex size-8 items-center justify-center rounded-control bg-primary text-on-primary">
+        <span className="inline-flex items-center gap-2 font-display text-base tracking-tight text-content-main">
+          <span className="flex size-8 items-center justify-center rounded-control bg-brand-primary text-brand-on">
             <Sparkles className="size-4" aria-hidden="true" />
           </span>
           <span>SocialGallery</span>

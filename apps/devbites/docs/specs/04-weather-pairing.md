@@ -29,7 +29,7 @@ Integrar el paquete compartido `@portfolio/weather` ([ADR raíz 0004](../../../.
 
 ## 4. Requisitos de accesibilidad (WCAG 2.2 AA)
 - Contenedor semántico `<section aria-labelledby="weather-pairing-heading">`.
-- Uso exclusivo de tokens semánticos `--ds-*` para badges e indicadores de temperatura (sin depender únicamente del color para distinguir `"Fresco"` de `"Reconfortante"`, siempre acompañado de texto e icono `lucide-react` con `aria-hidden="true"`).
+- Uso exclusivo de tokens semánticos de `@portfolio/ui` para badges e indicadores de temperatura (sin depender únicamente del color para distinguir `"Fresco"` de `"Reconfortante"`, siempre acompañado de texto e icono `lucide-react` con `aria-hidden="true"`).
 - Controles interactivos totalmente operables por teclado.
 
 ## 5. Criterios de aceptación (Given / When / Then)

@@ -3,11 +3,14 @@ import { useCallback, useEffect, useState } from "react";
 export type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "slinkter-portfolio-theme";
+// Clave que usaba la portada original: se lee como respaldo para no perder la preferencia.
+const LEGACY_STORAGE_KEY = "theme";
 
 const resolveInitialTheme = (): ThemeMode => {
   if (typeof window === "undefined") return "light";
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored =
+      window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
     // storage unavailable
