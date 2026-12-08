@@ -16,7 +16,7 @@ export function App() {
     let frameId = 0;
     const updateParallax = () => {
       frameId = 0;
-      document.body.style.backgroundPositionY = `${Math.round(window.scrollY * -0.15)}px`;
+      document.body.style.backgroundPositionY = `${Math.round(window.scrollY * 0.3)}px`;
     };
 
     const handleScroll = () => {

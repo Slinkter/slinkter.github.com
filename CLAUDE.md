@@ -4,7 +4,7 @@ Guía operativa para trabajar en `slinkter.github.com` (publicado en `https://sl
 
 ## Comandos principales
 Package manager: **pnpm** (Node `>=22.22.2`).
-- `pnpm dev` — Levanta la portada (`apps/portfolio`) en `http://localhost:5173`. Las demos se desarrollan con `pnpm --filter @portfolio/<app> dev`.
+- `pnpm dev` — Levanta la portada (`apps/portfolio`) en `http://localhost:5173`. Los enlaces a demos usan lo compilado en `dist/projects/` (ejecuta antes `pnpm build`); para editar una demo, `pnpm --filter @portfolio/<app> dev`.
 - `pnpm lint` — ESLint 10 (`--max-warnings 0`, reglas FSD) en todos los paquetes y apps.
 - `pnpm typecheck` — `tsc --noEmit` estricto (TypeScript 6).
 - `pnpm test` / `pnpm test:coverage` — Vitest 5 + Testing Library (cobertura >= 80% en `entities/` y `features/`).
