@@ -137,7 +137,6 @@ export const checkoutFormSchema = z
   });
 
 export type CheckoutFormValues = z.input<typeof checkoutFormSchema>;
-export type ValidatedCheckoutForm = z.output<typeof checkoutFormSchema>;
 export type CheckoutFieldErrors = Partial<
   Record<keyof CheckoutFormValues | "form", string>
 >;

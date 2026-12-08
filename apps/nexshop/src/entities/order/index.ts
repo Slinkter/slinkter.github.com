@@ -10,7 +10,6 @@ export {
   getOrderStatusLabel,
   getOrderStatusTone,
   orderItemSchema,
-  orderListSchema,
   orderSchema,
   orderStatusSchema,
   paymentMethodSchema,

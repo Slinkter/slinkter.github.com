@@ -54,7 +54,6 @@ export const episodeBatchResponseSchema = z.union([
 ]);
 
 export type CharacterDto = z.infer<typeof characterDtoSchema>;
-export type CharacterListResponseDto = z.infer<typeof characterListResponseSchema>;
 export type EpisodeDto = z.infer<typeof episodeDtoSchema>;
 
 /** Extrae identificadores numéricos únicos desde URLs de episodios. */

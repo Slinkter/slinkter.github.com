@@ -93,8 +93,6 @@ export const pokemonDetailDtoSchema = z.object({
 });
 
 export type PokemonDetailDto = z.infer<typeof pokemonDetailDtoSchema>;
-export type PokemonListResponseDto = z.infer<typeof pokemonListResponseSchema>;
-export type PokemonTypeResponseDto = z.infer<typeof pokemonTypeResponseSchema>;
 
 function resolveSafeSpriteUrl(dto: PokemonDetailDto): string {
   const artwork = dto.sprites.other?.["official-artwork"]?.front_default;

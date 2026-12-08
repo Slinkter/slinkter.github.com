@@ -60,7 +60,6 @@ export const orderSchema = z.object({
   mode: z.literal("sandbox"),
 });
 
-export const orderListSchema = z.array(orderSchema);
 
 /** Grafo de transiciones permitidas en el ciclo de vida de una orden. */
 export const ALLOWED_ORDER_TRANSITIONS: Readonly<

@@ -41,7 +41,6 @@ export const PersistedRecommendationsSchema = z.object({
 });
 
 export type ActiveDeveloper = z.infer<typeof ActiveDeveloperSchema>;
-export type FavoriteRecipe = z.infer<typeof FavoriteRecipeSchema>;
 export type DeveloperRecommendation = z.infer<
   typeof DeveloperRecommendationSchema
 >;

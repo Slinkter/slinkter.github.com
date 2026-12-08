@@ -11,5 +11,4 @@ export {
   validateLuhn,
   type CheckoutFieldErrors,
   type CheckoutFormValues,
-  type ValidatedCheckoutForm,
 } from "./model/validation";

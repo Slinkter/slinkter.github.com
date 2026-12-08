@@ -10,7 +10,6 @@ export {
   type AddRecommendationInput,
   type AddRecommendationResult,
   type DeveloperRecommendation,
-  type FavoriteRecipe,
   type PersistedRecommendationsState,
   type RecommendationsStoreState,
 } from "./model/useRecommendationsStore";

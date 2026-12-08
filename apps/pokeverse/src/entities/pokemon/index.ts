@@ -13,8 +13,6 @@ export {
   pokemonNamedResourceSchema,
   pokemonTypeResponseSchema,
   type PokemonDetailDto,
-  type PokemonListResponseDto,
-  type PokemonTypeResponseDto,
 } from "./model/schema";
 export { findSeedPokemon, getSeedPokemonPage, POKEMON_SEED } from "./model/seed";
 export {
