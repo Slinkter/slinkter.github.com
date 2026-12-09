@@ -7,6 +7,7 @@ import { WeatherDessertBanner } from "@/features/weather-pairing";
 import { DeveloperBentoWidget } from "@/widgets/developer-bento";
 import { RecipeExplorerWidget } from "@/widgets/recipe-explorer";
 
+/** Props de `HomePage`. */
 export interface HomePageProps {
   weatherState: VisitorWeatherState;
 }

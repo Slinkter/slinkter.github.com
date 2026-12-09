@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ThemeToggleButton } from "./ThemeToggleButton";
 
+/** Enlace para saltar al contenido con teclado; visible al recibir foco. */
 export function SkipLink({ targetId = "main-content" }: { targetId?: string }) {
   return (
     <a
@@ -13,6 +14,7 @@ export function SkipLink({ targetId = "main-content" }: { targetId?: string }) {
   );
 }
 
+/** Props de `AppShell`. */
 export interface AppShellProps {
   brand: ReactNode;
   navigation?: ReactNode;
@@ -22,6 +24,7 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
+/** Estructura común de las demos: cabecera, contenido y pie. */
 export function AppShell({
   brand,
   navigation,

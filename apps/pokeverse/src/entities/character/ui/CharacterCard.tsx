@@ -9,6 +9,7 @@ import {
   type CharacterSummary,
 } from "../model/types";
 
+/** Props de `CharacterCard`. */
 export interface CharacterCardProps {
   readonly character: CharacterSummary;
   readonly actionSlot?: ReactNode;

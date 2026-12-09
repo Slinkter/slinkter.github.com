@@ -41,6 +41,7 @@ const QUICK_CHIPS: readonly QuickChip[] = [
 
 const PAGE_SIZE = 12;
 
+/** Props de `RecipeExplorerWidget`. */
 export interface RecipeExplorerWidgetProps {
   /** Término inicial opcional (además de `?q=` en la URL). */
   initialQuery?: string;

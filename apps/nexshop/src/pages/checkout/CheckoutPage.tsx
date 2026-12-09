@@ -52,6 +52,7 @@ const INITIAL_FORM: CheckoutFormValues = {
   cardCvc: "",
 };
 
+/** Formulario de compra simulada con cupón y resumen. */
 export function CheckoutPage({ weather }: CheckoutPageProps) {
   const queryClient = useQueryClient();
   const baseId = useId();

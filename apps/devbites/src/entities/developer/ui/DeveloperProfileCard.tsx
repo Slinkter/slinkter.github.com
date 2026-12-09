@@ -13,6 +13,7 @@ import { Badge, Card, CardBody } from "@portfolio/ui";
 import { formatShortDate } from "@/shared";
 import type { DeveloperProfile } from "../model/types";
 
+/** Props de `DeveloperProfileCard`. */
 export interface DeveloperProfileCardProps {
   profile: DeveloperProfile;
   fromCache?: boolean;

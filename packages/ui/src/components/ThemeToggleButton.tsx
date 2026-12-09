@@ -2,6 +2,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { Button } from "./Button";
 
+/** Botón que alterna entre tema claro y oscuro. */
 export function ThemeToggleButton() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";

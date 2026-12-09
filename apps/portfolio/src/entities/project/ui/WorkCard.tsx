@@ -2,6 +2,7 @@ import { ExternalLink, Info } from "lucide-react";
 import { Badge } from "@portfolio/ui";
 import type { ProjectWork } from "../model/types";
 
+/** Props de `WorkCard`. */
 export interface WorkCardProps {
   work: ProjectWork;
   /** Si se indica, la tarjeta abre la ficha técnica en lugar de un enlace externo. */

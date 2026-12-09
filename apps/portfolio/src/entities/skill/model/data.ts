@@ -18,6 +18,7 @@ import {
   TypeScriptIcon,
 } from "@portfolio/ui";
 
+/** Habilidad con su icono. */
 export interface Skill {
   readonly name: string;
   readonly icon: ComponentType<{ className?: string }>;

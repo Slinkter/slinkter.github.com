@@ -48,6 +48,7 @@ const extractRateLimitError = (error: unknown): { resetAt?: number; message: str
   return { resetAt: error.meta?.resetAt, message: error.message };
 };
 
+/** Estado y acciones que expone la búsqueda de GitHub. */
 export interface UseGithubSearchReturn {
   inputValue: string;
   setInputValue: (next: string) => void;

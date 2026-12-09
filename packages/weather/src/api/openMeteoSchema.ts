@@ -28,4 +28,5 @@ export const openMeteoResponseSchema = z.object({
   hourly: openMeteoHourlySchema,
 });
 
+/** Respuesta validada de Open-Meteo. */
 export type OpenMeteoResponse = z.infer<typeof openMeteoResponseSchema>;

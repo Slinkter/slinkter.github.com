@@ -7,6 +7,7 @@ import {
   useRecommendationsStore,
 } from "../model/useRecommendationsStore";
 
+/** Props de `RecommendRecipeControl`. */
 export interface RecommendRecipeControlProps {
   recipe: RecipeSummary;
   compact?: boolean;

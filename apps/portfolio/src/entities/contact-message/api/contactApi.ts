@@ -4,8 +4,10 @@ import type { ContactMessage, MessageStatus, SendResult } from "../model/types";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
+/** Mensaje para el usuario cuando no hay conexión con el servicio. */
 export const NETWORK_ERROR_MESSAGE =
   "No se pudo conectar con el servicio de contacto. Revisa tu conexión e inténtalo más tarde.";
+/** Mensaje para el usuario cuando el servicio no responde a tiempo. */
 export const TIMEOUT_ERROR_MESSAGE = "El servicio tardó demasiado en responder. Inténtalo nuevamente.";
 
 const sendResultSchema = z.object({

@@ -9,6 +9,7 @@ import type {
 } from "../model/types";
 import { developerRepository } from "./developerRepository";
 
+/** Claves de TanStack Query; normalizan el texto para no duplicar la caché. */
 export const developerQueryKeys = {
   all: ["developers"] as const,
   search: (query: string) => ["developers", "search", query.trim().toLowerCase()] as const,

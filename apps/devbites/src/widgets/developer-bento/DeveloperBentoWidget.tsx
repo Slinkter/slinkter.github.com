@@ -29,6 +29,7 @@ import {
 import { useRecommendationsStore } from "@/features/recommendations";
 import { formatShortDate } from "@/shared";
 
+/** Props de `DeveloperBentoWidget`. */
 export interface DeveloperBentoWidgetProps {
   initialUsername?: string;
   onExploreRecipes?: () => void;

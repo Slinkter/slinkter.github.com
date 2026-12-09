@@ -3,13 +3,16 @@ import type { BadgeTone } from "@portfolio/ui";
 /** Estados oficiales de personajes de la API de Rick and Morty. */
 export const CHARACTER_STATUSES = ["Alive", "Dead", "unknown"] as const;
 
+/** Estado vital del personaje. */
 export type CharacterStatus = (typeof CHARACTER_STATUSES)[number];
 
+/** Lugar asociado a un personaje. */
 export interface CharacterLocation {
   readonly name: string;
   readonly url: string;
 }
 
+/** Datos breves de un episodio. */
 export interface EpisodeSummary {
   readonly id: number;
   readonly name: string;
@@ -17,6 +20,7 @@ export interface EpisodeSummary {
   readonly airDate: string;
 }
 
+/** Datos de un personaje para listados. */
 export interface CharacterSummary {
   readonly id: number;
   readonly name: string;
@@ -26,6 +30,7 @@ export interface CharacterSummary {
   readonly locationName: string;
 }
 
+/** Ficha completa de un personaje. */
 export interface CharacterDetail extends CharacterSummary {
   readonly gender: string;
   readonly type: string;
@@ -35,12 +40,14 @@ export interface CharacterDetail extends CharacterSummary {
   readonly episodes: readonly EpisodeSummary[];
 }
 
+/** Página y filtros del listado. */
 export interface CharacterListQuery {
   readonly page: number;
   readonly name?: string;
   readonly status?: CharacterStatus | "all";
 }
 
+/** Página de personajes y su paginación. */
 export interface CharacterListResult {
   readonly items: readonly CharacterSummary[];
   readonly total: number;

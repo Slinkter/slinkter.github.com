@@ -53,7 +53,9 @@ export const episodeBatchResponseSchema = z.union([
   z.array(episodeDtoSchema),
 ]);
 
+/** Personaje tal como lo entrega la API. */
 export type CharacterDto = z.infer<typeof characterDtoSchema>;
+/** Episodio tal como lo entrega la API. */
 export type EpisodeDto = z.infer<typeof episodeDtoSchema>;
 
 /** Extrae identificadores numéricos únicos desde URLs de episodios. */

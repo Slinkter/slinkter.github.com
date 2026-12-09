@@ -32,6 +32,10 @@ const corsHandler = cors({
 
 const sendJson = (response, status, body) => response.status(status).json(body);
 
+/**
+ * POST: valida el contacto y envía el correo.
+ * Responde 400, 405 o 5xx con un mensaje seguro para el cliente.
+ */
 exports.sendContactEmail = onRequest(
     {
         region: REGION,
@@ -92,6 +96,10 @@ exports.sendContactEmail = onRequest(
 
 const TICKET_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
+/**
+ * GET `?id=`: devuelve el estado de un ticket.
+ * No expone el correo ni el mensaje porque el endpoint es público.
+ */
 exports.checkMessageStatus = onRequest(
     {
         region: REGION,

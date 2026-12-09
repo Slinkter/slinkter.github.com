@@ -1,3 +1,4 @@
+/** Caché de tamaño fijo que descarta lo usado hace más tiempo. */
 export interface LruCache<K, V> {
   get: (key: K) => V | undefined;
   set: (key: K, value: V) => void;

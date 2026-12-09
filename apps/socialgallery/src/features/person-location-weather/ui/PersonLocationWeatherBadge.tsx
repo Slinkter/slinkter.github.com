@@ -23,6 +23,7 @@ import {
 import { resolvePersonLocation, type Person } from "@/entities/person";
 import { formatLocalClock } from "@/shared";
 
+/** Props de `PersonLocationWeatherBadge`. */
 export interface PersonLocationWeatherBadgeProps {
   person: Person;
   compact?: boolean;

@@ -38,6 +38,7 @@ import { useDirectorySearch } from "@/features/directory-search";
 import { PersonLocationWeatherBadge } from "@/features/person-location-weather";
 import { DIRECTORY_STALE_TIME_MS } from "@/shared";
 
+/** Props de `PeopleDirectoryWidget`. */
 export interface PeopleDirectoryWidgetProps {
   /** ID de persona proveniente de la ruta (`/person/:id`), si existe. */
   selectedPersonId?: number | null;

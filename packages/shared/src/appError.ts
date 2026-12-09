@@ -1,3 +1,4 @@
+/** Categoría del fallo, para decidir qué mostrar o si reintentar. */
 export type AppErrorCode =
   | "network"
   | "timeout"
@@ -8,11 +9,13 @@ export type AppErrorCode =
   | "validation"
   | "unknown";
 
+/** Datos del límite de peticiones; `resetAt` va en milisegundos. */
 export interface AppErrorMeta {
   resetAt?: number;
   remaining?: number;
 }
 
+/** Error común de la aplicación, con código y estado HTTP opcional. */
 export class AppError extends Error {
   readonly code: AppErrorCode;
   readonly status?: number;
@@ -27,4 +30,5 @@ export class AppError extends Error {
   }
 }
 
+/** Indica si un valor capturado es un `AppError`. */
 export const isAppError = (error: unknown): error is AppError => error instanceof AppError;

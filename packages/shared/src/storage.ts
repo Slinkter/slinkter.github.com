@@ -16,6 +16,11 @@ export function readStorage<T>(key: string, schema: ZodType<T>, fallback: T): T 
   }
 }
 
+/**
+ * Guarda un valor como JSON.
+ *
+ * @returns `false` si el almacenamiento está lleno o bloqueado.
+ */
 export function writeStorage<T>(key: string, value: T): boolean {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));

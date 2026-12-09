@@ -26,6 +26,7 @@ import {
 import { useCartStore } from "@/features/cart";
 import { formatCategoryLabel, formatCurrency } from "@/shared";
 
+/** Detalle del producto indicado en la ruta. */
 export function ProductDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
   const addItem = useCartStore((state) => state.addItem);

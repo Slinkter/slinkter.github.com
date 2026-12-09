@@ -3,6 +3,7 @@ import { z } from "zod";
 import { productSchema } from "../model/schema";
 import type { Product } from "../model/types";
 
+/** Clave de almacenamiento de los cambios de inventario; versionada. */
 export const SANDBOX_INVENTORY_KEY = "nexshop-sandbox-inventory-v1";
 
 const productPatchSchema = productSchema.partial();
@@ -13,6 +14,7 @@ const sandboxOverlaySchema = z.object({
   deletedIds: z.array(z.string()).default([]),
 });
 
+/** Altas, cambios y bajas locales que se superponen al catálogo. */
 export type SandboxInventoryOverlay = z.infer<typeof sandboxOverlaySchema>;
 
 const EMPTY_OVERLAY: SandboxInventoryOverlay = {

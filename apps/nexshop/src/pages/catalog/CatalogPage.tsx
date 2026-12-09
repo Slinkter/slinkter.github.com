@@ -27,6 +27,7 @@ export interface CatalogPageProps {
   weather: WeatherSnapshot | undefined;
 }
 
+/** Catálogo con búsqueda, filtros, orden y carga progresiva. */
 export function CatalogPage({ weather }: CatalogPageProps) {
   const searchId = useId();
   const categoryId = useId();

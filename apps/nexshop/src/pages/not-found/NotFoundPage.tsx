@@ -2,6 +2,7 @@ import { Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 import { EmptyState } from "@portfolio/ui";
 
+/** Página 404 con regreso al catálogo. */
 export function NotFoundPage() {
   return (
     <div className="py-12">

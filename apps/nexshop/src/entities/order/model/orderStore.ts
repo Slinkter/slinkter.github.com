@@ -10,6 +10,7 @@ import type { Order, OrderStatus } from "./types";
 /** Clave de persistencia versionada para el historial local de órdenes. */
 export const ORDERS_STORAGE_KEY = "nexshop-orders-v1";
 
+/** Pedidos guardados y sus acciones. */
 export interface OrderStoreState {
   orders: Order[];
   addOrder: (order: Order) => Order;

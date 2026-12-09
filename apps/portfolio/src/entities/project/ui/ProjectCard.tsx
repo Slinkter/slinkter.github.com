@@ -5,6 +5,7 @@ import type { ProjectDemo } from "../model/types";
 /** Nombre corto (antes del guion largo) para el nombre accesible. */
 const shortName = (name: string): string => name.split(" — ")[0] ?? name;
 
+/** Props de `ProjectCard`. */
 export interface ProjectCardProps {
   demo: ProjectDemo;
 }

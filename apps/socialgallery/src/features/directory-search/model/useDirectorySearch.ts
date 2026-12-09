@@ -7,6 +7,7 @@ import {
   type DirectoryIndex,
 } from "./directorySearch";
 
+/** Estado y utilidades de la búsqueda en el directorio. */
 export interface UseDirectorySearchResult {
   query: string;
   setQuery: (nextQuery: string) => void;

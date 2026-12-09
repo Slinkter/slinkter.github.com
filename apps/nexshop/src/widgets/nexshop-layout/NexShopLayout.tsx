@@ -12,6 +12,7 @@ import { WeatherWidget, type VisitorWeatherState } from "@portfolio/weather";
 import { calculateCartTotals, useCartStore } from "@/features/cart";
 import { CartDrawer } from "./CartDrawer";
 
+/** Props de `NexShopLayout`. */
 export interface NexShopLayoutProps {
   weatherState: VisitorWeatherState;
   children: ReactNode;
@@ -25,6 +26,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
       : "text-content-muted hover:bg-surface-elevated hover:text-content-main",
   );
 
+/** Marco común de la tienda: cabecera, clima y carrito. */
 export function NexShopLayout({ weatherState, children }: NexShopLayoutProps) {
   const { pathname } = useLocation();
   usePageFocus(pathname, "NexShop");

@@ -5,12 +5,14 @@ import { formatCategoryLabel, formatCurrency } from "@/shared";
 import { sanitizeProductImageUrl } from "../model/schema";
 import type { Product } from "../model/types";
 
+/** Props de `ProductCard`. */
 export interface ProductCardProps {
   product: Product;
   onAddToCart: (product: Product) => void;
   highlightReason?: string;
 }
 
+/** Tarjeta de producto del catálogo con acción para añadir al carrito. */
 export function ProductCard({
   product,
   onAddToCart,

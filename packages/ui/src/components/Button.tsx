@@ -7,7 +7,9 @@ import type {
 } from "react";
 import { cn } from "@portfolio/shared";
 
+/** Estilo del botón. */
 export type ButtonVariant = "primary" | "secondary" | "neutral" | "ghost" | "danger";
+/** Tamaño del botón. */
 export type ButtonSize = "sm" | "md" | "lg";
 
 type IconComponent = ComponentType<{ className?: string }>;
@@ -22,9 +24,11 @@ interface ButtonVisualProps {
   children?: ReactNode;
 }
 
+/** Props de `Button` como botón. */
 export type ButtonProps = ButtonVisualProps &
   ButtonHTMLAttributes<HTMLButtonElement> & { as?: "button" };
 
+/** Props de `Button` como enlace. */
 export type ButtonLinkProps = ButtonVisualProps &
   AnchorHTMLAttributes<HTMLAnchorElement> & { as: "a" };
 
@@ -77,6 +81,7 @@ function Content({ icon: Icon, isLoading, children }: Pick<ButtonVisualProps, "i
   );
 }
 
+/** Botón o enlace (`as="a"`) con el mismo aspecto. */
 export function Button(props: ButtonProps): ReactElement;
 export function Button(props: ButtonLinkProps): ReactElement;
 export function Button(props: ButtonProps | ButtonLinkProps): ReactElement {

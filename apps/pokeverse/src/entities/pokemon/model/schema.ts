@@ -92,6 +92,7 @@ export const pokemonDetailDtoSchema = z.object({
     .default([]),
 });
 
+/** Detalle tal como lo entrega la PokéAPI. */
 export type PokemonDetailDto = z.infer<typeof pokemonDetailDtoSchema>;
 
 function resolveSafeSpriteUrl(dto: PokemonDetailDto): string {

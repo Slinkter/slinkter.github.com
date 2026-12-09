@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@portfolio/shared";
 
+/** Props de `Reveal`. */
 export interface RevealProps {
   as?: ElementType;
   className?: string;

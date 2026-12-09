@@ -7,6 +7,7 @@ import type {
 } from "../model/types";
 import { recipeRepository } from "./recipeRepository";
 
+/** Claves de TanStack Query; normalizan el texto para no duplicar la caché. */
 export const recipeQueryKeys = {
   all: ["recipes"] as const,
   category: (category: string) =>

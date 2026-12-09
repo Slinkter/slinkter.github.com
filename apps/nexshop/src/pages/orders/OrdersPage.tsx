@@ -9,6 +9,7 @@ import {
 import { sanitizeProductImageUrl } from "@/entities/product";
 import { formatCurrency, formatDateTime } from "@/shared";
 
+/** Historial local de pedidos simulados. */
 export function OrdersPage() {
   const orders = useOrderStore((state) => state.orders);
 

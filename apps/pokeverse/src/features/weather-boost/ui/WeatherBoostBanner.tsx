@@ -8,6 +8,7 @@ import {
   getWeatherConditionLabel,
 } from "../model/getWeatherBoostedTypes";
 
+/** Props de `WeatherBoostBanner`. */
 export interface WeatherBoostBannerProps {
   readonly weatherState?: VisitorWeatherState;
   readonly activeTypes: readonly PokemonTypeName[];

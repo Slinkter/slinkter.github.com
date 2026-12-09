@@ -9,6 +9,7 @@ import {
   useFavoritesStore,
 } from "@/features/gallery-favorites";
 
+/** Props de `SocialGalleryLayout`. */
 export interface SocialGalleryLayoutProps {
   children: ReactNode;
 }

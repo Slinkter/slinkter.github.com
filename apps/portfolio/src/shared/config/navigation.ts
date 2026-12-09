@@ -1,9 +1,11 @@
+/** Enlace de navegación interna. */
 export interface NavLink {
   readonly name: string;
   /** Ancla de la sección destino (debe existir en la página). */
   readonly href: `#${string}`;
 }
 
+/** Enlaces de la navegación principal, en orden de aparición. */
 export const NAV_LINKS: readonly NavLink[] = [
   { name: "Inicio", href: "#hero" },
   { name: "Habilidades", href: "#skills" },

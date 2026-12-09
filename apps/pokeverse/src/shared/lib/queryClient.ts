@@ -25,4 +25,5 @@ export function createAppQueryClient(): QueryClient {
   });
 }
 
+/** Cliente de TanStack Query compartido por la aplicación. */
 export const appQueryClient = createAppQueryClient();

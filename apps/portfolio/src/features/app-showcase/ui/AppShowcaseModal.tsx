@@ -6,6 +6,7 @@ import type { ProjectWork } from "@/entities/project";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** Props de `AppShowcaseModal`; `app` nulo lo cierra. */
 export interface AppShowcaseModalProps {
   app: ProjectWork | null;
   onClose: () => void;

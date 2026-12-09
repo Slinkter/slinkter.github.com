@@ -10,12 +10,14 @@ export const RECOMMENDATIONS_STORAGE_KEY = "devbites-recommendations-v1";
 /** Longitud máxima permitida para la nota de una recomendación. */
 export const MAX_RECOMMENDATION_NOTE_LENGTH = 120;
 
+/** Valida el desarrollador activo guardado. */
 export const ActiveDeveloperSchema = z.object({
   login: z.string().min(1),
   name: z.string().nullable(),
   avatarUrl: z.string(),
 });
 
+/** Valida una receta favorita guardada. */
 export const FavoriteRecipeSchema = z.object({
   recipeId: z.string().min(1),
   title: z.string().min(1),
@@ -24,6 +26,7 @@ export const FavoriteRecipeSchema = z.object({
   savedAt: z.string(),
 });
 
+/** Valida una recomendación; limita el largo de la nota. */
 export const DeveloperRecommendationSchema = z.object({
   recipeId: z.string().min(1),
   title: z.string().min(1),
@@ -34,16 +37,20 @@ export const DeveloperRecommendationSchema = z.object({
   createdAt: z.string(),
 });
 
+/** Valida lo leído del almacenamiento, que puede estar manipulado u obsoleto. */
 export const PersistedRecommendationsSchema = z.object({
   activeDeveloper: ActiveDeveloperSchema.nullable(),
   favorites: z.array(FavoriteRecipeSchema),
   recommendations: z.array(DeveloperRecommendationSchema),
 });
 
+/** Desarrollador en cuyo nombre se recomienda. */
 export type ActiveDeveloper = z.infer<typeof ActiveDeveloperSchema>;
+/** Receta recomendada por un desarrollador. */
 export type DeveloperRecommendation = z.infer<
   typeof DeveloperRecommendationSchema
 >;
+/** Parte del estado que se persiste. */
 export type PersistedRecommendationsState = z.infer<
   typeof PersistedRecommendationsSchema
 >;
@@ -54,17 +61,20 @@ const DEFAULT_PERSISTED_STATE: PersistedRecommendationsState = {
   recommendations: [],
 };
 
+/** Datos para crear una recomendación. */
 export interface AddRecommendationInput {
   recipe: RecipeSummary;
   recommendedBy: string;
   note?: string;
 }
 
+/** Resultado de recomendar; `error` explica el rechazo. */
 export interface AddRecommendationResult {
   ok: boolean;
   error?: string;
 }
 
+/** Estado y acciones de favoritos y recomendaciones. */
 export interface RecommendationsStoreState extends PersistedRecommendationsState {
   setActiveDeveloper: (developer: ActiveDeveloper | null) => void;
   toggleFavorite: (recipe: RecipeSummary) => boolean;

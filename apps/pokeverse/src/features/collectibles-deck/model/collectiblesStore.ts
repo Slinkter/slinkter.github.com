@@ -10,6 +10,7 @@ import {
   type CollectibleUniverse,
 } from "./types";
 
+/** Colección guardada y sus acciones. */
 export interface CollectiblesState {
   readonly items: readonly CollectibleItem[];
   toggleCollectible: (draft: CollectibleDraft) => void;
@@ -20,6 +21,7 @@ export interface CollectiblesState {
   hydrate: () => void;
 }
 
+/** Opciones del store; la clave se cambia en pruebas. */
 export interface CollectiblesStoreOptions {
   readonly storageKey?: string;
 }
@@ -89,4 +91,5 @@ export function createCollectiblesStore(options: CollectiblesStoreOptions = {}) 
   }));
 }
 
+/** Store compartido de la colección. */
 export const useCollectiblesStore = createCollectiblesStore();

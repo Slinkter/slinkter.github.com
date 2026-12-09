@@ -74,6 +74,7 @@ const EMPTY_PRODUCT_FORM: ProductFormState = {
   thumbnail: "",
 };
 
+/** Panel de demostración para gestionar inventario y pedidos locales. */
 export function AdminPage() {
   const queryClient = useQueryClient();
   const baseId = useId();

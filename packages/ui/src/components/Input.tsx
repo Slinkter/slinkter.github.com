@@ -1,12 +1,14 @@
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@portfolio/shared";
 
+/** Props de `Input`. */
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   hint?: string;
 }
 
+/** Campo de texto con etiqueta, ayuda y error accesibles. */
 export function Input({
   id,
   label,
@@ -51,6 +53,7 @@ export function Input({
   );
 }
 
+/** Props de `TextArea`. */
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;

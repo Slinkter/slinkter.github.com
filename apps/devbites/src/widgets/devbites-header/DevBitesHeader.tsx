@@ -5,6 +5,7 @@ import { AppShell, Badge, usePageFocus } from "@portfolio/ui";
 import { WeatherWidget, type VisitorWeatherState } from "@portfolio/weather";
 import { useRecommendationsStore } from "@/features/recommendations";
 
+/** Props de `DevBitesHeader`. */
 export interface DevBitesHeaderProps {
   weatherState: VisitorWeatherState;
   children: ReactNode;

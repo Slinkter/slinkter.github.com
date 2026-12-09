@@ -3,6 +3,7 @@ import { cn } from "@portfolio/shared";
 import { useCollectiblesStore } from "../model/collectiblesStore";
 import { toCollectibleKey, type CollectibleDraft } from "../model/types";
 
+/** Props de `FavoriteToggleButton`. */
 export interface FavoriteToggleButtonProps {
   readonly draft: CollectibleDraft;
   readonly showLabel?: boolean;

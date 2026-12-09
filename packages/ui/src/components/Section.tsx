@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@portfolio/shared";
 
+/** Props de `Section`. */
 export interface SectionProps {
   /** id del ancla (p. ej. "skills"). */
   id?: string;

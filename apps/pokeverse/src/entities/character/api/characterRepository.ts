@@ -21,10 +21,12 @@ import type {
   EpisodeSummary,
 } from "../model/types";
 
+/** Dependencias del repositorio, inyectables para pruebas. */
 export interface CharacterRepositoryOptions {
   readonly httpClient?: HttpClient;
 }
 
+/** Acceso a personajes; admite cancelar cada petición. */
 export interface CharacterRepository {
   getCharacters: (
     query: CharacterListQuery,
@@ -150,4 +152,5 @@ export function createCharacterRepository(
   };
 }
 
+/** Instancia compartida por la aplicación. */
 export const characterRepository = createCharacterRepository();

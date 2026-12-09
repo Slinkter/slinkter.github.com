@@ -27,6 +27,7 @@ import {
   pokemonToCollectibleDraft,
 } from "@/features/collectibles-deck";
 
+/** Props de `PokemonCatalogWidget`. */
 export interface PokemonCatalogWidgetProps {
   readonly activeTypes: readonly PokemonTypeName[];
   readonly boostedTypes: readonly PokemonTypeName[];

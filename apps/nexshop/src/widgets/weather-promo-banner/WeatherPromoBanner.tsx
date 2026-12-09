@@ -12,12 +12,14 @@ import { sanitizeProductImageUrl, type Product } from "@/entities/product";
 import { getWeatherMerchandising } from "@/features/weather-merchandising";
 import { formatCategoryLabel, formatCurrency } from "@/shared";
 
+/** Props de `WeatherPromoBanner`. */
 export interface WeatherPromoBannerProps {
   weather: WeatherSnapshot | undefined;
   products: readonly Product[];
   onAddToCart: (product: Product) => void;
 }
 
+/** Recomienda productos y avisa sobre el envío según el clima. */
 export function WeatherPromoBanner({
   weather,
   products,
