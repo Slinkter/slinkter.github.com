@@ -41,7 +41,7 @@ DEMOS.forEach(({ slug, name }, index) => {
 
 console.log("\n[6/6] Generando 404.html y redirección SPA...");
 // Redirección sin scripts inline (compatible con CSP estricta) para recarga SPA en GitHub Pages.
-fs.copyFileSync(path.join(rootDir, "public", "404-redirect.js"), path.join(rootDist, "404-redirect.js"));
+fs.copyFileSync(path.join(rootDir, "scripts", "404-redirect.js"), path.join(rootDist, "404-redirect.js"));
 fs.writeFileSync(
   path.join(rootDist, "404.html"),
   `<!doctype html>
