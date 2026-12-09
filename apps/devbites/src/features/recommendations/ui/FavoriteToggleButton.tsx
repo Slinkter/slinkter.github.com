@@ -3,6 +3,7 @@ import { Button, type ButtonSize } from "@portfolio/ui";
 import type { RecipeSummary } from "@/entities/recipe";
 import { useRecommendationsStore } from "../model/useRecommendationsStore";
 
+/** Props de `FavoriteToggleButton`. */
 export interface FavoriteToggleButtonProps {
   recipe: RecipeSummary;
   size?: ButtonSize;

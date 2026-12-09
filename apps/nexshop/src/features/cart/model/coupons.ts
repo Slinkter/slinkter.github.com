@@ -3,6 +3,7 @@ import { z } from "zod";
 /** Códigos promocionales soportados por NexShop. */
 export type CouponCode = "WELCOME10" | "SAVE5" | "VIP20";
 
+/** Regla de un cupón de descuento. */
 export interface CouponDefinition {
   code: CouponCode;
   type: "percentage" | "fixed";
@@ -48,11 +49,13 @@ export const couponCodeSchema = z
     "Cupón inválido. Prueba WELCOME10, SAVE5 o VIP20.",
   );
 
+/** Datos mínimos de una línea para calcular totales. */
 export interface CartCalculableItem {
   price: number;
   quantity: number;
 }
 
+/** Importes y avance hacia el envío gratis. */
 export interface CartTotals {
   itemCount: number;
   subtotal: number;

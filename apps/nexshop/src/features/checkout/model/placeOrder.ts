@@ -14,6 +14,7 @@ import {
   type CheckoutFormValues,
 } from "./validation";
 
+/** Datos para registrar un pedido; `repository` permite pruebas. */
 export interface PlaceOrderInput {
   form: CheckoutFormValues;
   items: OrderItem[];
@@ -26,6 +27,7 @@ export interface PlaceOrderInput {
   repository?: ProductRepository;
 }
 
+/** Pedido creado o errores de validación. */
 export type PlaceOrderResult =
   | { ok: true; order: Order }
   | { ok: false; errors: CheckoutFieldErrors };

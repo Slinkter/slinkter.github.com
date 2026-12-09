@@ -1,3 +1,4 @@
+/** Textos del aviso de acceso al panel. */
 export interface AdminAccessState {
   badgeLabel: string;
   noticeTitle: string;

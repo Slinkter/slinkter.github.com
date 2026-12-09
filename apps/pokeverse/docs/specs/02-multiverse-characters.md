@@ -1,18 +1,18 @@
 # Spec 02 — `multiverse-characters`: Explorador de personajes de Rick and Morty
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 ## 1. Propósito
-Migrar y refactorizar `myprojectapi03` (Rick and Morty Explorer) a TypeScript 6 estricto, React 19, TanStack Query v5 y FSD dentro de PokeVerse, unificando el estilo visual con `@portfolio/ui` y conectándolo con `collectibles-deck`.
+Explorar personajes de Rick and Morty (datos locales) en PokeVerse, con `@portfolio/ui` y conexión con `collectibles-deck`.
 
 ## 2. Alcance en FSD
 - `entities/character`:
   - Esquemas Zod v4 (`jitless`) para el listado paginado, personaje individual y resumen de episodios de `https://rickandmortyapi.com/api/character`.
   - Modelos de dominio `CharacterSummary`, `CharacterDetail`, `CharacterStatus` (`"Alive" | "Dead" | "unknown"`), `CharacterLocation`.
-- `features/multiverse-characters`:
+- `entities/character` (datos) y `widgets/character-catalog`, `pages/multiverse` y `pages/character-detail` (interfaz):
   - `characterRepository` sobre `createHttpClient` (`@portfolio/shared`).
-  - Hooks TanStack Query (`useCharactersList`, `useCharacterDetail`).
-  - Controles de búsqueda por nombre, filtro por estado (`Todos`, `Alive`, `Dead`, `unknown`), paginación, `CharacterCard` y `CharacterDetailView`.
+  - Hooks TanStack Query (`useCharacterList`, `useCharacterDetail`).
+  - Controles de búsqueda por nombre, filtro por estado (`Todos`, `Alive`, `Dead`, `unknown`), paginación y `CharacterCard`.
 
 ## 3. Reglas de negocio y contrato técnico
 1. **Combinación de filtros y paginación**: los cambios en búsqueda por nombre o filtro de estado reinician automáticamente la página a `1`.

@@ -80,7 +80,9 @@ export const MealDbSearchResponseSchema = z.object({
   meals: z.array(MealDbDetailSchema).nullable(),
 });
 
+/** Receta detallada tal como la entrega TheMealDB. */
 export type MealDbDetailRaw = z.infer<typeof MealDbDetailSchema>;
+/** Resumen de receta tal como lo entrega TheMealDB. */
 export type MealDbSummaryRaw = z.infer<typeof MealDbSummarySchema>;
 
 const sanitizeSafeUrl = (raw: string | null | undefined): string | null => {

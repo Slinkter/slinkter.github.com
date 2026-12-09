@@ -2,6 +2,7 @@ import type { BadgeTone } from "@portfolio/ui";
 import { z } from "zod";
 import type { OrderStatus } from "./types";
 
+/** Estados posibles de un pedido. */
 export const ORDER_STATUS_VALUES = [
   "pending",
   "confirmed",
@@ -10,8 +11,10 @@ export const ORDER_STATUS_VALUES = [
   "cancelled",
 ] as const;
 
+/** Valida el estado de un pedido. */
 export const orderStatusSchema = z.enum(ORDER_STATUS_VALUES);
 
+/** Valida el método de pago; ambos son simulados. */
 export const paymentMethodSchema = z.enum(["card", "demo-transfer"]);
 
 const localImageSchema = z
@@ -19,6 +22,7 @@ const localImageSchema = z
   .trim()
   .startsWith("data:image/svg+xml", { message: "La miniatura debe ser local" });
 
+/** Valida una línea de pedido; solo admite imágenes locales. */
 export const orderItemSchema = z.object({
   productId: z.string().trim().min(1),
   title: z.string().trim().min(1),
@@ -27,6 +31,7 @@ export const orderItemSchema = z.object({
   thumbnail: localImageSchema,
 });
 
+/** Valida la dirección de envío. */
 export const shippingAddressSchema = z.object({
   fullName: z.string().trim().min(3),
   email: z.string().trim().email(),
@@ -60,7 +65,6 @@ export const orderSchema = z.object({
   mode: z.literal("sandbox"),
 });
 
-export const orderListSchema = z.array(orderSchema);
 
 /** Grafo de transiciones permitidas en el ciclo de vida de una orden. */
 export const ALLOWED_ORDER_TRANSITIONS: Readonly<

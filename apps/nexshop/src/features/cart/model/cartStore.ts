@@ -19,6 +19,7 @@ export interface CartItem {
   quantity: number;
 }
 
+/** Estado y acciones del carrito. */
 export interface CartStoreState {
   items: CartItem[];
   couponCode: CouponCode | null;

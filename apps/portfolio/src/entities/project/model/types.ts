@@ -1,8 +1,10 @@
+/** Punto destacado de un proyecto. */
 export interface ProjectHighlight {
   readonly title: string;
   readonly detail: string;
 }
 
+/** Contenido de la ficha técnica de un proyecto. */
 export interface ProjectDetails {
   readonly summary: string;
   readonly highlights: readonly ProjectHighlight[];

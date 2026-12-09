@@ -18,6 +18,7 @@ export const PicsumRawPhotoSchema = z.object({
   download_url: z.string().min(1),
 });
 
+/** Foto tal como la entrega Picsum. */
 export type PicsumRawPhoto = z.infer<typeof PicsumRawPhotoSchema>;
 
 /** Esquema Zod v4 para una lista de fotografías de Picsum Photos. */
@@ -31,6 +32,7 @@ export const CatImageRawSchema = z.object({
   height: z.number().positive().optional(),
 });
 
+/** Imagen tal como la entrega The Cat API. */
 export type CatImageRaw = z.infer<typeof CatImageRawSchema>;
 
 /** Esquema Zod v4 para el listado de imágenes de TheCatAPI. */

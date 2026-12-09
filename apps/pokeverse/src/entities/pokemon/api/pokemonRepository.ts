@@ -27,12 +27,14 @@ import type {
   PokemonSummary,
 } from "../model/types";
 
+/** Dependencias y límites de caché del repositorio. */
 export interface PokemonRepositoryOptions {
   readonly httpClient?: HttpClient;
   readonly maxCacheSize?: number;
   readonly cacheTtlMs?: number;
 }
 
+/** Acceso a Pokémon con caché; admite cancelar cada petición. */
 export interface PokemonRepository {
   getPokemonByIdOrName: (
     idOrName: string | number,
@@ -275,4 +277,5 @@ export function createPokemonRepository(
   };
 }
 
+/** Instancia compartida para que la caché sea única. */
 export const pokemonRepository = createPokemonRepository();

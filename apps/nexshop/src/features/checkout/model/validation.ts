@@ -136,8 +136,9 @@ export const checkoutFormSchema = z
     }
   });
 
+/** Valores del formulario de compra antes de validar. */
 export type CheckoutFormValues = z.input<typeof checkoutFormSchema>;
-export type ValidatedCheckoutForm = z.output<typeof checkoutFormSchema>;
+/** Errores por campo; `form` agrupa los generales. */
 export type CheckoutFieldErrors = Partial<
   Record<keyof CheckoutFormValues | "form", string>
 >;

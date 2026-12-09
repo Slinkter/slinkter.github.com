@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggleButton } from "@portfolio/ui";
-import { NAV_LINKS } from "@/shared/config/navigation";
+import { NAV_LINKS } from "@/shared/config";
 import { scrollToSection } from "@/features/smooth-anchor";
 
 const LINK_CLASS =

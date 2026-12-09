@@ -1,6 +1,6 @@
 # CLAUDE.md — NexShop (`apps/nexshop`)
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 Guía técnica y operativa para contribuir o mantener **NexShop** dentro del monorepo del portafolio.
 
@@ -13,9 +13,9 @@ Guía técnica y operativa para contribuir o mantener **NexShop** dentro del mon
 Verificada estrictamente por `eslint.config.js` (`createFsdConfig({ enforceFsd: true })`):
 
 - `src/main.tsx`: orden obligatorio de imports (`@portfolio/shared/zod` primero, `@portfolio/ui/styles` —que incluye Plus Jakarta Sans—, `restoreSpaPath`, montaje de `<App />`). No importa fuentes propias.
-- `src/app/`: `App.tsx` (`ErrorBoundary`, `QueryClientProvider`, `BrowserRouter`, carga diferida `lazy` + `Suspense` para `/checkout` y `/admin`).
-- `src/pages/`: `CatalogPage`, `ProductDetailPage`, `CheckoutPage`, `OrdersPage`, `AdminPage`, `NotFoundPage`.
-- `src/widgets/`: `NexShopLayout`, `CartDrawer`, `WeatherPromoBanner` (exportados desde `src/widgets/index.ts`). `NexShopLayout` llama a `usePageFocus(pathname, "NexShop")` de `@portfolio/ui` (título y foco por ruta).
+- `src/app/`: `App.tsx` (`ErrorBoundary`, `QueryClientProvider`, `BrowserRouter`, carga diferida `lazy` + `Suspense` para `/checkout` y `/admin`) y `demo.ts` (solo el clima simulado).
+- `src/pages/`: un slice por página: `catalog`, `product-detail`, `checkout`, `orders`, `admin`, `not-found`.
+- `src/widgets/`: `nexshop-layout` (`NexShopLayout` y `CartDrawer`) y `weather-promo-banner`. `NexShopLayout` llama a `usePageFocus(pathname, "NexShop")` de `@portfolio/ui` (título y foco por ruta).
 - `src/features/`:
   - `cart`: store Zustand v5 persistido (`nexshop-cart-v1`), control de stock, cupones (`WELCOME10` 10 %, `SAVE5` $5, `VIP20` 20 %), envío gratis desde `$50`.
   - `checkout`: validación Zod v4 (Luhn, `MM/YY` futura, `CVC` 3–4 dígitos), creación de orden sin persistir jamás PAN ni CVC.

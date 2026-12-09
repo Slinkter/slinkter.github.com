@@ -1,24 +1,24 @@
 # DevBites — Perfiles GitHub & Postres según el Clima
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
-Aplicación frontend estática desplegada en **`/projects/devbites/`** que consolida perfiles públicos de GitHub en formato **Bento Grid**, un explorador de **postres y recetas** respaldado por TheMealDB y **maridaje automático según el clima** en tiempo real con Open-Meteo.
+Aplicación frontend estática desplegada en **`/projects/devbites/`** con perfiles de ejemplo al estilo GitHub en **Bento Grid**, un explorador de **postres y recetas** y **maridaje según el clima** (simulado).
 
 ## Funcionalidades principales
-- **Perfiles GitHub sin token (`entities/developer` + `features/github-search`)**:
+- **Perfiles de ejemplo (`entities/developer` + `features/github-search`)**:
   - Búsqueda incremental con debounce (`350 ms`) y validación previa con la expresión regular oficial de GitHub (`GITHUB_USERNAME_REGEX`).
   - Caché LRU en memoria y respaldo en `localStorage` (TTL de 30 minutos) más `staleTime` de 15 minutos en TanStack Query v5.
   - Manejo explícito de rate-limit (`403`/`429`) con hora legible de restablecimiento y degradación elegante a datos cacheados si existen.
   - Vista **Bento Grid** con avatar, biografía, métricas públicas y hasta 6 repositorios recientes.
-- **Explorador de postres y recetas (`entities/recipe` + `widgets/RecipeExplorerWidget`)**:
-  - Migración a **TheMealDB API** sobre HTTPS sin API key (ver [ADR-0001](docs/adr/0001-themealdb-recipe-adapter.md)).
+- **Explorador de postres y recetas (`entities/recipe` + `widgets/recipe-explorer`)**:
+  - Catálogo local con el formato de TheMealDB (ver [ADR-0001](docs/adr/0001-themealdb-recipe-adapter.md)).
   - Chips de acceso rápido (`Dessert`, `Cake`, `Chocolate`, `Pie`, `Tart`, `Ice Cream`) y búsqueda sincronizada con la URL (`?q=`, `?category=`).
   - Detalle de receta (`/recipe/:id`) con **checklist interactiva de ingredientes** con progreso y enlaces externos validados con `isSafeHttpUrl`.
 - **Favoritos y recomendaciones por desarrollador (`features/recommendations`)**:
   - Store Zustand v5 persistido con `readStorage`/`writeStorage` (`devbites-recommendations-v1`) validado con Zod v4.
   - Contador reactivo de favoritos en la barra de navegación y vista dedicada `/favorites` agrupada por `@username`.
 - **Maridaje por clima (`features/weather-pairing` + `@portfolio/weather`)**:
-  - Integración de `<WeatherWidget />` y `useWeather()` con inicio privado en Lima, Perú y geolocalización solo bajo demanda.
+  - `<WeatherWidget />` y `useWeather()` con Lima, Perú por defecto y geolocalización solo bajo demanda.
   - Reglas puras: `>= 23 °C` (sin lluvia/tormenta/nieve/niebla) sugiere postres frescos (`ice cream` / `cheesecake`); `< 23 °C` o clima lluvioso sugiere postres horneados/reconfortantes (`chocolate` / `cake`).
 
 ## Stack técnico

@@ -1,7 +1,9 @@
 /** Constantes de configuración de APIs, caché y persistencia local para SocialGallery. */
 
 export const JSONPLACEHOLDER_BASE_URL = "https://jsonplaceholder.typicode.com";
+/** URL base de Picsum; la demo no se conecta a ella. */
 export const PICSUM_BASE_URL = "https://picsum.photos";
+/** URL base de The Cat API; en la demo responde el transporte local. */
 export const THE_CAT_API_BASE_URL = "https://api.thecatapi.com/v1";
 
 /** Clave en `localStorage` para persistir los favoritos de la galería. */

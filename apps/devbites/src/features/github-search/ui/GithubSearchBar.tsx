@@ -4,6 +4,7 @@ import { Button, Input, Spinner } from "@portfolio/ui";
 import type { DeveloperSummary } from "@/entities/developer";
 import { SUGGESTED_DEVELOPERS } from "../model/useGithubSearch";
 
+/** Props de `GithubSearchBar`. */
 export interface GithubSearchBarProps {
   inputValue: string;
   onInputChange: (value: string) => void;

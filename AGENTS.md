@@ -5,7 +5,7 @@ Entrada única para agentes de IA. Comandos, arquitectura y límites: [CLAUDE.md
 ## Antes de cambiar algo
 | Si tocas | Lee |
 |---|---|
-| Cualquier cosa | `docs/AUDITORIA.md` (problemas conocidos) |
+| Cualquier cosa | `docs/plan/PENDIENTES.md` (problemas conocidos) |
 | `apps/portfolio/` | `apps/portfolio/CLAUDE.md`, `docs/specs/`, `docs/DESIGN_SYSTEM.md` |
 | `apps/<app>/` | `apps/<app>/docs/specs/` y `adr/` |
 | UI | `docs/DESIGN_SYSTEM.md` |

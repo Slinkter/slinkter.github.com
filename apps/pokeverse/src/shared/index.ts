@@ -8,5 +8,4 @@ export {
   RICK_MORTY_BASE_URL,
 } from "./config/api";
 export { appQueryClient, createAppQueryClient } from "./lib/queryClient";
-export { useDebouncedValue } from "./lib/useDebouncedValue";
 export { usePrefersReducedMotion } from "./lib/usePrefersReducedMotion";

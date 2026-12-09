@@ -21,6 +21,7 @@ const CONDITION_LABEL_MAP: Readonly<Record<WeatherCondition, string>> = {
   snow: "Nieve",
 };
 
+/** Condición o lectura del clima; admite que aún no exista. */
 export type WeatherBoostInput =
   | WeatherCondition
   | Pick<WeatherSnapshot, "condition">

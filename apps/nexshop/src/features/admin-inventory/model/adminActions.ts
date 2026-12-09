@@ -11,14 +11,17 @@ import {
   type ProductRepository,
 } from "@/entities/product";
 
+/** Errores por campo; `form` agrupa los generales. */
 export type AdminProductFieldErrors = Partial<
   Record<keyof ProductInput | "form", string>
 >;
 
+/** Producto guardado o errores de validación. */
 export type AdminProductActionResult =
   | { ok: true; product: Product }
   | { ok: false; errors: AdminProductFieldErrors };
 
+/** Cifras resumidas del panel de administración. */
 export interface AdminDashboardMetrics {
   totalProducts: number;
   activeProducts: number;

@@ -1,6 +1,7 @@
 import type { WeatherCondition, WeatherSnapshot } from "@portfolio/weather";
 import type { Product } from "@/entities/product";
 
+/** Gravedad del aviso de envío. */
 export type ShippingNoticeSeverity = "success" | "warning" | "neutral";
 
 /** Aviso logístico de envío adaptado a las condiciones meteorológicas actuales. */

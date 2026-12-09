@@ -2,6 +2,7 @@
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Longitud máxima por campo; evita cargas abusivas. */
 const LIMITS = {
     nombreCompleto: 100,
     email: 254, // máximo RFC 5321

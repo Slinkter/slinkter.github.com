@@ -9,6 +9,7 @@ import {
   pickWeatherSuggestedRecipe,
 } from "../model/pairing";
 
+/** Props de `WeatherDessertBanner`. */
 export interface WeatherDessertBannerProps {
   weatherState?: VisitorWeatherState;
   desserts: readonly RecipeSummary[];

@@ -3,6 +3,7 @@ import { AlertTriangle, Inbox, Loader2, RefreshCw } from "lucide-react";
 import { cn } from "@portfolio/shared";
 import { Button } from "./Button";
 
+/** Marcador de carga; oculto a lectores de pantalla. */
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
@@ -12,6 +13,7 @@ export function Skeleton({ className }: { className?: string }) {
   );
 }
 
+/** Indicador de carga anunciado a lectores de pantalla. */
 export function Spinner({ label = "Cargando..." }: { label?: string }) {
   return (
     <div role="status" className="inline-flex items-center gap-2 text-sm text-content-muted">
@@ -21,6 +23,7 @@ export function Spinner({ label = "Cargando..." }: { label?: string }) {
   );
 }
 
+/** Props de `EmptyState`. */
 export interface EmptyStateProps {
   title: string;
   description: string;
@@ -28,6 +31,7 @@ export interface EmptyStateProps {
   icon?: ReactNode;
 }
 
+/** Mensaje para cuando no hay datos. */
 export function EmptyState({ title, description, action, icon }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-card border border-dashed border-separator bg-surface-elevated px-6 py-12 text-center">
@@ -41,6 +45,7 @@ export function EmptyState({ title, description, action, icon }: EmptyStateProps
   );
 }
 
+/** Props de `ErrorState`. */
 export interface ErrorStateProps {
   title?: string;
   message: string;
@@ -48,6 +53,7 @@ export interface ErrorStateProps {
   retryLabel?: string;
 }
 
+/** Mensaje de error con reintento opcional. */
 export function ErrorState({
   title = "No se pudo cargar la información",
   message,
@@ -74,6 +80,7 @@ export function ErrorState({
   );
 }
 
+/** Props de `StateBoundary`. */
 export interface StateBoundaryProps {
   isLoading: boolean;
   isError: boolean;
@@ -84,6 +91,7 @@ export interface StateBoundaryProps {
   children: ReactNode;
 }
 
+/** Elige entre carga, error, vacío o contenido, en ese orden. */
 export function StateBoundary({
   isLoading,
   isError,

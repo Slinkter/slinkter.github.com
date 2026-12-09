@@ -10,6 +10,7 @@ interface State {
   hasError: boolean;
 }
 
+/** Captura errores de render para no dejar la pantalla en blanco. */
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 

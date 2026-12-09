@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+/** Tema de la interfaz. */
 export type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "slinkter-portfolio-theme";
@@ -18,6 +19,7 @@ const resolveInitialTheme = (): ThemeMode => {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
+/** Gestiona el tema y lo recuerda; sin preferencia guardada usa la del sistema. */
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(resolveInitialTheme);
 

@@ -9,10 +9,12 @@ export function isSafeProductImageUrl(raw: string): boolean {
   return raw.trim().startsWith("data:image/svg+xml");
 }
 
+/** Devuelve la imagen si es local; si no, el marcador seguro. */
 export function sanitizeProductImageUrl(raw: string | undefined): string {
   return raw && isSafeProductImageUrl(raw) ? raw.trim() : SAFE_PRODUCT_PLACEHOLDER_URL;
 }
 
+/** Valida que la imagen de un producto sea local. */
 export const productImageSchema = z
   .string()
   .trim()

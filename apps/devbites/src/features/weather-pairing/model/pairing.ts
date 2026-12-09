@@ -11,8 +11,10 @@ const COZY_CONDITIONS = new Set<WeatherCondition>([
   "fog",
 ]);
 
+/** Estilo de postre según el clima: fresco o reconfortante. */
 export type WeatherPairingMode = "fresh" | "cozy";
 
+/** Textos y términos de búsqueda que sugiere el clima. */
 export interface WeatherPairingProfile {
   mode: WeatherPairingMode;
   badgeLabel: string;
@@ -23,6 +25,7 @@ export interface WeatherPairingProfile {
   keywords: readonly string[];
 }
 
+/** Datos del clima necesarios para sugerir un postre. */
 export type WeatherPairingInput = Pick<
   WeatherSnapshot,
   "temperatureC" | "condition" | "conditionLabel" | "location"

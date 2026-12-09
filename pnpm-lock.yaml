@@ -549,9 +549,6 @@ importers:
       '@portfolio/shared':
         specifier: workspace:*
         version: link:../shared
-      '@portfolio/ui':
-        specifier: workspace:*
-        version: link:../ui
       lucide-react:
         specifier: ^1.88.0
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)

@@ -30,6 +30,7 @@ export interface GalleryRepository {
   getCatImages: (limit?: number, options?: RequestOptions) => Promise<CatImagesResponse>;
 }
 
+/** Clientes HTTP inyectables para pruebas. */
 export interface GalleryRepositoryClients {
   picsumClient?: HttpClient;
   catClient?: HttpClient;

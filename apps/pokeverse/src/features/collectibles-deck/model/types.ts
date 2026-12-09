@@ -14,7 +14,9 @@ import {
 /** Universos soportados en la colección unificada de PokeVerse. */
 export const COLLECTIBLE_UNIVERSES = ["pokemon", "character"] as const;
 
+/** Universo de origen de un coleccionable. */
 export type CollectibleUniverse = (typeof COLLECTIBLE_UNIVERSES)[number];
+/** Identificador único; evita choques de id entre universos. */
 export type CollectibleKey = `${CollectibleUniverse}:${number}`;
 
 /** Genera la clave compuesta determinista `${universe}:${id}` sin colisiones entre universos. */
@@ -25,6 +27,7 @@ export function toCollectibleKey(
   return `${universe}:${id}`;
 }
 
+/** Datos para añadir un coleccionable. */
 export interface CollectibleDraft {
   readonly id: number;
   readonly universe: CollectibleUniverse;
@@ -34,6 +37,7 @@ export interface CollectibleDraft {
   readonly badges: readonly string[];
 }
 
+/** Coleccionable guardado. */
 export interface CollectibleItem extends CollectibleDraft {
   readonly key: CollectibleKey;
   readonly addedAt: string;

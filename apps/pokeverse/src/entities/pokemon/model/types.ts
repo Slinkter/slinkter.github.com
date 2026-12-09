@@ -22,6 +22,7 @@ export const POKEMON_TYPES = [
   "fairy",
 ] as const;
 
+/** Nombre de un tipo de Pokémon. */
 export type PokemonTypeName = (typeof POKEMON_TYPES)[number];
 
 /** Etiquetas en español para cada tipo Pokémon. */
@@ -55,6 +56,7 @@ export type PokemonStatName =
   | "special-defense"
   | "speed";
 
+/** Nombres en español de las estadísticas. */
 export const POKEMON_STAT_LABELS: Readonly<Record<PokemonStatName, string>> = {
   hp: "PS",
   attack: "Ataque",
@@ -67,12 +69,14 @@ export const POKEMON_STAT_LABELS: Readonly<Record<PokemonStatName, string>> = {
 /** Valor máximo de referencia para escalar barras de estadísticas con `scaleX`. */
 export const MAX_BASE_STAT = 255;
 
+/** Estadística base con su etiqueta. */
 export interface PokemonStat {
   readonly name: PokemonStatName;
   readonly label: string;
   readonly baseStat: number;
 }
 
+/** Datos de un Pokémon para listados. */
 export interface PokemonSummary {
   readonly id: number;
   readonly name: string;
@@ -80,6 +84,7 @@ export interface PokemonSummary {
   readonly types: readonly PokemonTypeName[];
 }
 
+/** Ficha completa de un Pokémon. */
 export interface PokemonDetail extends PokemonSummary {
   readonly heightDecimetres: number;
   readonly weightHectograms: number;
@@ -87,13 +92,16 @@ export interface PokemonDetail extends PokemonSummary {
   readonly stats: readonly PokemonStat[];
 }
 
+/** Origen del dato: API, caché o semilla local. */
 export type PokemonDataSource = "api" | "cache" | "seed";
 
+/** Pokémon y origen del dato. */
 export interface PokemonDetailResult {
   readonly pokemon: PokemonDetail;
   readonly source: PokemonDataSource;
 }
 
+/** Paginación y filtros del listado. */
 export interface PokemonListQuery {
   readonly limit: number;
   readonly offset: number;
@@ -101,6 +109,7 @@ export interface PokemonListQuery {
   readonly types?: readonly PokemonTypeName[];
 }
 
+/** Página de Pokémon y origen de los datos. */
 export interface PokemonListResult {
   readonly items: readonly PokemonSummary[];
   readonly total: number;

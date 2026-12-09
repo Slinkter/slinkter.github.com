@@ -1,6 +1,7 @@
 /** Configuración de endpoints externos y tiempos de caché para DevBites. */
 
 export const GITHUB_API_BASE_URL = "https://api.github.com";
+/** URL base de TheMealDB; en la demo responde el transporte local. */
 export const THEMEALDB_API_BASE_URL = "https://www.themealdb.com/api/json/v1/1";
 
 /** Tiempo de vigencia en caché LRU local para GitHub API (30 minutos). */

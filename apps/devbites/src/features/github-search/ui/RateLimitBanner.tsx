@@ -2,6 +2,7 @@ import { AlertTriangle, Clock, RefreshCw } from "lucide-react";
 import { Button } from "@portfolio/ui";
 import type { GithubRateLimitInfo } from "../model/useGithubSearch";
 
+/** Props de `RateLimitBanner`. */
 export interface RateLimitBannerProps {
   info: GithubRateLimitInfo;
   onRetry?: () => void;

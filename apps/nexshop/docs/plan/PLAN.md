@@ -1,6 +1,6 @@
 # Plan de Trabajo — NexShop (`apps/nexshop`)
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Documento histórico:** el plan está terminado y no se actualiza. Los nombres de archivos, claves y servicios pueden no coincidir con el código actual; para eso consulta el `README.md` y el `CLAUDE.md` de la app. Desde el ADR-0009 las demos no usan la red.
 
 > Ruta de despliegue: `/projects/nexshop/` · Referencias: `docs/specs/01`–`04`, `docs/adr/0001`–`0002`.
 

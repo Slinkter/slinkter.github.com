@@ -4,6 +4,7 @@ import { ArrowRight, UtensilsCrossed } from "lucide-react";
 import { Badge, Card, CardBody, CardFooter } from "@portfolio/ui";
 import type { RecipeSummary } from "../model/types";
 
+/** Props de `RecipeCard`. */
 export interface RecipeCardProps {
   recipe: RecipeSummary;
   actions?: ReactNode;

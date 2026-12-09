@@ -9,6 +9,7 @@ import {
   type PokemonSummary,
 } from "../model/types";
 
+/** Props de `PokemonCard`. */
 export interface PokemonCardProps {
   readonly pokemon: PokemonSummary;
   readonly boostBadge?: ReactNode;

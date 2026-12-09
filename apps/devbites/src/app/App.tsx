@@ -3,14 +3,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ErrorBoundary } from "@portfolio/ui";
 import { useWeather } from "@portfolio/weather";
-import {
-  FavoritesPage,
-  HomePage,
-  NotFoundPage,
-  RecipeDetailPage,
-} from "@/pages";
+import { FavoritesPage } from "@/pages/favorites";
+import { HomePage } from "@/pages/home";
+import { NotFoundPage } from "@/pages/not-found";
+import { RecipeDetailPage } from "@/pages/recipe-detail";
 import { createAppQueryClient } from "@/shared";
-import { DevBitesHeader } from "@/widgets";
+import { DevBitesHeader } from "@/widgets/devbites-header";
 
 /** Enrutamiento interno de DevBites con estado compartido del clima del visitante. */
 export function DevBitesRouterContent() {
@@ -47,5 +45,3 @@ export function App() {
     </ErrorBoundary>
   );
 }
-
-export default App;

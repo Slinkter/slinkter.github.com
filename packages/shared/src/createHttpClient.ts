@@ -1,14 +1,17 @@
 import { AppError } from "./appError";
 
+/** Opciones de una petición. */
 export interface RequestOptions {
   signal?: AbortSignal;
   headers?: Record<string, string>;
 }
 
+/** Cliente de solo lectura; devuelve `unknown` para obligar a validar. */
 export interface HttpClient {
   get: (path: string, options?: RequestOptions) => Promise<unknown>;
 }
 
+/** Configuración del cliente; `fetchFn` permite pruebas. */
 export interface HttpClientConfig {
   baseUrl: string;
   timeoutMs?: number;
@@ -31,6 +34,12 @@ const isRateLimited = (status: number, headers: Headers): boolean => {
   return false;
 };
 
+/**
+ * Crea un cliente JSON con tiempo límite y errores uniformes.
+ *
+ * @throws {AppError} Ante fallo de red, tiempo agotado, estado HTTP o JSON no válido.
+ * Si cancela quien llama, se propaga el error original.
+ */
 export function createHttpClient({
   baseUrl,
   timeoutMs = DEFAULT_TIMEOUT_MS,

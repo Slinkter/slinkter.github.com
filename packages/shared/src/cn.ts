@@ -10,4 +10,5 @@ const twMerge = extendTailwindMerge({
   },
 });
 
+/** Une clases y resuelve conflictos de Tailwind: gana la última. */
 export const cn = (...inputs: ClassValue[]): string => twMerge(clsx(inputs));

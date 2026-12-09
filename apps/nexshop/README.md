@@ -1,6 +1,6 @@
 # NexShop — Tienda E-Commerce & Gestión Admin
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 Aplicación SPA de comercio electrónico construida con **React 19**, **TypeScript estricto**, **Vite 8**, **Tailwind CSS v4 (tokens semánticos)**, **TanStack Query v5**, **Zustand v5** y **Zod v4**, bajo arquitectura **Feature-Sliced Design (FSD)**.
 
@@ -33,13 +33,13 @@ apps/nexshop/
 ├── docs/                  # Plan de trabajo, specs y ADRs
 └── src/
     ├── main.tsx           # Bootstrap Zod jitless, @portfolio/ui/styles, restoreSpaPath
-    ├── app/               # App.tsx (Providers, ErrorBoundary, BrowserRouter)
-    ├── pages/             # CatalogPage, ProductDetailPage, CheckoutPage, OrdersPage, AdminPage, NotFoundPage
-    ├── widgets/           # NexShopLayout, CartDrawer, WeatherPromoBanner
+    ├── app/               # App.tsx (providers y rutas) y demo.ts (clima simulado)
+    ├── pages/             # catalog, product-detail, checkout, orders, admin, not-found
+    ├── widgets/           # nexshop-layout (con CartDrawer), weather-promo-banner
     ├── features/          # cart, checkout, admin-inventory, weather-merchandising
     ├── entities/          # product, order
     ├── shared/            # lib/queryClient.ts, lib/format.ts
-    └── test/              # setup.ts y handlers MSW (Open-Meteo)
+    └── test/              # setup.ts y handlers MSW (clima)
 ```
 
 ## Scripts disponibles

@@ -109,6 +109,7 @@ const pruneOldest = <V>(
   return Object.fromEntries(entries.slice(0, limit));
 };
 
+/** Dependencias y caché del repositorio, inyectables para pruebas. */
 export interface CreateDeveloperRepositoryOptions {
   httpClient?: HttpClient;
   ttlMs?: number;

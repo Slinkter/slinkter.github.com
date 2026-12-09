@@ -9,11 +9,8 @@ import {
   type DeveloperRepo,
   type DeveloperSummary,
 } from "@/entities/developer";
-import {
-  formatResetTime,
-  SEARCH_DEBOUNCE_MS,
-  useDebouncedValue,
-} from "@/shared";
+import { useDebouncedValue } from "@portfolio/ui";
+import { formatResetTime, SEARCH_DEBOUNCE_MS } from "@/shared";
 
 /** Perfiles sugeridos de acceso rápido sin consumir cuota al montar. */
 export const SUGGESTED_DEVELOPERS = [
@@ -51,6 +48,7 @@ const extractRateLimitError = (error: unknown): { resetAt?: number; message: str
   return { resetAt: error.meta?.resetAt, message: error.message };
 };
 
+/** Estado y acciones que expone la búsqueda de GitHub. */
 export interface UseGithubSearchReturn {
   inputValue: string;
   setInputValue: (next: string) => void;

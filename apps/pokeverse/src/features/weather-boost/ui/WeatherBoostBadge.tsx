@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { Badge } from "@portfolio/ui";
 
+/** Props de `WeatherBoostBadge`. */
 export interface WeatherBoostBadgeProps {
   readonly label?: string;
 }

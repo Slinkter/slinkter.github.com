@@ -13,6 +13,7 @@ import {
 } from "../model/schema";
 import type { RecipeRepository } from "../model/types";
 
+/** Dependencias del repositorio, inyectables para pruebas. */
 export interface CreateRecipeRepositoryOptions {
   httpClient?: HttpClient;
 }

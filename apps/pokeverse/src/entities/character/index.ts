@@ -15,7 +15,6 @@ export {
   mapCharacterDtoToSummary,
   mapEpisodeDtoToSummary,
   type CharacterDto,
-  type CharacterListResponseDto,
   type EpisodeDto,
 } from "./model/schema";
 export {

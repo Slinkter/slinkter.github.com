@@ -1,9 +1,9 @@
 # Spec 02 — Carrusel fotográfico accesible (Picsum Photos)
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 ## 1. Propósito y alcance
-Integrar el flujo de `myprojectapi06` (Galería Picsum) dentro de **SocialGallery**, reemplazando la dependencia heredada de Material Tailwind por un carrusel fotográfico ligero, accesible por teclado y estilizado exclusivamente con **Tailwind CSS v4** (tokens semánticos de `@portfolio/ui`) y primitivos de `@portfolio/ui`.
+Carrusel de fotografías de ejemplo en **SocialGallery**, accesible por teclado y estilizado solo con **Tailwind CSS v4** (tokens de `@portfolio/ui`) y componentes de `@portfolio/ui`.
 
 ## 2. Contratos de datos y API
 - **Origen:** Picsum Photos (`https://picsum.photos/v2/list?page=1&limit=12`).
@@ -23,14 +23,14 @@ Integrar el flujo de `myprojectapi06` (Galería Picsum) dentro de **SocialGaller
     - `End`: salta a la última fotografía (`N`).
   - Tira de indicadores / miniaturas seleccionables con `aria-label="Ir a foto X de N"` y `aria-current="true"` en la activa.
   - Región de estado `aria-live="polite"` (visualmente discreta o sincronizada con el pie de foto) que informa `"Foto X de N — Autor: <author>"`.
-- **Movimiento reducido:** sin reproducción automática agresiva; si se ofrece modo autoplay opcional, inicia pausado cuando `prefers-reduced-motion: reduce` está activo y se pausa al recibir foco o `mouseenter`.
+- **Movimiento:** no hay reproducción automática.
 
 ## 4. Criterios de aceptación (Given / When / Then)
 
 ### Escenario 1: Carga inicial del carrusel con 12 fotografías
 - **Given** que el usuario abre SocialGallery y `GET https://picsum.photos/v2/list?page=1&limit=12` responde con 200 OK y 12 ítems válidos según Zod.
 - **When** finaliza la carga inicial.
-- **Then** se muestra un `Skeleton` con `aspect-video` durante la espera (CLS = 0) y, al resolver, se renderiza la primera fotografía con su autor, dimensiones originales, enlace atribuido a Picsum y contador `1 / 12`.
+- **Then** se muestra un `Skeleton` con `aspect-video` durante la espera (CLS = 0) y, al resolver, se renderiza la primera fotografía con su autor, dimensiones originales, enlace `"Ver original"` (si la URL es válida) y contador `1 / 12`.
 
 ### Escenario 2: Navegación por clic y por teclado
 - **Given** que el carrusel muestra la fotografía `1 / 12`.
