@@ -15,5 +15,9 @@ Actualizada: 2026-12-08. Marca cada punto al terminarlo.
 ## Prioridad baja
 - [ ] Verificar un dominio en Resend y activar la confirmación al visitante (`SEND_CONFIRMATION=true`).
 - [ ] Revisar el icono de LinkedIn de `packages/ui` (es un dibujo propio, no el oficial).
-- [ ] Decidir qué hacer con las imágenes de `apps/portfolio/src/assets/_sin-uso/`.
+- [ ] Unir la `NotFoundPage`, repetida en las 4 demos.
+- [ ] Unir la política de reintentos de TanStack Query, repetida entre demos (`shared/lib/queryClient.ts`).
+- [ ] Declarar `tailwindcss` en `packages/ui/package.json` (lo importa `src/styles/index.css`).
+- [ ] Reducir los archivos JS de más de 500 kB (DevBites, NexShop y SocialGallery).
 - [ ] Confirmar que las pruebas sigan en `pre-push` y no en `pre-commit`.
+- [ ] Quitar la mención a Firestore del texto visible en el checkout de NexShop (es una demo local).

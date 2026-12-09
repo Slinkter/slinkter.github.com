@@ -1,8 +1,8 @@
 # SocialGallery
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
-Aplicación frontend moderna del portafolio que unifica un **directorio social con búsqueda O(1) y clima/hora local por persona**, un **carrusel fotográfico accesible por teclado (Picsum Photos)** y una **galería visual keyless (TheCatAPI)** con **favoritos persistidos localmente**.
+Aplicación del portafolio con un **directorio social con búsqueda O(1) y clima/hora local por persona**, un **carrusel accesible por teclado** y una **galería de gatos** con **favoritos guardados en el navegador**. Todos los datos e imágenes son de ejemplo.
 
 - **Ruta de despliegue:** `/projects/socialgallery/`
 - **Stack:** React 19 · TypeScript 6 (estricto) · Vite 8 · Tailwind CSS v4 · TanStack Query v5 · Zustand v5 · React Router v7 · Zod v4 (`jitless`) · Lucide React · Vitest + Testing Library + MSW
@@ -16,13 +16,13 @@ Aplicación frontend moderna del portafolio que unifica un **directorio social c
    - Degradación elegante: si fallan las publicaciones, el perfil completo se mantiene visible y se ofrece reintento independiente (**"Reintentar publicaciones"**).
 2. **Clima del Visitante + Clima y Hora Local por Persona (`@portfolio/weather`)**
    - Widget `<WeatherWidget />` en el encabezado con **Lima, Perú** por defecto y geolocalización únicamente bajo clic explícito.
-   - `<PersonLocationWeatherBadge />` junto a cada perfil mostrando temperatura, condición climática en español y reloj local actualizado cada 60 s sin bloquear la ficha si falla Open-Meteo.
+   - `<PersonLocationWeatherBadge />` junto a cada perfil mostrando temperatura, condición climática en español y reloj local actualizado cada 60 s sin bloquear la ficha si falla el clima.
    - Saneamiento WGS84 (`sanitizeGeoCoordinates` + `sanitizeCoordinates`) y mapeo de los IDs sintéticos 1..10 de JSONPlaceholder a ciudades reales del mundo.
 3. **Carrusel Fotográfico Accesible (`/gallery`)**
-   - Estilizado íntegramente en Tailwind CSS v4 (sin Material Tailwind), con URLs optimizadas de Picsum (`/id/:id/960/540` y `/id/:id/160/90`).
+   - Estilizado con Tailwind CSS v4; las imágenes son SVG locales.
    - Navegación completa por teclado (`ArrowLeft`, `ArrowRight`, `Home`, `End`), miniaturas seleccionables, región `aria-live="polite"`, fallback para imágenes rotas y cambio de lote.
-4. **Galería TheCatAPI Keyless & Favoritos Locales (`/gallery`, `/favorites`)**
-   - Consultas 100% sin `x-api-key` y respaldo local limpio ante HTTP 429 (rate-limit).
+4. **Galería de Gatos & Favoritos Locales (`/gallery`, `/favorites`)**
+   - Datos con el formato de TheCatAPI, sin API key; ante un rate-limit se usan imágenes de respaldo.
    - Store Zustand v5 persistido en `localStorage` (`socialgallery-favs-v1`) validado con Zod v4 al rehidratar, tolerante a datos corruptos y funcional offline.
 
 ## Scripts disponibles

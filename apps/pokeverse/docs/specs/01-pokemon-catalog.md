@@ -1,19 +1,19 @@
 # Spec 01 — `pokemon-catalog`: Catálogo Pokémon con caché LRU real y fallback offline
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 ## 1. Propósito
-Consolidar y modernizar `myprojectapi07` rescatando las correcciones arquitectónicas de `apps/pokedex` dentro de `apps/pokeverse` (`base: /projects/pokeverse/`), siguiendo Feature-Sliced Design (FSD), TypeScript estricto y validación Zod v4 (`jitless`).
+Catálogo Pokémon de `apps/pokeverse` (`base: /projects/pokeverse/`) con FSD, TypeScript estricto y Zod v4 (`jitless`). Los datos demo salen de `POKEMON_SEED` (12 Pokémon).
 
 ## 2. Alcance en FSD
 - `entities/pokemon`:
   - Esquemas Zod v4 para respuesta de lista y detalle de PokéAPI v2 (`https://pokeapi.co/api/v2/pokemon`, `https://pokeapi.co/api/v2/type/{type}`).
-  - Modelos de dominio `PokemonSummary`, `PokemonDetail`, `PokemonStat`, `PokemonType`.
-  - Semilla estática tipada de Gen 1 (`POKEMON_SEED`) y lookup O(1) por ID y nombre.
-- `features/pokemon-catalog`:
+  - Modelos de dominio `PokemonSummary`, `PokemonDetail`, `PokemonStat`, `PokemonTypeName`.
+  - Semilla estática tipada de Gen 1 (`POKEMON_SEED`) y búsqueda por ID o nombre (`findSeedPokemon`).
+- `entities/pokemon` (datos) y `widgets/pokemon-catalog` + `pages/pokemon-detail` (interfaz):
   - `pokemonRepository` sobre `createHttpClient` (`@portfolio/shared`) + caché LRU real O(1) (ver [ADR-0001](../adr/0001-lru-cache-and-seed-fallback.md)).
   - Hooks de TanStack Query v5 (`usePokemonList`, `usePokemonDetail`).
-  - Controles de búsqueda por nombre/ID, filtro por tipo (incluyendo tipos potenciados por `weather-boost`), paginación, `PokemonCard` y `PokemonDetailView` con barras de estadísticas animadas (`scaleX`).
+  - Controles de búsqueda por nombre/ID, filtro por tipo (incluyendo tipos potenciados por `weather-boost`), paginación, `PokemonCard` y detalle con barras de estadísticas animadas (`scaleX`).
 
 ## 3. Reglas de negocio y contrato técnico
 1. **Caché LRU real O(1)**: toda lectura exitosa en caché promueve la entrada a la posición más reciente; al alcanzar el límite (`50` entradas, TTL `15 min`), se expulsa la entrada menos recientemente usada.
@@ -49,7 +49,7 @@ Consolidar y modernizar `myprojectapi07` rescatando las correcciones arquitectó
 - **Then** `A` permanece en caché tras ser promovido en lectura, se expulsa el verdadero elemento menos recientemente usado y la segunda lectura de `A` no ejecuta peticiones HTTP.
 
 ### Escenario 6: Fallback offline a semilla Gen 1 solo en error
-- **Given** PokéAPI devuelve un error de red o timeout al solicitar un Pokémon de Gen 1 (ID `1..151`).
+- **Given** PokéAPI devuelve un error de red o timeout al solicitar un Pokémon de Gen 1 (incluido en la semilla).
 - **When** el repositorio captura el fallo de red y encuentra el registro en `POKEMON_SEED`.
 - **Then** devuelve los datos de respaldo de la semilla junto con un aviso no bloqueante de modo offline, sin contaminar la caché LRU con registros sin estadísticas; si el ID no existe en la semilla, muestra `ErrorState` con acción de reintento.
 

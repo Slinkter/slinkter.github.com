@@ -20,7 +20,9 @@
 | 6. Verificación | `pnpm check` y `pnpm test:e2e` | — |
 | 7. Revisión | Diff y docs actualizados | Persona |
 
-La portada y `functions/` no tienen pruebas unitarias: añadirlas con el primer cambio, o verificar con Playwright o emulador.
+La portada, las apps y los paquetes tienen pruebas con Vitest. `functions/` tiene pruebas con `node --test`.
+
+`pnpm check` no incluye `functions/`. Si la cambias, ejecuta `node --test functions/test/*.test.js`.
 
 ## Definición de terminado
 - [ ] Criterios de aceptación cumplidos y probados
@@ -51,5 +53,5 @@ Reporta solo defectos con archivo, línea y escenario que falla.
 
 **Corregir un hallazgo**
 ```text
-Corrige <ID> de docs/AUDITORIA.md. Primero una prueba que lo reproduzca.
+Corrige <punto> de docs/plan/PENDIENTES.md. Primero una prueba que lo reproduzca.
 ```

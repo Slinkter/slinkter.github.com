@@ -1,6 +1,6 @@
 # Plan de Trabajo por Fases — `apps/pokeverse`
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Documento histórico:** el plan está terminado y no se actualiza. Los nombres de archivos, claves y servicios pueden no coincidir con el código actual; para eso consulta el `README.md` y el `CLAUDE.md` de la app. Desde el ADR-0009 las demos no usan la red.
 
 Referencia: [Spec 01](../specs/01-pokemon-catalog.md), [Spec 02](../specs/02-multiverse-characters.md), [Spec 03](../specs/03-collectibles-deck.md), [Spec 04](../specs/04-weather-boost.md), [ADR-0001](../adr/0001-lru-cache-and-seed-fallback.md), [ADR-0002](../adr/0002-unified-collectible-favorites.md).
 

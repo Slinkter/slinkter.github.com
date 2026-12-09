@@ -1,21 +1,17 @@
 # Spec 03 — `collectibles-deck`: Colección unificada de favoritos (`/collection`)
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 ## 1. Propósito
-Unificar los favoritos de Pokémon (`myprojectapi07`) y personajes de Rick and Morty (`myprojectapi03`) en un mazo de coleccionables persistente bajo la ruta `/collection` (`/projects/pokeverse/collection`), utilizando Zustand v5 y un repositorio `localStorage` desacoplado (ver [ADR-0002](../adr/0002-unified-collectible-favorites.md)).
+Unificar los favoritos de Pokémon y de personajes en una colección persistente en `/collection` (`/projects/pokeverse/collection`) con Zustand v5 y `localStorage` (ver [ADR-0002](../adr/0002-unified-collectible-favorites.md)).
 
 ## 2. Alcance en FSD
-- `entities/collectible`:
-  - Tipo discriminado `CollectibleItem` (`universe: "pokemon" | "character"`).
-  - Generador de clave compuesta `toCollectibleKey(universe, id)` (`"pokemon:25"`, `"character:25"`).
-  - Esquema Zod v4 (`jitless`) para validar y sanear los elementos persistidos.
 - `features/collectibles-deck`:
-  - Interfaz `CollectiblesRepository` + implementación `localStorageCollectiblesRepository` (clave `pokeverse:collectibles:v1`).
-  - Store Zustand `useCollectiblesStore` (`items`, `toggleCollectible`, `removeCollectible`, `clearByUniverse`, `clearAll`, selector `isCollected`).
-  - Componente `<FavoriteToggleButton />` reutilizable desde `pokemon-catalog` y `multiverse-characters`.
+  - Tipo `CollectibleItem` (`universe: "pokemon" | "character"`), clave compuesta `toCollectibleKey(universe, id)` (`"pokemon:25"`, `"character:25"`) y esquemas Zod v4 (`collectibleListSchema`).
+  - Store `useCollectiblesStore` (creado con `createCollectiblesStore`), persistido con `readStorage`/`writeStorage` en `pokeverse-deck-v1`: `items`, `toggleCollectible`, `removeCollectible`, `clearByUniverse`, `clearAll`, `isCollected`, `hydrate`.
+  - `<FavoriteToggleButton />`, usado en las tarjetas y fichas de ambos universos.
 - `pages/collection`:
-  - Vista dedicada `/collection` con filtros por universo, conteo resumen y acciones de gestión.
+  - Vista `/collection` con filtros por universo, conteo y acciones de gestión.
 
 ## 3. Reglas de negocio y contrato técnico
 1. **Sin colisión de IDs entre universos**: Pokémon `#25` y Personaje `#25` poseen claves compuestas distintas y pueden coexistir en la colección.
@@ -46,6 +42,6 @@ Unificar los favoritos de Pokémon (`myprojectapi07`) y personajes de Rick and M
 - **Then** se muestra `EmptyState` accesible con mensaje explicativo y un enlace/botón de acción para volver al explorador del multiverso.
 
 ### Escenario 5: Recuperación ante `localStorage` corrupto
-- **Given** la clave `pokeverse:collectibles:v1` contiene JSON inválido o un esquema obsoleto/manipulado.
+- **Given** la clave `pokeverse-deck-v1` contiene JSON inválido o un esquema obsoleto/manipulado.
 - **When** la aplicación inicializa `useCollectiblesStore`.
-- **Then** el repositorio descarta los datos inválidos, inicializa una colección vacía de forma segura y la app permanece totalmente operativa.
+- **Then** la store descarta los datos inválidos, inicializa una colección vacía de forma segura y la app permanece totalmente operativa.

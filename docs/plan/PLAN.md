@@ -51,3 +51,10 @@
 - [x] Las 4 demos adoptan el design system; pruebas de accesibilidad con axe
 - [x] Documentación actualizada (incluye ADR-0014 para `npm` en `functions/`)
 - [x] Backend probado en emuladores y desplegado en `slinkterdev` (verificado con `contact-live`)
+
+## Fase 7 — Purga y orden (ADR-0017)
+- [x] Inventario ([PURGA-INVENTARIO.md](../handoff/PURGA-INVENTARIO.md))
+- [x] Borrar archivos, código y dependencia sin uso
+- [x] Organizar `pages/` y `widgets/` por slice
+- [x] Compartir `useDebouncedValue` en `@portfolio/ui`
+- [x] Actualizar la documentación

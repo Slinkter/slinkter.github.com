@@ -41,4 +41,4 @@ docs/              ADRs (`docs/adr/`), specs (`docs/specs/`) plan (`docs/plan/PL
 - **Movimiento e iconos (ADR-0012):** CSS y `Reveal`; `lucide-react` y SVG de marca en `@portfolio/ui`. Sin `motion` ni `react-icons`.
 - **Accesibilidad:** WCAG 2.2 AA en claro y oscuro; `e2e/a11y.spec.ts` no admite violaciones graves ni críticas.
 - **Seguridad:** cero secretos en el repo; `import "@portfolio/shared/zod"` como primera línea en cada `main.tsx`.
-- **Preservado:** nunca borrar `apps/portfolio/src/cv/`, `apps/portfolio/src/diplomado/`, `apps/portfolio/public/cv-luis-cueva.pdf`, `apps/portfolio/src/assets/_original-png/`, `apps/portfolio/src/assets/_sin-uso/` ni `functions/`.
+- **Preservado:** nunca borrar `apps/portfolio/src/cv/`, `apps/portfolio/src/diplomado/`, `apps/portfolio/public/cv-luis-cueva.pdf` ni `functions/`.

@@ -34,4 +34,4 @@ Quien evalúa a Luis para un puesto o proyecto necesita comprobar en pocos minut
 - Las 4 apps son demos sin red ([ADR-0009](adr/0009-apps-demo-sin-red.md)).
 - Hosting estático (GitHub Pages); correo vía Firebase Functions y Resend.
 - Sin secretos en el repositorio.
-- Conservar `src/cv/`, `src/diplomado/`, `public/cv-luis-cueva.pdf` y `functions/`.
+- Conservar `apps/portfolio/src/cv/`, `apps/portfolio/src/diplomado/`, `apps/portfolio/public/cv-luis-cueva.pdf` y `functions/`.

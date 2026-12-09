@@ -1,29 +1,29 @@
 # CLAUDE.md — `@portfolio/pokeverse`
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 Guía de contexto y reglas de ingeniería para trabajar dentro de `apps/pokeverse`.
 
 ## Propósito de la aplicación
-**PokeVerse** unifica una Pokédex conectada a PokéAPI v2 y un explorador del multiverso de Rick and Morty en una SPA desplegada bajo `base: "/projects/pokeverse/"`, con:
+**PokeVerse** unifica una Pokédex (formato PokéAPI v2) y un explorador de Rick and Morty, ambos con datos locales, en una SPA desplegada bajo `base: "/projects/pokeverse/"`, con:
 - Caché LRU real O(1) (`createLruCache` de `@portfolio/shared`) y respaldo offline Gen 1 solo en error (`ADR-0001`).
 - Colección unificada persistente en Zustand v5 (`pokeverse-deck-v1`) con claves compuestas `${universe}:${id}` sin colisiones (`ADR-0002`).
-- Integración con `@portfolio/weather` (Open-Meteo) para potenciar y filtrar tipos Pokémon según el clima actual.
+- Integración con `@portfolio/weather` (clima simulado) para potenciar y filtrar tipos Pokémon según el clima actual.
 
 ## Arquitectura FSD obligatoria (verificada por `eslint.config.js`)
 ```text
 src/
   main.tsx                     # 1ra línea: @portfolio/shared/zod, @portfolio/ui/styles, restoreSpaPath()
-  app/App.tsx                  # QueryClientProvider, ErrorBoundary, BrowserRouter (BASE_URL)
-  pages/                       # HomePage, PokemonDetailPage, MultiversePage, CharacterDetailPage, CollectionPage, NotFoundPage
-  widgets/                     # PokeVerseLayout, PokemonCatalogWidget, CharacterCatalogWidget
+  app/                         # App.tsx (providers y rutas) y demo.ts (datos locales)
+  pages/                       # home, pokemon-detail, multiverse, character-detail, collection, not-found
+  widgets/                     # pokeverse-layout, pokemon-catalog, character-catalog
   features/
     weather-boost/             # getWeatherBoostedTypes, WeatherBoostBanner, WeatherBoostBadge
     collectibles-deck/         # store Zustand v5 (readStorage/writeStorage), FavoriteToggleButton
   entities/
     pokemon/                   # schemas Zod v4, seed Gen 1 (12 Pokémon), pokemonRepository LRU, PokemonCard
     character/                 # schemas Zod v4, characterRepository (404 -> vacío), CharacterCard
-  shared/                      # config/api.ts, lib/queryClient.ts, hooks utilitarios
+  shared/                      # config/api.ts, lib/queryClient.ts, lib/usePrefersReducedMotion.ts
   test/                        # setup.ts, handlers.ts (MSW), pruebas de integración
 ```
 

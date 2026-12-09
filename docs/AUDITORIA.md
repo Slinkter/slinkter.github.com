@@ -1,5 +1,7 @@
 # Auditoría técnica — 2026-12-07
 
+> **Nota: foto histórica.** Describe el repositorio del 2026-12-07. Muchas rutas y hallazgos ya no aplican. No la uses como lista de tareas: lo vigente está en [plan/PENDIENTES.md](plan/PENDIENTES.md).
+
 Rama revisada: `feat/portfolio-v2`. Alcance: portada, 4 apps, 3 paquetes y `functions/`.
 
 ## Veredicto

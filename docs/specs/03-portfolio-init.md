@@ -42,7 +42,10 @@ Migrar la portada de `src/` (raíz) a `apps/portfolio` con el stack del monorepo
 - Imágenes con `alt`; enlaces que abren en pestaña nueva lo indican en su nombre accesible.
 - CSP estricta por ADR-0013. Sin secretos en el repo; `import "@portfolio/shared/zod"` como primera línea de `main.tsx`.
 
+## Preguntas resueltas
+- El paquete se llama `@portfolio/portfolio`.
+- `apps/portfolio/src/assets/works/` se usa en `entities/project/model/data.ts`. Se conserva.
+- Las imágenes `api01` a `api12` no se usaban y se borraron (ADR-0017).
+
 ## Preguntas abiertas
-- Confirmar el nombre final del paquete (`@portfolio/portfolio` o `@portfolio/home`).
-- Decidir si los 3 trabajos con `hidden: true` se eliminan del código o solo se ocultan.
-- Revisar si `api01..api12.png` y `src/assets/works/` se borran (hoy no tienen referencias).
+- Decidir si el trabajo con `hidden: true` se elimina del código o solo se oculta.

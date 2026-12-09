@@ -28,10 +28,12 @@ node --test functions/test/*.test.js
 firebase functions:list --project slinkterdev
 ```
 
-- Si no aparecen `sendContactEmail` ni `checkMessageStatus`, nunca se desplegaron o se borraron. Es la causa del 404.
+- Deben aparecer `sendContactEmail` y `checkMessageStatus`. Si faltan, se borraron: vuelve a desplegar.
 - Si aparecen con otra URL, actualiza `VITE_API_URL` y `VITE_STATUS_URL` (paso 4).
 
 ## 2. Configurar parámetros y secreto
+
+Solo hace falta en un equipo nuevo o para cambiar valores.
 
 ```bash
 # Parámetros no secretos (copia la plantilla y ajústala)
@@ -53,6 +55,8 @@ firebase deploy --only functions --project slinkterdev
 Al terminar, el comando muestra las URLs de las dos funciones.
 
 ## 4. Apuntar la portada a las URLs reales
+
+Las URLs actuales ya están en `apps/portfolio/src/shared/config/endpoints.ts`. Solo sigue este paso si cambian.
 
 Crea `apps/portfolio/.env.local` (no se commitea) a partir de `apps/portfolio/.env.example`:
 

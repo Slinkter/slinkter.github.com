@@ -1,34 +1,31 @@
 # Spec 04 — Maridaje de Postres por Clima (`weather-pairing`)
 
-> **Modo demo (ADR-0009):** la app no se conecta a servidores ni a servicios de terceros. Las menciones a APIs externas o Firebase describen el formato de datos original, no una conexión real.
+> **Modo demo (ADR-0009):** la app no usa la red. Los datos y el clima son locales (`src/app/demo.ts`); las URL y rutas de API de este documento solo describen el formato que simula esa capa.
 
 ## 1. Propósito
-Integrar el paquete compartido `@portfolio/weather` ([ADR raíz 0004](../../../../docs/adr/0004-shared-weather-open-meteo.md)) en **DevBites** para mostrar las condiciones meteorológicas actuales del visitante y sugerir automáticamente un postre o receta acorde a la temperatura y clima en curso.
+Usar `@portfolio/weather` ([ADR raíz 0004](../../../../docs/adr/0004-shared-weather-open-meteo.md)) en **DevBites** para mostrar el clima (simulado) y sugerir un postre acorde.
 
 ## 2. Arquitectura FSD y contratos
-- **Dependencia compartida**: `@portfolio/weather` (`useWeather`, `<WeatherWidget />`, tipos `WeatherData` y `WeatherCondition`).
+- **Dependencia compartida**: `@portfolio/weather` (`useWeather`, `<WeatherWidget />`, tipos `WeatherSnapshot` y `WeatherCondition`).
 - **`features/weather-pairing`**:
-  - Función pura y testeable `getWeatherPairingProfile(weather)`:
-    - Retorna `{ mode: 'fresh', label, reason, keywords }` cuando `weather.temperatureC >= 23` **y** `weather.condition` no es `'rain' | 'storm' | 'snow' | 'fog'`.
-    - Retorna `{ mode: 'cozy', label, reason, keywords }` cuando `weather.temperatureC < 23` **o** la condición climática corresponde a `'rain' | 'storm' | 'snow' | 'fog'`.
+  - Función pura y testeable `getDessertPairingForWeather(weather)`:
+    - Retorna un perfil con `mode: 'fresh'` cuando `weather.temperatureC >= 23` **y** `weather.condition` no es `'rain' | 'storm' | 'snow' | 'fog'`.
+    - Retorna un perfil con `mode: 'cozy'` cuando `weather.temperatureC < 23` **o** la condición climática corresponde a `'rain' | 'storm' | 'snow' | 'fog'`.
   - Selector determinista `pickWeatherSuggestedRecipe(recipes, profile)`:
-    - Selecciona del catálogo de postres (`Dessert` de TheMealDB) la mejor coincidencia por palabras clave del perfil (`fresh`: tart, cheesecake, mousse, ice, lemon, berry, fruit, tiramisu; `cozy`: chocolate, brownie, crumble, pie, pudding, cake, apple, cinnamon, cookie).
-    - Si ninguna palabra clave coincide en el subconjunto disponible, selecciona de forma determinista el primer elemento del catálogo según un índice estable derivado del perfil (`fresh` / `cozy`) para evitar respuestas vacías.
-- **`widgets/weather-pairing-banner`**:
-  - Renderiza el `<WeatherWidget />` compartido (temperatura, condición, ubicación actual y botón explícito `"Usar mi ubicación"`).
-  - Renderiza a su lado la tarjeta **"Postre sugerido para este clima"** con:
-    - Badge contextual (`"Fresco y ligero"` si `mode === 'fresh'`, `"Horneado y reconfortante"` si `mode === 'cozy'`).
-    - Explicación breve legible (ej. `"26 °C y cielo despejado en Lima: ideal para un postre fresco"` o `"17 °C con lluvia: momento perfecto para algo horneado"`).
-    - Miniatura, nombre del postre sugerido, enlace directo a `/recipes/:recipeId` y botones rápidos de **Favorito** y **Recomendar a desarrollador activo**.
+    - Selecciona del catálogo de postres (categoría `Dessert`) la mejor coincidencia por palabras clave del perfil (`fresh`: tart, cheesecake, mousse, ice, lemon, berry, fruit, tiramisu; `cozy`: chocolate, brownie, crumble, pie, pudding, cake, apple, cinnamon, cookie).
+    - Si ninguna palabra clave coincide en el subconjunto disponible, elige el primer postre (`fresh`) o el último (`cozy`) para evitar respuestas vacías.
+- **UI**:
+  - `<WeatherWidget />` va en `widgets/devbites-header`.
+  - `features/weather-pairing/ui/WeatherDessertBanner` (en `pages/home`) muestra el badge (`"Fresco y ligero"` o `"Horneado y reconfortante"`), una explicación breve y el postre sugerido con enlace a `/recipe/:id` y botón de favorito.
 
 ## 3. Privacidad y resiliencia
 1. **Privacidad de geolocalización**: en cumplimiento estricto de `@portfolio/weather`, al cargar la app **nunca** se invoca `navigator.geolocation.getCurrentPosition` de forma automática; el valor inicial es siempre **Lima, Perú** (`-12.0464, -77.0428`, `America/Lima`). Solo se solicita permiso si el usuario hace clic explícito en `"Usar mi ubicación"`.
 2. **Degradación elegante**:
    - Si el clima está cargando, se muestra un skeleton compacto sin provocar saltos de diseño (`CLS`).
-   - Si Open-Meteo falla o no responde, `<WeatherWidget />` muestra su estado recuperable con reintento y el bloque de sugerencia ofrece igualmente un postre destacado por defecto con un aviso no bloqueante.
+   - Si la consulta del clima falla, `<WeatherWidget />` muestra su estado recuperable con reintento y el bloque de sugerencia ofrece igualmente un postre destacado por defecto con un aviso no bloqueante.
 
 ## 4. Requisitos de accesibilidad (WCAG 2.2 AA)
-- Contenedor semántico `<section aria-labelledby="weather-pairing-heading">`.
+- Contenedor semántico `<section>` con título accesible.
 - Uso exclusivo de tokens semánticos de `@portfolio/ui` para badges e indicadores de temperatura (sin depender únicamente del color para distinguir `"Fresco"` de `"Reconfortante"`, siempre acompañado de texto e icono `lucide-react` con `aria-hidden="true"`).
 - Controles interactivos totalmente operables por teclado.
 
@@ -36,7 +33,7 @@ Integrar el paquete compartido `@portfolio/weather` ([ADR raíz 0004](../../../.
 
 ### Escenario 1: Carga inicial respetando privacidad (Lima por defecto)
 - **Given** que el visitante abre DevBites por primera vez
-- **When** se monta `widgets/weather-pairing-banner`
+- **When** se monta `WeatherDessertBanner`
 - **Then** se consulta el clima para Lima, Perú (`-12.0464, -77.0428`) sin disparar ningún prompt de geolocalización del navegador.
 
 ### Escenario 2: Clima cálido (`>= 23 °C`) sugiere postre fresco
@@ -55,6 +52,6 @@ Integrar el paquete compartido `@portfolio/weather` ([ADR raíz 0004](../../../.
 - **Then** mantiene el clima y la sugerencia basada en Lima, Perú mostrando un aviso claro y no bloqueante.
 
 ### Escenario 5: Fallo en la API de clima no bloquea DevBites
-- **Given** que la consulta a Open-Meteo devuelve un error de red
+- **Given** que la consulta del clima devuelve un error
 - **When** se renderiza la página principal
 - **Then** el widget de clima muestra un botón `"Reintentar"` y el visitante puede seguir buscando desarrolladores, explorando postres y gestionando favoritos sin errores fatales.
